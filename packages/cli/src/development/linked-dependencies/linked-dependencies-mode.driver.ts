@@ -18,6 +18,11 @@ export class LinkedDependenciesModeDriver {
 
       return this;
     },
+    angularWorkspaceSource: async (source: string) => {
+      await this.directory.writeFile('angular.json', source);
+
+      return this;
+    },
     nxServeExecutor: async (executor: string) => {
       await this.directory.writeJson('project.json', {
         targets: { serve: { executor } },

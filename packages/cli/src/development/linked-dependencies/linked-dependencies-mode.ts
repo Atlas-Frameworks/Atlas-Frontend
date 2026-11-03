@@ -37,22 +37,26 @@ interface BuilderSchemaJson {
 export async function resolveLinkedDependenciesMode(
   projectRoot: string,
 ): Promise<LinkedDependenciesMode> {
-  const builder = await readServeBuilder(projectRoot);
+  try {
+    const builder = await readServeBuilder(projectRoot);
 
-  if (!builder) return 'none';
+    if (!builder) return 'none';
 
-  const separator = builder.lastIndexOf(':');
-  const packageName = builder.slice(0, separator);
-  const builderName = builder.slice(separator + 1);
-  const schema = await readBuilderSchema({
-    projectRoot,
-    packageName,
-    builderName,
-  });
+    const separator = builder.lastIndexOf(':');
+    const packageName = builder.slice(0, separator);
+    const builderName = builder.slice(separator + 1);
+    const schema = await readBuilderSchema({
+      projectRoot,
+      packageName,
+      builderName,
+    });
 
-  if (schema?.properties?.['watchLinkedDeps']) return 'upstream';
+    if (schema?.properties?.['watchLinkedDeps']) return 'upstream';
 
-  return packageName === ATLAS_MODE_BUILDER_PACKAGE ? 'atlas' : 'none';
+    return packageName === ATLAS_MODE_BUILDER_PACKAGE ? 'atlas' : 'none';
+  } catch {
+    return 'none';
+  }
 }
 
 async function readServeBuilder(

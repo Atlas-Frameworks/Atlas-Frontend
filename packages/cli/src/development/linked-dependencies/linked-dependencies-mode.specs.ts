@@ -27,6 +27,14 @@ describe('resolveLinkedDependenciesMode', () => {
     );
   });
 
+  it('should return none when angular.json is not valid JSON', async () => {
+    await driver.given.angularWorkspaceSource(`{ ${faker.string.alpha(10)}`);
+
+    expect(await resolveLinkedDependenciesMode(driver.get.projectRoot())).toBe(
+      'none',
+    );
+  });
+
   it('should return upstream when the serve builder schema declares watchLinkedDeps', async () => {
     const packageName = `@${faker.string.alpha({ length: 8, casing: 'lower' })}/${faker.string.alpha({ length: 8, casing: 'lower' })}`;
     const builderName = faker.string.alpha({ length: 6, casing: 'lower' });
@@ -71,6 +79,21 @@ describe('resolveLinkedDependenciesMode', () => {
 
     expect(await resolveLinkedDependenciesMode(driver.get.projectRoot())).toBe(
       'atlas',
+    );
+  });
+
+  it('should return upstream when native-federation-v4 schema declares watchLinkedDeps', async () => {
+    await driver.given.angularServeBuilder(
+      '@angular-architects/native-federation-v4:build',
+    );
+    await driver.given.builderPackage({
+      packageName: '@angular-architects/native-federation-v4',
+      builderName: 'build',
+      properties: { watchLinkedDeps: { type: 'boolean' } },
+    });
+
+    expect(await resolveLinkedDependenciesMode(driver.get.projectRoot())).toBe(
+      'upstream',
     );
   });
 
