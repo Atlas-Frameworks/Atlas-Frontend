@@ -72,5 +72,12 @@ describe('startLinkedDependenciesWatcher', () => {
 
       expect(await driver.get.linkedChangesDirectoryExists()).toBe(false);
     });
+
+    it('should remove the linked changes directory when the watcher is closed during a reload', async () => {
+      await driver.when.libraryFileWrittenWithoutWaiting('dist/index.js');
+      await watcher?.close();
+
+      expect(await driver.get.linkedChangesDirectoryExists()).toBe(false);
+    });
   });
 });

@@ -57,14 +57,13 @@ export class LinkedDependenciesWatcherDriver {
   readonly when = {
     libraryFileWritten: async (relativePath: string) => {
       const before = await this.mainEntryModifiedTime();
-      const path = this.directory.path(`libs/${this.packageName}/${relativePath}`);
 
-      await mkdir(dirname(path), { recursive: true });
-
-      await writeFile(path, faker.lorem.sentence());
+      await this.writeLibraryFile(relativePath);
 
       await this.waitForModifiedTimeChange(before);
     },
+    libraryFileWrittenWithoutWaiting: (relativePath: string) =>
+      this.writeLibraryFile(relativePath),
   };
 
   readonly get = {
@@ -84,6 +83,14 @@ export class LinkedDependenciesWatcherDriver {
 
   private async mainEntryModifiedTime() {
     return (await stat(this.directory.path('app/src/main.ts'))).mtimeMs;
+  }
+
+  private async writeLibraryFile(relativePath: string) {
+    const path = this.directory.path(`libs/${this.packageName}/${relativePath}`);
+
+    await mkdir(dirname(path), { recursive: true });
+
+    await writeFile(path, faker.lorem.sentence());
   }
 
   private async waitForModifiedTimeChange(before: number) {

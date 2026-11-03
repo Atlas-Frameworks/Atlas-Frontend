@@ -33,8 +33,12 @@ export async function startLinkedDependenciesWatcher(
   const changedFiles = new Map<string, string>();
   let reloadTimer: NodeJS.Timeout | undefined;
   let reloadFailed = false;
+  let closed = false;
+  let reloading = Promise.resolve();
 
   const reload = async () => {
+    if (closed) return;
+
     const changes = [...changedFiles];
 
     changedFiles.clear();
@@ -59,16 +63,21 @@ export async function startLinkedDependenciesWatcher(
       if (reloadFailed) return;
 
       reloadFailed = true;
+
       ui.warning('Atlas could not reload linked library changes. Restart atlas dev to load them.');
     }
   };
 
   const recordChange = (dependency: LinkedDependency, filename: string) => {
-    if (filename.split(sep).includes('node_modules')) return;
+    if (closed || filename.split(sep).includes('node_modules')) return;
 
     changedFiles.set(dependency.packageName, join(dependency.realDirectory, filename));
+
     clearTimeout(reloadTimer);
-    reloadTimer = setTimeout(() => void reload(), CHANGE_DEBOUNCE_MS);
+
+    reloadTimer = setTimeout(() => {
+      reloading = reloading.then(reload);
+    }, CHANGE_DEBOUNCE_MS);
   };
 
   const watchers = dependencies.flatMap((dependency) =>
@@ -77,9 +86,13 @@ export async function startLinkedDependenciesWatcher(
 
   return {
     close: async () => {
+      closed = true;
+
       clearTimeout(reloadTimer);
 
       for (const watcher of watchers) watcher.close();
+
+      await reloading;
 
       await rm(changesDirectory, { recursive: true, force: true });
     },
@@ -97,8 +110,9 @@ function watchDependency(options: {
       if (filename) onChange(dependency, filename);
     });
 
-    watcher.once('error', () => {
+    watcher.on('error', () => {
       warnUnwatched(dependency);
+
       watcher.close();
     });
 
