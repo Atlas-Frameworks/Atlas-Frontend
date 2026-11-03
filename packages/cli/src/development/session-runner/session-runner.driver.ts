@@ -76,8 +76,11 @@ export class SessionRunnerDriver {
       jest.fn<LinkedDependenciesModule.LinkedDependenciesWatcher['close']>(),
   };
   private kind: AtlasWorkspaceKind = 'standalone';
-  private framework: AtlasFramework =
-    faker.helpers.arrayElement<AtlasFramework>(['angular', 'react', 'vue']);
+  private framework = faker.helpers.arrayElement<AtlasFramework>([
+    'angular',
+    'react',
+    'vue',
+  ]);
   private flags: string[] = [];
   private beforeReady?: () => Promise<Server | undefined>;
 
@@ -119,6 +122,11 @@ export class SessionRunnerDriver {
       mode: LinkedDependenciesModule.LinkedDependenciesMode,
     ) => {
       resolveLinkedDependenciesMode.mockResolvedValue(mode);
+
+      return this;
+    },
+    linkedDependenciesWatcherFailing: (error: Error) => {
+      startLinkedDependenciesWatcher.mockRejectedValue(error);
 
       return this;
     },

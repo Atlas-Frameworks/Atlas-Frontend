@@ -119,6 +119,21 @@ describe('runDevSession', () => {
     await expect(driver.when.run()).rejects.toBe(error);
   });
 
+  const FRAMEWORKS_WITHOUT_LINKED_RELOAD: AtlasFramework[] = ['react', 'vue'];
+
+  it.each(FRAMEWORKS_WITHOUT_LINKED_RELOAD)(
+    'should not resolve a linked dependencies mode when the framework is %s',
+    async (framework) => {
+      driver.given.framework(framework);
+
+      await driver.when.run();
+
+      expect(
+        driver.get.resolveLinkedDependenciesModeMock(),
+      ).not.toHaveBeenCalled();
+    },
+  );
+
   it('should spawn the dev task with the watch linked deps flag when angular uses upstream mode', async () => {
     driver.given.framework('angular').given.linkedDependenciesMode('upstream');
 
@@ -129,26 +144,6 @@ describe('runDevSession', () => {
       'dev',
       ['--port', '4201', '--watch-linked-deps'],
     );
-  });
-
-  it('should start the linked dependencies watcher for the project when angular uses atlas mode', async () => {
-    driver.given.framework('angular').given.linkedDependenciesMode('atlas');
-
-    await driver.when.run();
-
-    expect(
-      driver.get.startLinkedDependenciesWatcherMock(),
-    ).toHaveBeenCalledWith(driver.get.projectRoot());
-  });
-
-  it('should close the linked dependencies watcher when the session ends in atlas mode', async () => {
-    driver.given.framework('angular').given.linkedDependenciesMode('atlas');
-
-    await driver.when.run();
-
-    expect(
-      driver.get.linkedDependenciesWatcherCloseMock(),
-    ).toHaveBeenCalledTimes(1);
   });
 
   const MODES_WITHOUT_WATCHER: LinkedDependenciesMode[] = ['upstream', 'none'];
@@ -166,18 +161,49 @@ describe('runDevSession', () => {
     },
   );
 
-  const FRAMEWORKS_WITHOUT_LINKED_RELOAD: AtlasFramework[] = ['react', 'vue'];
-
-  it.each(FRAMEWORKS_WITHOUT_LINKED_RELOAD)(
-    'should not resolve a linked dependencies mode when the framework is %s',
-    async (framework) => {
-      driver.given.framework(framework);
+  describe('when angular uses atlas mode', () => {
+    beforeEach(async () => {
+      driver.given.framework('angular').given.linkedDependenciesMode('atlas');
 
       await driver.when.run();
+    });
 
+    it('should start the linked dependencies watcher for the project when the session starts', () => {
       expect(
-        driver.get.resolveLinkedDependenciesModeMock(),
-      ).not.toHaveBeenCalled();
-    },
-  );
+        driver.get.startLinkedDependenciesWatcherMock(),
+      ).toHaveBeenCalledWith(driver.get.projectRoot());
+    });
+
+    it('should close the linked dependencies watcher when the session ends', () => {
+      expect(
+        driver.get.linkedDependenciesWatcherCloseMock(),
+      ).toHaveBeenCalledTimes(1);
+    });
+  });
+
+  it('should kill the framework server when the linked dependencies watcher fails to start', async () => {
+    driver.given
+      .framework('angular')
+      .given.linkedDependenciesMode('atlas')
+      .given.linkedDependenciesWatcherFailing(
+        new Error(faker.lorem.sentence()),
+      );
+
+    await driver.when.run().catch(() => undefined);
+
+    expect(driver.get.killMock()).toHaveBeenCalledWith('SIGTERM');
+  });
+
+  it('should close the linked dependencies watcher when startup fails in atlas mode', async () => {
+    driver.given
+      .framework('angular')
+      .given.linkedDependenciesMode('atlas')
+      .given.remoteEntryFailing(new Error(faker.lorem.sentence()));
+
+    await driver.when.run().catch(() => undefined);
+
+    expect(
+      driver.get.linkedDependenciesWatcherCloseMock(),
+    ).toHaveBeenCalledTimes(1);
+  });
 });

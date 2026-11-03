@@ -117,9 +117,9 @@ export async function runDevSession(
 
     throw error;
   } finally {
-    if (bootstrap) await closeServer(bootstrap);
-
     await linkedDependenciesWatcher?.close();
+
+    if (bootstrap) await closeServer(bootstrap);
   }
 }
 
