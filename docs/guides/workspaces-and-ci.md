@@ -27,16 +27,16 @@ pnpm --filter @company/angular-ui run dev
 npx atlas dev orders
 ```
 
-> **Expected result:** When you change a visible part of the library, the App shows the change after the library rebuilds. You do not restart `npx atlas dev`.
+> **Expected result:** When you change a visible part of the library, the App shows the change after the library rebuilds.
 
 Atlas starts the consuming project's development server. The library build and federation rebuilds are handled by their own tools.
 
 ### Linked libraries in Angular projects
 
-For Angular projects on `@angular-architects/native-federation-v4`, `npx atlas dev` reloads the page when a linked library's build output changes. A library is linked when the project's `node_modules` entry for it is a symbolic link to a folder outside `node_modules`, which is the case for `workspace:` dependencies and `npm link`.
+For Angular projects on `@angular-architects/native-federation-v4`, `npx atlas dev` reloads the page when a linked library's build output changes. A library is linked when the project's `node_modules` entry for it is a symbolic link to a folder outside `node_modules`, which is the case for `workspace:` dependencies and `npm link`. You do not restart `npx atlas dev` to see library changes in that case.
 
 - On `@angular-architects/native-federation-v4` 21.2.13 or later, Atlas turns on the builder's `watchLinkedDeps` option.
-- On earlier versions, Atlas watches the library itself. While `atlas dev` runs, it writes links under `.atlas/linked-changes/` and updates the modification time of `src/main.ts` to start a rebuild. It does not change file contents, and `.atlas/` is ignored by git.
+- On earlier versions, Atlas watches the library itself. While `atlas dev` runs, it writes symbolic links under `.atlas/linked-changes/` and updates the modification time of `src/main.ts` to start a rebuild. It does not change file contents, and `.atlas/` is ignored by git.
 
 Projects on the older `@angular-architects/native-federation` package, and a plain `ng serve`, still need a restart to load library changes.
 
