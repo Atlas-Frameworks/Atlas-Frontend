@@ -107,6 +107,18 @@ describe('buildAngularPackageManifest', () => {
     ).toBe('^22.0.0');
   });
 
+  it('should pin the v4 native federation package to 21.2.13 when major is 21', () => {
+    driver.given
+      .profile(anAngularVersionProfile({ major: 21 }))
+      .when.packaged();
+
+    expect(
+      driver.get.manifest().dependencies[
+        '@angular-architects/native-federation-v4'
+      ],
+    ).toBe('^21.2.13');
+  });
+
   it('should add the softarc native federation peer when major uses the v4 package', () => {
     driver.given
       .profile(anAngularVersionProfile({ major: 20 }))

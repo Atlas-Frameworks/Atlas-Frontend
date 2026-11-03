@@ -1,5 +1,6 @@
 import {
   selectNativeFederationPackage,
+  selectNativeFederationRange,
   usesNativeFederationV4Package,
 } from '../federation/angular-federation.js';
 import type { PackageManifest } from '../../shared/types/generated-documents.js';
@@ -52,7 +53,8 @@ export function buildAngularPackageManifest(
       '@angular/core': angularRange,
       '@angular/platform-browser': angularRange,
       ...(routed ? { '@angular/router': angularRange } : {}),
-      [selectNativeFederationPackage(profile)]: `^${profile.major}.0.0`,
+      [selectNativeFederationPackage(profile)]:
+        selectNativeFederationRange(profile),
       ...(usesNativeFederationV4Package(profile)
         ? { '@softarc/native-federation': '^4.3.2' }
         : {}),

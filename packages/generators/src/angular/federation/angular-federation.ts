@@ -8,6 +8,12 @@ export function selectNativeFederationPackage(
     : '@angular-architects/native-federation';
 }
 
+export function selectNativeFederationRange(
+  profile: AngularVersionProfile,
+): string {
+  return profile.major === 21 ? '^21.2.13' : `^${profile.major}.0.0`;
+}
+
 export function selectNativeFederationBuilder(
   profile: AngularVersionProfile,
 ): string {
