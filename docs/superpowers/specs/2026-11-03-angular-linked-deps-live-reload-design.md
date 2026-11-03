@@ -40,7 +40,7 @@ React projects are out of scope. The Vite dev server already serves linked packa
 
 ### Linked libraries
 
-A dependency in the project's `package.json` `dependencies` is linked when its installed directory under the project's `node_modules` is a symbolic link whose real path is outside any `node_modules` directory. This is the same rule Native Federation uses.
+A dependency in the project's `package.json` `dependencies` is linked when its installed directory is a symbolic link. The installed directory is the one Node resolves from the project root: the project's own `node_modules` or the `node_modules` of an ancestor directory, as with npm and Yarn workspaces and pnpm `node-linker=hoisted`. A dependency is linked only when that symbolic link's real path is outside any `node_modules` directory. This is the same rule Native Federation uses.
 
 ### Linked library watcher (Atlas mode)
 
