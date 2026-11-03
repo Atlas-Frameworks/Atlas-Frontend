@@ -30,7 +30,7 @@ Everything lives in the CLI development session. The federation config and the S
 
 ### Choosing the mode
 
-When the project framework is Angular, `atlas dev` reads the builder of the `serve` target in the project's `angular.json` and resolves that builder package from the project root.
+When the project framework is Angular, `atlas dev` reads the builder of the `serve` target in the project's `angular.json`, or the executor of the `serve` target in the project's `project.json` in an Nx workspace. It resolves that builder package from the project root.
 
 - **Upstream mode:** the builder's `schema.json` declares `watchLinkedDeps`. `atlas dev` adds `--watch-linked-deps` to the framework dev server arguments.
 - **Atlas mode:** the builder package is `@angular-architects/native-federation-v4` and its schema does not declare `watchLinkedDeps`. `atlas dev` starts the linked library watcher described below.
