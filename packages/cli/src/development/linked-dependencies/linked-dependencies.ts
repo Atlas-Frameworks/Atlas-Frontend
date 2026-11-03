@@ -44,8 +44,9 @@ async function describeLinkedDependency(options: {
     () => undefined,
   );
 
-  if (!realDirectory || realDirectory.split(sep).includes('node_modules'))
+  if (!realDirectory || realDirectory.split(sep).includes('node_modules')) {
     return undefined;
+  }
 
   return { packageName: options.packageName, realDirectory };
 }

@@ -8,6 +8,7 @@ export class LinkedDependenciesDriver {
   readonly given = {
     workspace: async () => {
       await this.directory.create('atlas-linked-dependencies-');
+
       await this.directory.mkdir('app');
 
       return this;
@@ -19,6 +20,7 @@ export class LinkedDependenciesDriver {
     },
     workspaceLibrary: async (packageName: string) => {
       await this.directory.mkdir(`libs/${packageName}`);
+
       await this.linkInstalledPackage({
         packageName,
         target: this.directory.path(`libs/${packageName}`),
@@ -28,6 +30,7 @@ export class LinkedDependenciesDriver {
     },
     storeLibrary: async (packageName: string) => {
       await this.directory.mkdir(`app/node_modules/.pnpm/${packageName}`);
+
       await this.linkInstalledPackage({
         packageName,
         target: this.directory.path(`app/node_modules/.pnpm/${packageName}`),
@@ -65,6 +68,7 @@ export class LinkedDependenciesDriver {
     );
 
     await mkdir(dirname(installed), { recursive: true });
+
     await symlink(options.target, installed, 'dir');
   }
 }
