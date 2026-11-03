@@ -1,5 +1,5 @@
 import { watch, type FSWatcher } from 'node:fs';
-import { access, mkdir, rm, symlink, utimes } from 'node:fs/promises';
+import { access, mkdir, rm, stat, symlink, utimes } from 'node:fs/promises';
 import { join, sep } from 'node:path';
 import { ui } from '../../shared/index.js';
 import { findLinkedDependencies, type LinkedDependency } from './linked-dependencies.js';
@@ -44,17 +44,23 @@ export async function startLinkedDependenciesWatcher(
     changedFiles.clear();
 
     try {
+      let linked = false;
+
       await mkdir(changesDirectory, { recursive: true });
 
       for (const [packageName, file] of changes) {
-        if (!(await isAccessible(file))) continue;
+        if (!(await isFile(file))) continue;
 
         const link = join(changesDirectory, packageName.replaceAll('/', '__'));
 
         await rm(link, { force: true });
 
         await symlink(file, link);
+
+        linked = true;
       }
+
+      if (!linked) return;
 
       const now = new Date();
 
@@ -127,6 +133,13 @@ function watchDependency(options: {
 function warnUnwatched(dependency: LinkedDependency): void {
   ui.warning(
     `Atlas cannot watch linked library ${dependency.packageName}. Restart atlas dev to load its changes.`,
+  );
+}
+
+function isFile(path: string): Promise<boolean> {
+  return stat(path).then(
+    (stats) => stats.isFile(),
+    () => false,
   );
 }
 
