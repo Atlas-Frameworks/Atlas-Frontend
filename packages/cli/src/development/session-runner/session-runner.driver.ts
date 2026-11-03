@@ -4,7 +4,9 @@ import type { Server } from 'node:http';
 import { faker } from '@faker-js/faker';
 import { jest } from '@jest/globals';
 import { anAppConfig, anOverrideDocument } from '@atlas/testkit/internal';
+import type { AtlasFramework } from '@atlas/schema';
 import type { startControlServer as startControlServerType } from '../control-server/control-server.js';
+import type * as LinkedDependenciesModule from '../linked-dependencies/index.js';
 import type * as ProcessModule from '../process/process.js';
 import type { DevControlServer } from '../types.js';
 import type { AtlasWorkspaceKind } from '../../workspace/index.js';
@@ -19,6 +21,10 @@ const logHostViewUrl = jest.fn<typeof ProcessModule.logHostViewUrl>();
 const buildFrameworkServerArguments = jest.fn<
   typeof ProcessModule.buildFrameworkServerArguments
 >((_framework, port) => ['--port', String(port)]);
+const resolveLinkedDependenciesMode =
+  jest.fn<typeof LinkedDependenciesModule.resolveLinkedDependenciesMode>();
+const startLinkedDependenciesWatcher =
+  jest.fn<typeof LinkedDependenciesModule.startLinkedDependenciesWatcher>();
 
 jest.unstable_mockModule('../control-server/control-server.js', () => ({
   startControlServer,
@@ -30,6 +36,10 @@ jest.unstable_mockModule('../process/process.js', () => ({
   logHostViewUrl,
   buildFrameworkServerArguments,
   developmentPreviewUrl: ({ hostUrl }: { hostUrl: string }) => hostUrl,
+}));
+jest.unstable_mockModule('../linked-dependencies/index.js', () => ({
+  resolveLinkedDependenciesMode,
+  startLinkedDependenciesWatcher,
 }));
 
 const { runDevSession } = await import('./session-runner.js');
@@ -61,7 +71,13 @@ export class SessionRunnerDriver {
     listening: true,
     close: jest.fn((callback: (error?: Error) => void) => callback()),
   };
+  private readonly linkedDependenciesWatcher = {
+    close:
+      jest.fn<LinkedDependenciesModule.LinkedDependenciesWatcher['close']>(),
+  };
   private kind: AtlasWorkspaceKind = 'standalone';
+  private framework: AtlasFramework =
+    faker.helpers.arrayElement<AtlasFramework>(['angular', 'react', 'vue']);
   private flags: string[] = [];
   private beforeReady?: () => Promise<Server | undefined>;
 
@@ -71,6 +87,10 @@ export class SessionRunnerDriver {
     waitForShutdown.mockReset().mockResolvedValue(undefined);
     openBrowserWhenReady.mockReset();
     logHostViewUrl.mockReset();
+    resolveLinkedDependenciesMode.mockReset().mockResolvedValue('none');
+    startLinkedDependenciesWatcher
+      .mockReset()
+      .mockResolvedValue(this.linkedDependenciesWatcher);
   }
 
   readonly given = {
@@ -87,6 +107,18 @@ export class SessionRunnerDriver {
     },
     workspaceKind: (kind: AtlasWorkspaceKind) => {
       this.kind = kind;
+
+      return this;
+    },
+    framework: (framework: AtlasFramework) => {
+      this.framework = framework;
+
+      return this;
+    },
+    linkedDependenciesMode: (
+      mode: LinkedDependenciesModule.LinkedDependenciesMode,
+    ) => {
+      resolveLinkedDependenciesMode.mockResolvedValue(mode);
 
       return this;
     },
@@ -116,7 +148,7 @@ export class SessionRunnerDriver {
         }),
         args: new CliArguments(['dev', 'x', ...this.flags]),
         project: aProject({ root: this.directory.root }),
-        config: anAppConfig(),
+        config: anAppConfig({ framework: this.framework }),
         document: anOverrideDocument(),
         remoteEntryUrl: faker.internet.url(),
         frameworkPort: 4201,
@@ -135,5 +167,10 @@ export class SessionRunnerDriver {
     openBrowserMock: () => openBrowserWhenReady,
     waitForShutdownMock: () => waitForShutdown,
     bootstrapCloseMock: () => this.bootstrap.close,
+    projectRoot: () => this.directory.root,
+    resolveLinkedDependenciesModeMock: () => resolveLinkedDependenciesMode,
+    startLinkedDependenciesWatcherMock: () => startLinkedDependenciesWatcher,
+    linkedDependenciesWatcherCloseMock: () =>
+      this.linkedDependenciesWatcher.close,
   };
 }

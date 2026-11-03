@@ -1,4 +1,6 @@
 import { faker } from '@faker-js/faker';
+import type { AtlasFramework } from '@atlas/schema';
+import type { LinkedDependenciesMode } from '../linked-dependencies/index.js';
 import { SessionRunnerDriver } from './session-runner.driver.js';
 
 describe('runDevSession', () => {
@@ -116,4 +118,66 @@ describe('runDevSession', () => {
 
     await expect(driver.when.run()).rejects.toBe(error);
   });
+
+  it('should spawn the dev task with the watch linked deps flag when angular uses upstream mode', async () => {
+    driver.given.framework('angular').given.linkedDependenciesMode('upstream');
+
+    await driver.when.run();
+
+    expect(driver.get.spawnMock()).toHaveBeenCalledWith(
+      expect.anything(),
+      'dev',
+      ['--port', '4201', '--watch-linked-deps'],
+    );
+  });
+
+  it('should start the linked dependencies watcher for the project when angular uses atlas mode', async () => {
+    driver.given.framework('angular').given.linkedDependenciesMode('atlas');
+
+    await driver.when.run();
+
+    expect(
+      driver.get.startLinkedDependenciesWatcherMock(),
+    ).toHaveBeenCalledWith(driver.get.projectRoot());
+  });
+
+  it('should close the linked dependencies watcher when the session ends in atlas mode', async () => {
+    driver.given.framework('angular').given.linkedDependenciesMode('atlas');
+
+    await driver.when.run();
+
+    expect(
+      driver.get.linkedDependenciesWatcherCloseMock(),
+    ).toHaveBeenCalledTimes(1);
+  });
+
+  const MODES_WITHOUT_WATCHER: LinkedDependenciesMode[] = ['upstream', 'none'];
+
+  it.each(MODES_WITHOUT_WATCHER)(
+    'should not start the linked dependencies watcher when angular uses %s mode',
+    async (mode) => {
+      driver.given.framework('angular').given.linkedDependenciesMode(mode);
+
+      await driver.when.run();
+
+      expect(
+        driver.get.startLinkedDependenciesWatcherMock(),
+      ).not.toHaveBeenCalled();
+    },
+  );
+
+  const FRAMEWORKS_WITHOUT_LINKED_RELOAD: AtlasFramework[] = ['react', 'vue'];
+
+  it.each(FRAMEWORKS_WITHOUT_LINKED_RELOAD)(
+    'should not resolve a linked dependencies mode when the framework is %s',
+    async (framework) => {
+      driver.given.framework(framework);
+
+      await driver.when.run();
+
+      expect(
+        driver.get.resolveLinkedDependenciesModeMock(),
+      ).not.toHaveBeenCalled();
+    },
+  );
 });

@@ -21,6 +21,11 @@ import {
 } from '../../shared/index.js';
 import type { AtlasProject, AtlasWorkspace } from '../../workspace/index.js';
 import { resolveRegistryUrl } from '../../build/index.js';
+import {
+  resolveLinkedDependenciesMode,
+  startLinkedDependenciesWatcher,
+  type LinkedDependenciesWatcher,
+} from '../linked-dependencies/index.js';
 
 const FRAMEWORK_LABELS: Readonly<Record<AtlasFramework, string>> = {
   angular: 'Angular',
@@ -69,11 +74,14 @@ export async function runDevSession(
   ui.info(
     `Starting ${FRAMEWORK_LABELS[config.framework]} dev server on port ${options.frameworkPort}`,
   );
-  const frameworkServer = workspace.spawn(
-    project,
-    devTask,
-    buildFrameworkServerArguments(config.framework, options.frameworkPort),
-  );
+  const linkedDependenciesMode =
+    config.framework === 'angular'
+      ? await resolveLinkedDependenciesMode(project.root)
+      : 'none';
+  const frameworkServer = workspace.spawn(project, devTask, [
+    ...buildFrameworkServerArguments(config.framework, options.frameworkPort),
+    ...(linkedDependenciesMode === 'upstream' ? ['--watch-linked-deps'] : []),
+  ]);
   const context: DevSessionRuntime = {
     controlPort,
     controlOrigin,
@@ -82,8 +90,15 @@ export async function runDevSession(
     control,
   };
   let bootstrap: Server | undefined;
+  let linkedDependenciesWatcher: LinkedDependenciesWatcher | undefined;
 
   try {
+    if (linkedDependenciesMode === 'atlas') {
+      linkedDependenciesWatcher = await startLinkedDependenciesWatcher(
+        project.root,
+      );
+    }
+
     await waitForRemoteEntry(options.remoteEntryUrl, frameworkServer);
     ui.success(`Dev server ready in ${formatDuration(Date.now() - startedAt)}`);
     bootstrap = await options.beforeReady?.(context);
@@ -103,6 +118,8 @@ export async function runDevSession(
     throw error;
   } finally {
     if (bootstrap) await closeServer(bootstrap);
+
+    await linkedDependenciesWatcher?.close();
   }
 }
 
