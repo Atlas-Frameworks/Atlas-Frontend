@@ -103,6 +103,8 @@ Atlas finds the host ID for the App in this order: the only Host the App declare
 
 If the Host or the App imports a workspace library that points to compiled files, run that library's build watcher next to `npx atlas dev`. Keep the library's sharing settings. You do not need to add it to `skip`. See [Developing local packages](workspaces-and-ci.md#developing-local-packages).
 
+In Angular projects on `@angular-architects/native-federation-v4`, library changes reload the page without a restart. See [Linked libraries in Angular projects](workspaces-and-ci.md#linked-libraries-in-angular-projects).
+
 ## Command options
 
 | Option                      | Applies to   | Effect                                                                                                                                                                                                                      |

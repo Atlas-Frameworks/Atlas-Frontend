@@ -59,6 +59,12 @@ Keep the generated `name`, `expose`, and `nativeFederationPackage` values. Resta
 1. **App output:** Inspect the local `remoteEntry.json` and the library bundle it lists. Check that the served JavaScript contains your change.
 2. **Browser:** If the code is current but the page does not reload, check the Native Federation build notifications connection.
 
+Under `npx atlas dev`, linked library changes reload automatically for projects on `@angular-architects/native-federation-v4`. They still need a restart when:
+
+- the project uses the older `@angular-architects/native-federation` package, or you run `ng serve` directly,
+- `src/main.ts` is missing (Atlas prints a warning when the session starts),
+- Atlas cannot watch the library or write `.atlas/linked-changes/` (Atlas prints a warning).
+
 A successful rebuild message does not guarantee that the served code changed. If the served bundle is stale, investigate the build before browser caching.
 
 ## The Angular compiler rejects `emitDeclarationOnly`
