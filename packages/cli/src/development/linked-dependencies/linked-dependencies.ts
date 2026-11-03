@@ -1,4 +1,5 @@
 import { lstat, realpath } from 'node:fs/promises';
+import { createRequire } from 'node:module';
 import { join, sep } from 'node:path';
 import { readJsonFile } from '../../shared/index.js';
 
@@ -31,16 +32,11 @@ async function describeLinkedDependency(options: {
   projectRoot: string;
   packageName: string;
 }): Promise<LinkedDependency | undefined> {
-  const installedDirectory = join(
-    options.projectRoot,
-    'node_modules',
-    options.packageName,
-  );
-  const stats = await lstat(installedDirectory).catch(() => undefined);
+  const installed = await findInstalledDirectory(options);
 
-  if (!stats?.isSymbolicLink()) return undefined;
+  if (!installed?.stats.isSymbolicLink()) return undefined;
 
-  const realDirectory = await realpath(installedDirectory).catch(
+  const realDirectory = await realpath(installed.directory).catch(
     () => undefined,
   );
 
@@ -49,4 +45,24 @@ async function describeLinkedDependency(options: {
   }
 
   return { packageName: options.packageName, realDirectory };
+}
+
+async function findInstalledDirectory(options: {
+  projectRoot: string;
+  packageName: string;
+}) {
+  const requireFromProject = createRequire(
+    join(options.projectRoot, 'package.json'),
+  );
+  const searchDirectories =
+    requireFromProject.resolve.paths(options.packageName) ?? [];
+
+  for (const searchDirectory of searchDirectories) {
+    const directory = join(searchDirectory, options.packageName);
+    const stats = await lstat(directory).catch(() => undefined);
+
+    if (stats) return { directory, stats };
+  }
+
+  return undefined;
 }

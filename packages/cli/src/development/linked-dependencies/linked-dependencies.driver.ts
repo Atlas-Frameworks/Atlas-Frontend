@@ -28,6 +28,21 @@ export class LinkedDependenciesDriver {
 
       return this;
     },
+    hoistedWorkspaceLibrary: async (packageName: string) => {
+      await this.directory.mkdir(`libs/${packageName}`);
+
+      const installed = this.directory.path(`node_modules/${packageName}`);
+
+      await mkdir(dirname(installed), { recursive: true });
+
+      await symlink(
+        this.directory.path(`libs/${packageName}`),
+        installed,
+        'dir',
+      );
+
+      return this;
+    },
     storeLibrary: async (packageName: string) => {
       await this.directory.mkdir(`app/node_modules/.pnpm/${packageName}`);
 

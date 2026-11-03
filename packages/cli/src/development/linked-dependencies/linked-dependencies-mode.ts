@@ -43,6 +43,9 @@ export async function resolveLinkedDependenciesMode(
     if (!builder) return 'none';
 
     const separator = builder.lastIndexOf(':');
+
+    if (separator < 0) return 'none';
+
     const packageName = builder.slice(0, separator);
     const builderName = builder.slice(separator + 1);
     const schema = await readBuilderSchema({

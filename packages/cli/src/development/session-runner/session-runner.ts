@@ -74,6 +74,7 @@ export async function runDevSession(
   ui.info(
     `Starting ${FRAMEWORK_LABELS[config.framework]} dev server on port ${options.frameworkPort}`,
   );
+
   const linkedDependenciesMode =
     config.framework === 'angular'
       ? await resolveLinkedDependenciesMode(project.root)

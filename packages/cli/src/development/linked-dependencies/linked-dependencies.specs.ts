@@ -76,4 +76,21 @@ describe('findLinkedDependencies', () => {
       },
     ]);
   });
+
+  it('should return the real directory when the dependency is linked from a parent node_modules', async () => {
+    const packageName = `@${faker.string.alpha({ length: 6, casing: 'lower' })}/${faker.string.alpha({ length: 6, casing: 'lower' })}`;
+
+    await driver.given.dependencies({ [packageName]: faker.system.semver() });
+    await driver.given.hoistedWorkspaceLibrary(packageName);
+
+    expect(
+      await findLinkedDependencies(driver.get.projectRoot()),
+    ).toStrictEqual([
+      {
+        packageName,
+        realDirectory:
+          await driver.get.workspaceLibraryRealDirectory(packageName),
+      },
+    ]);
+  });
 });

@@ -111,4 +111,20 @@ describe('resolveLinkedDependenciesMode', () => {
       'none',
     );
   });
+
+  it('should return none when the serve builder has no builder name', async () => {
+    const packageName = faker.string.alpha({ length: 8, casing: 'lower' });
+    const builder = `${packageName}${faker.string.alpha({ length: 1, casing: 'lower' })}`;
+
+    await driver.given.angularServeBuilder(builder);
+    await driver.given.builderPackage({
+      packageName,
+      builderName: builder,
+      properties: { watchLinkedDeps: { type: 'boolean' } },
+    });
+
+    expect(await resolveLinkedDependenciesMode(driver.get.projectRoot())).toBe(
+      'none',
+    );
+  });
 });

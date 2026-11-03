@@ -2,7 +2,10 @@ import { watch, type FSWatcher } from 'node:fs';
 import { access, mkdir, rm, stat, symlink, utimes } from 'node:fs/promises';
 import { join, sep } from 'node:path';
 import { ui } from '../../shared/index.js';
-import { findLinkedDependencies, type LinkedDependency } from './linked-dependencies.js';
+import {
+  findLinkedDependencies,
+  type LinkedDependency,
+} from './linked-dependencies.js';
 
 export interface LinkedDependenciesWatcher {
   close(): Promise<void>;
@@ -72,11 +75,18 @@ export async function startLinkedDependenciesWatcher(
 
       reloadFailed = true;
 
-      ui.warning('Atlas could not reload linked library changes. Restart atlas dev to load them.');
+      ui.warning(
+        'Atlas could not reload linked library changes. Restart atlas dev to load them.',
+      );
     }
   };
 
-  const recordChange = (dependency: LinkedDependency, filename: string) => {
+  const recordChange = (change: {
+    dependency: LinkedDependency;
+    filename: string;
+  }) => {
+    const { dependency, filename } = change;
+
     if (closed || filename.split(sep).includes('node_modules')) return;
 
     const paths = changedFiles.get(dependency.packageName) ?? [];
@@ -106,21 +116,30 @@ export async function startLinkedDependenciesWatcher(
 
       await reloading;
 
-      await rm(changesDirectory, { recursive: true, force: true });
+      await rm(changesDirectory, { recursive: true, force: true }).catch(
+        () => undefined,
+      );
     },
   };
 }
 
 function watchDependency(options: {
   dependency: LinkedDependency;
-  onChange: (dependency: LinkedDependency, filename: string) => void;
+  onChange: (change: {
+    dependency: LinkedDependency;
+    filename: string;
+  }) => void;
 }): FSWatcher[] {
   const { dependency, onChange } = options;
 
   try {
-    const watcher = watch(dependency.realDirectory, { recursive: true }, (_event, filename) => {
-      if (filename) onChange(dependency, filename);
-    });
+    const watcher = watch(
+      dependency.realDirectory,
+      { recursive: true },
+      (_event, filename) => {
+        if (filename) onChange({ dependency, filename });
+      },
+    );
 
     watcher.on('error', () => {
       warnUnwatched(dependency);
