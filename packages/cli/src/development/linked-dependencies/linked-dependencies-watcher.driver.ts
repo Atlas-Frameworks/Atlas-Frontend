@@ -62,6 +62,17 @@ export class LinkedDependenciesWatcherDriver {
 
       await this.waitForModifiedTimeChange(before);
     },
+    libraryFileWrittenThenDirectoryCreated: async (filePath: string, directoryPath: string) => {
+      const before = await this.mainEntryModifiedTime();
+
+      await this.writeLibraryFile(filePath);
+
+      await mkdir(this.directory.path(`libs/${this.packageName}/${directoryPath}`), {
+        recursive: true,
+      });
+
+      await this.waitForModifiedTimeChange(before);
+    },
     libraryFileWrittenWithoutWaiting: (relativePath: string) =>
       this.writeLibraryFile(relativePath),
   };

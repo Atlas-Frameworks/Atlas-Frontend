@@ -54,6 +54,12 @@ describe('startLinkedDependenciesWatcher', () => {
       expect(await driver.get.linkedChangeTarget()).toBe(await driver.get.libraryFile('dist/index.js'));
     });
 
+    it('should link the change to the changed file when a directory change follows it', async () => {
+      await driver.when.libraryFileWrittenThenDirectoryCreated('dist/index.js', 'dist/chunks');
+
+      expect(await driver.get.linkedChangeTarget()).toBe(await driver.get.libraryFile('dist/index.js'));
+    });
+
     it('should move the main entry modification time forward when a library file is written', async () => {
       await driver.when.libraryFileWritten('dist/index.js');
 

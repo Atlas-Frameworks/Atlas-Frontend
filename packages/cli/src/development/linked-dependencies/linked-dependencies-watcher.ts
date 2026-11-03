@@ -30,7 +30,7 @@ export async function startLinkedDependenciesWatcher(
   }
 
   const changesDirectory = join(projectRoot, LINKED_CHANGES_PATH);
-  const changedFiles = new Map<string, string>();
+  const changedFiles = new Map<string, string[]>();
   let reloadTimer: NodeJS.Timeout | undefined;
   let reloadFailed = false;
   let closed = false;
@@ -48,8 +48,10 @@ export async function startLinkedDependenciesWatcher(
 
       await mkdir(changesDirectory, { recursive: true });
 
-      for (const [packageName, file] of changes) {
-        if (!(await isFile(file))) continue;
+      for (const [packageName, files] of changes) {
+        const file = await findLastFile(files);
+
+        if (!file) continue;
 
         const link = join(changesDirectory, packageName.replaceAll('/', '__'));
 
@@ -77,7 +79,11 @@ export async function startLinkedDependenciesWatcher(
   const recordChange = (dependency: LinkedDependency, filename: string) => {
     if (closed || filename.split(sep).includes('node_modules')) return;
 
-    changedFiles.set(dependency.packageName, join(dependency.realDirectory, filename));
+    const paths = changedFiles.get(dependency.packageName) ?? [];
+
+    paths.push(join(dependency.realDirectory, filename));
+
+    changedFiles.set(dependency.packageName, paths);
 
     clearTimeout(reloadTimer);
 
@@ -134,6 +140,14 @@ function warnUnwatched(dependency: LinkedDependency): void {
   ui.warning(
     `Atlas cannot watch linked library ${dependency.packageName}. Restart atlas dev to load its changes.`,
   );
+}
+
+async function findLastFile(paths: string[]): Promise<string | undefined> {
+  for (const path of [...paths].reverse()) {
+    if (await isFile(path)) return path;
+  }
+
+  return undefined;
 }
 
 function isFile(path: string): Promise<boolean> {
