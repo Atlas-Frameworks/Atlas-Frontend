@@ -87,6 +87,42 @@ describe('requestDevelopmentSession', () => {
       expect(driver.get.result()).toBeUndefined();
     });
 
+    it('should log a warning when the bridge does not reply before the timeout', async () => {
+      driver.when.requested(hostId);
+      await driver.when.timedOut();
+
+      expect(driver.get.logWarningMock()).toHaveBeenCalledWith(
+        expect.stringContaining('did not respond in time'),
+      );
+    });
+
+    it('should log the bridge error as a warning when the bridge replies with an error', async () => {
+      const error = faker.lorem.sentence();
+
+      driver.given.bridgeReply({
+        type: ATLAS_DEV_SESSION_RESPONSE,
+        requestId,
+        hostId,
+        error,
+      });
+      driver.when.requested(hostId);
+      await driver.when.settled();
+
+      expect(driver.get.logWarningMock()).toHaveBeenCalledWith(error);
+    });
+
+    it('should not log a warning when the bridge replies without a session', async () => {
+      driver.given.bridgeReply({
+        type: ATLAS_DEV_SESSION_RESPONSE,
+        requestId,
+        hostId,
+      });
+      driver.when.requested(hostId);
+      await driver.when.settled();
+
+      expect(driver.get.logWarningMock()).not.toHaveBeenCalled();
+    });
+
     it('should ignore a reply for another request when the timeout fires', async () => {
       driver.given.bridgeReply({
         type: ATLAS_DEV_SESSION_RESPONSE,

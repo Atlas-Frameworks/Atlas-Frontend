@@ -18,6 +18,7 @@ export class DevelopmentSessionDriver {
       this.listener?.({ data: this.reply } as MessageEvent);
   });
   private readonly removeEventListener = jest.fn();
+  private readonly logWarning = jest.fn<(message: string) => void>();
 
   readonly given = {
     bridgeMarkerPresent: (present: boolean) => {
@@ -74,6 +75,7 @@ export class DevelopmentSessionDriver {
           clearScheduledTimeout: () => {
             this.timeout = undefined;
           },
+          logWarning: this.logWarning,
         },
       });
     },
@@ -90,5 +92,6 @@ export class DevelopmentSessionDriver {
     result: () => this.result,
     postMessageMock: () => this.postMessage,
     removeEventListenerMock: () => this.removeEventListener,
+    logWarningMock: () => this.logWarning,
   };
 }

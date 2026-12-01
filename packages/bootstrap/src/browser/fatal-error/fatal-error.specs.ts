@@ -35,6 +35,12 @@ describe('showFatalError', () => {
     expect(driver.get.bodyChildCount()).toBe(1);
   });
 
+  it('should mark the panel with the error state when shown', () => {
+    driver.given.failure(aBootstrapFailure()).when.shown({});
+
+    expect(driver.get.errorStatePanels()).toHaveLength(1);
+  });
+
   it('should show the failure message when shown', () => {
     const failure = aBootstrapFailure();
     driver.given.failure(failure).when.shown({});

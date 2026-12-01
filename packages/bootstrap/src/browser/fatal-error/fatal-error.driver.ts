@@ -64,6 +64,8 @@ export class FatalErrorDriver {
   readonly get = {
     hostRootChildCount: () => this.hostRoot.childNodes.length,
     bodyChildCount: () => document.body.childNodes.length,
+    errorStatePanels: () =>
+      document.querySelectorAll('main[data-atlas-state="error"]'),
     message: () => document.querySelector('p')?.textContent,
     actionHeading: () => document.querySelector('strong')?.textContent,
     actions: () =>

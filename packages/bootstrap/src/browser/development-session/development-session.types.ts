@@ -8,4 +8,5 @@ export interface DevelopmentSessionBridgeDependencies {
   requestId(): string;
   scheduleTimeout(operation: () => void, milliseconds: number): number;
   clearScheduledTimeout(timeout: number): void;
+  logWarning(message: string): void;
 }

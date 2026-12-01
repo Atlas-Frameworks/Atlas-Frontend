@@ -18,6 +18,7 @@ export function showFatalError({
 
   const panel = document.createElement('main');
   panel.setAttribute('role', 'alert');
+  panel.setAttribute('data-atlas-state', 'error');
 
   const heading = document.createElement('h1');
   heading.textContent = 'Product failed to start';

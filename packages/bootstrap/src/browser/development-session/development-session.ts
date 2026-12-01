@@ -9,6 +9,8 @@ import {
 import type { DevelopmentSessionBridgeDependencies } from './development-session.types.js';
 
 const BRIDGE_TIMEOUT_MS = 2_000;
+const BRIDGE_TIMEOUT_WARNING =
+  'Atlas development session did not respond in time. The page loaded without local overrides. Reload to retry.';
 
 export function requestDevelopmentSession({
   hostId,
@@ -41,11 +43,17 @@ export function requestDevelopmentSession({
         hostId,
       });
 
-      if (response)
-        settle(response.error === undefined ? response.document : undefined);
+      if (!response) return;
+
+      if (response.error !== undefined) bridge.logWarning(response.error);
+
+      settle(response.error === undefined ? response.document : undefined);
     };
 
-    const timeout = bridge.scheduleTimeout(() => settle(), BRIDGE_TIMEOUT_MS);
+    const timeout = bridge.scheduleTimeout(() => {
+      bridge.logWarning(BRIDGE_TIMEOUT_WARNING);
+      settle();
+    }, BRIDGE_TIMEOUT_MS);
     const request: AtlasDevelopmentSessionRequest = {
       type: ATLAS_DEV_SESSION_REQUEST,
       requestId,
@@ -96,6 +104,7 @@ function createBrowserBridgeDependencies():
     scheduleTimeout: (operation, milliseconds) =>
       window.setTimeout(operation, milliseconds),
     clearScheduledTimeout: (timeout) => window.clearTimeout(timeout),
+    logWarning: (message) => console.warn(message),
   };
 }
 
