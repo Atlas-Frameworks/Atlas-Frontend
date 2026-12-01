@@ -112,6 +112,32 @@ describe('development control server', () => {
     expect(await driver.get.unregisteredPreviewSessionStatus()).toBe(403);
   });
 
+  it('should return development session when preview URL is another route of the registered origin', async () => {
+    await driver.given.runningHostAndApp();
+
+    expect(await driver.get.registeredPreviewRouteSessionStatus()).toBe(200);
+  });
+
+  it('should report no session when the preview URL asks for an unknown host', async () => {
+    await driver.given.runningHostAndApp();
+
+    expect(await driver.get.unknownHostPreviewSessionStatus()).toBe(503);
+  });
+
+  it('should return development session without the published catalog when the preview URL is registered', async () => {
+    await driver.given.runningHostWithPendingPublishedCatalog();
+
+    expect(await driver.get.registeredPreviewSessionStatus()).toBe(200);
+  });
+
+  it('should not offer a joined app when its framework server is not ready', async () => {
+    await driver.given.runningOwnerAndJoinedAppNotReady();
+
+    expect(await driver.get.catalogAppIds()).toStrictEqual(
+      driver.get.ownerAppIds(),
+    );
+  });
+
   it('should serve the preview launcher when the preview URL is a web page', async () => {
     await driver.given.runningHostAndApp();
 
@@ -124,7 +150,9 @@ describe('development control server', () => {
     await driver.given.runningHostAndApp();
 
     expect(
-      await driver.get.previewLauncherStatus(`javascript:${faker.lorem.word()}`),
+      await driver.get.previewLauncherStatus(
+        `javascript:${faker.lorem.word()}`,
+      ),
     ).toBe(400);
   });
 });

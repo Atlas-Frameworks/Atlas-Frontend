@@ -3,6 +3,7 @@ import type {
   AtlasHostManifest,
   AtlasRuntimeOverride,
 } from '@atlas/schema';
+import { LEASE_LIFETIME_MS } from '../constants.js';
 import type { AtlasDevOverrideDocument, DevSessionStore } from '../types.js';
 import { createDevSession, createLocalDevCatalog } from './dev-catalog.js';
 
@@ -10,6 +11,7 @@ interface DevSessionEntry {
   override: AtlasRuntimeOverride;
   offerId: string;
   ready: boolean;
+  expiresAt: number;
 }
 
 interface HostDevSession {
@@ -18,7 +20,8 @@ interface HostDevSession {
   hostOverride?: AtlasHostManifest;
   hostOfferId?: string;
   hostReady: boolean;
-  previewUrls: Set<string>;
+  hostExpiresAt: number;
+  previewOrigins: Set<string>;
 }
 
 export function createDevSessionStore(
@@ -27,35 +30,66 @@ export function createDevSessionStore(
 ): DevSessionStore {
   const hosts = new Map<string, HostDevSession>();
 
-  const register = (document: AtlasDevOverrideDocument): void => {
+  const registerUntil = (
+    document: AtlasDevOverrideDocument,
+    expiresAt: number,
+  ): void => {
     const host =
       hosts.get(document.hostId) ?? createHostDevSession(document.generatedAt);
     host.generatedAt = document.generatedAt;
 
     if (document.hostOverride) {
+      const sameSession = host.hostOfferId === document.generatedAt;
+
       host.hostOverride = document.hostOverride;
       host.hostOfferId = document.generatedAt;
-      host.hostReady = false;
+      host.hostReady = sameSession && host.hostReady;
+      host.hostExpiresAt = Math.max(
+        sameSession ? host.hostExpiresAt : 0,
+        expiresAt,
+      );
     }
 
     for (const override of document.overrides) {
       const existing = host.entries.get(override.manifest.id);
+      const sameSession = existing?.offerId === document.generatedAt;
+
       host.entries.set(override.manifest.id, {
         override,
         offerId: document.generatedAt,
-        ready: existing?.ready ?? false,
+        ready: sameSession && existing.ready,
+        expiresAt: Math.max(sameSession ? existing.expiresAt : 0, expiresAt),
       });
     }
 
     if (document.previewUrl)
-      host.previewUrls.add(normalizePreviewUrl(document.previewUrl));
+      host.previewOrigins.add(previewOriginOf(document.previewUrl));
 
     hosts.set(document.hostId, host);
+  };
+
+  const removeExpiredSessions = (): void => {
+    const now = Date.now();
+
+    for (const [hostId, host] of hosts) {
+      for (const [appId, entry] of host.entries)
+        if (entry.expiresAt <= now) host.entries.delete(appId);
+
+      if (host.hostOverride && host.hostExpiresAt <= now) {
+        delete host.hostOverride;
+        delete host.hostOfferId;
+        host.hostReady = false;
+      }
+
+      if (host.entries.size === 0 && !host.hostOverride) hosts.delete(hostId);
+    }
   };
 
   const currentDocument = (
     requestedHostId?: string,
   ): AtlasDevOverrideDocument | undefined => {
+    removeExpiredSessions();
+
     const hostId = resolveHostId({ hosts, requestedHostId });
     const host = hostId ? hosts.get(hostId) : undefined;
 
@@ -102,10 +136,11 @@ export function createDevSessionStore(
     }
   };
 
-  register(initial);
+  registerUntil(initial, Number.POSITIVE_INFINITY);
 
   return {
-    register,
+    register: (document) =>
+      registerUntil(document, Date.now() + LEASE_LIFETIME_MS),
     unregister(appId, requestedHostId) {
       for (const [hostId, host] of hosts) {
         if (requestedHostId && requestedHostId !== hostId) continue;
@@ -166,9 +201,11 @@ export function createDevSessionStore(
       if (!resolvedHostId) return false;
 
       try {
-        const normalized = normalizePreviewUrl(previewUrl);
-
-        return hosts.get(resolvedHostId)?.previewUrls.has(normalized) ?? false;
+        return (
+          hosts
+            .get(resolvedHostId)
+            ?.previewOrigins.has(previewOriginOf(previewUrl)) ?? false
+        );
       } catch {
         return false;
       }
@@ -181,7 +218,8 @@ function createHostDevSession(generatedAt: string): HostDevSession {
     entries: new Map<string, DevSessionEntry>(),
     generatedAt,
     hostReady: false,
-    previewUrls: new Set<string>(),
+    hostExpiresAt: 0,
+    previewOrigins: new Set<string>(),
   };
 }
 
@@ -203,15 +241,13 @@ function findMatchingHosts({
   return [...hosts.values()].filter((host) => host.entries.has(appId));
 }
 
-function normalizePreviewUrl(value: string): string {
+function previewOriginOf(value: string): string {
   const url = new URL(value);
 
   if (url.protocol !== 'http:' && url.protocol !== 'https:')
     throw new Error('Atlas preview URL must use HTTP or HTTPS.');
 
-  url.searchParams.delete('atlas-dev-port');
-
-  return url.href;
+  return url.origin;
 }
 
 function resolveHostId({

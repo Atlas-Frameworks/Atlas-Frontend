@@ -162,6 +162,11 @@ export class DevelopmentProcessDriver {
       this.child.emit('exit', null, 'SIGTERM');
       await this.shutdown;
     },
+    terminalClosed: async () => {
+      process.emit('SIGHUP');
+      this.child.emit('exit', null, 'SIGTERM');
+      await this.shutdown;
+    },
     hostViewLogged: (url: string | undefined, browserUrl?: string) => {
       logHostViewUrl(url, browserUrl);
     },

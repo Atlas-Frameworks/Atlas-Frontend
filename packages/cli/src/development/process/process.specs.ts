@@ -203,6 +203,12 @@ describe('development process', () => {
 
       expect(driver.get.killMock()).toHaveBeenCalledWith('SIGTERM');
     });
+
+    it('should terminate framework server when SIGHUP is received', async () => {
+      await driver.when.terminalClosed();
+
+      expect(driver.get.killMock()).toHaveBeenCalledWith('SIGTERM');
+    });
   });
 
   describe('waitForShutdown when control server fails to close', () => {

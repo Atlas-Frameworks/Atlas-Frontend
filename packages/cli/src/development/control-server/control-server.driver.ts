@@ -44,6 +44,30 @@ export class ControlServerDriver {
       });
       await this.app.markReady();
     },
+    runningOwnerAndJoinedAppNotReady: async () => {
+      this.host = await startControlServer({
+        port: 0,
+        document: this.ownerAppDocument(),
+        overrideUrl: faker.internet.url(),
+      });
+      await this.host.markReady();
+
+      this.app = await startControlServer({
+        port: this.host.port,
+        document: this.appDocument(),
+        overrideUrl: faker.internet.url(),
+      });
+    },
+    runningHostWithPendingPublishedCatalog: async () => {
+      this.host = await startControlServer({
+        port: 0,
+        document: this.hostDocument(),
+        overrideUrl: faker.internet.url(),
+        registryUrl: faker.internet.url(),
+        loadPublishedCatalog: () => new Promise(() => undefined),
+      });
+      await this.host.markReady();
+    },
     runningHostAndAppWithPublishedRegistry: async () => {
       this.host = await startControlServer({
         port: 0,
@@ -196,6 +220,17 @@ export class ControlServerDriver {
         pathname: '/atlas.dev-session.json',
         previewUrl: this.previewUrl,
       }),
+    registeredPreviewRouteSessionStatus: () =>
+      this.previewStatus({
+        pathname: '/atlas.dev-session.json',
+        previewUrl: `${new URL(this.previewUrl).origin}/${faker.lorem.word()}?tab=1`,
+      }),
+    unknownHostPreviewSessionStatus: () =>
+      this.previewStatus({
+        pathname: '/atlas.dev-session.json',
+        previewUrl: faker.internet.url(),
+        hostId: faker.string.uuid(),
+      }),
     unregisteredPreviewSessionStatus: () =>
       this.previewStatus({
         pathname: '/atlas.dev-session.json',
@@ -251,13 +286,15 @@ export class ControlServerDriver {
   private async previewStatus({
     pathname,
     previewUrl,
+    hostId = this.hostId,
   }: {
     pathname: string;
     previewUrl: string;
+    hostId?: string;
   }): Promise<number> {
     if (!this.host) throw new Error('Host is required.');
     const url = new URL(pathname, `http://localhost:${this.host.port}`);
-    url.searchParams.set('hostId', this.hostId);
+    url.searchParams.set('hostId', hostId);
     url.searchParams.set('previewUrl', previewUrl);
     return (await fetch(url, { headers: { connection: 'close' } })).status;
   }

@@ -219,11 +219,23 @@ async function respondWithDevelopmentSession({
   options: StartControlServerOptions;
   loadPublishedCatalog: PublishedCatalogLoader;
 }): Promise<void> {
-  if (
-    control.previewUrl &&
-    !session.previewAllowed(control.hostId, control.previewUrl)
-  ) {
-    writeJson(response, { error: 'Atlas preview URL is not registered.' }, 403);
+  if (control.previewUrl) {
+    const document = session.document(control.hostId);
+
+    if (
+      document &&
+      !session.previewAllowed(control.hostId, control.previewUrl)
+    ) {
+      writeJson(
+        response,
+        { error: 'Atlas preview URL is not registered.' },
+        403,
+      );
+
+      return;
+    }
+
+    respondWithSession({ response, value: session.devSession(control.hostId) });
 
     return;
   }

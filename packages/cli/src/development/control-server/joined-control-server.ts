@@ -17,9 +17,13 @@ export async function joinControlServer(
   const hostQuery = `?hostId=${encodeURIComponent(document.hostId)}`;
   const hostPath = `${baseUrl}/atlas.dev-session/hosts/${encodeURIComponent(document.hostId)}`;
   let ownedControl: DevControlServer | undefined;
+  let ready = false;
 
   const synchronize = async (): Promise<void> => {
     await postJson(`${baseUrl}/atlas.dev-session/overrides`, document);
+
+    if (!ready) return;
+
     await Promise.all([
       ...appIds.map((appId) =>
         postJson(
@@ -37,7 +41,8 @@ export async function joinControlServer(
     } catch {
       try {
         ownedControl = await startOwnedControlServer(options);
-        await ownedControl.markReady();
+
+        if (ready) await ownedControl.markReady();
       } catch (error) {
         if (!isAddressInUse(error)) throw error;
 
@@ -70,7 +75,10 @@ export async function joinControlServer(
 
   return {
     port,
-    markReady: reconcile,
+    async markReady() {
+      ready = true;
+      await reconcile();
+    },
     reconcile,
     async close() {
       clearInterval(reconciliation);

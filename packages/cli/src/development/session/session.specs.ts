@@ -1,6 +1,7 @@
 import { faker } from '@faker-js/faker';
 import { aHostCatalog, aHostManifest, anAppManifest } from '@atlas/testkit';
 import { anOverrideDocument } from '@atlas/testkit/internal';
+import { SessionDriver } from './session.driver.js';
 import { createDevSessionStore } from './session.js';
 
 describe('createDevSessionStore', () => {
@@ -20,9 +21,9 @@ describe('createDevSessionStore', () => {
 
       store.markReady(manifest.id, hostId);
 
-      expect(store.devSession(hostId, publishedCatalog)?.offerIds).toStrictEqual(
-        { [manifest.id]: generatedAt },
-      );
+      expect(
+        store.devSession(hostId, publishedCatalog)?.offerIds,
+      ).toStrictEqual({ [manifest.id]: generatedAt });
     });
 
     it('should serve the published catalog unchanged when one is given', () => {
@@ -52,9 +53,9 @@ describe('createDevSessionStore', () => {
       store.markReady(manifest.id, hostId);
       store.register(document);
 
-      expect(store.devSession(hostId, publishedCatalog)?.overrides).toStrictEqual(
-        document.overrides,
-      );
+      expect(
+        store.devSession(hostId, publishedCatalog)?.overrides,
+      ).toStrictEqual(document.overrides);
     });
 
     it('should keep the offer id when the same registration is refreshed', () => {
@@ -63,9 +64,9 @@ describe('createDevSessionStore', () => {
       store.markReady(manifest.id, hostId);
       store.register(document);
 
-      expect(store.devSession(hostId, publishedCatalog)?.offerIds).toStrictEqual(
-        { [manifest.id]: generatedAt },
-      );
+      expect(
+        store.devSession(hostId, publishedCatalog)?.offerIds,
+      ).toStrictEqual({ [manifest.id]: generatedAt });
     });
   });
 
@@ -182,5 +183,153 @@ describe('createDevSessionStore', () => {
     const store = createDevSessionStore(document, faker.internet.url());
 
     expect(store.devSession(document.hostId)).toBeUndefined();
+  });
+
+  describe('when the store checks a preview url', () => {
+    const registered = new URL(faker.internet.url());
+    const hostId = faker.string.uuid();
+    const manifest = anAppManifest();
+    const document = {
+      ...anOverrideDocument({
+        hostId,
+        overrides: [{ appId: manifest.id, manifest, reason: 'local' }],
+      }),
+      previewUrl: registered.href,
+    };
+
+    it('should allow another route of the registered origin when checked', () => {
+      const store = createDevSessionStore(document, faker.internet.url());
+
+      expect(
+        store.previewAllowed(
+          hostId,
+          `${registered.origin}/${faker.lorem.word()}?tab=1#section`,
+        ),
+      ).toBe(true);
+    });
+
+    it('should reject another origin when checked', () => {
+      const store = createDevSessionStore(document, faker.internet.url());
+
+      expect(
+        store.previewAllowed(hostId, `https://${faker.string.uuid()}.test/`),
+      ).toBe(false);
+    });
+  });
+
+  it('should not offer a restarted app until the new registration is ready', () => {
+    const hostId = faker.string.uuid();
+    const manifest = anAppManifest();
+    const firstRun = anOverrideDocument({
+      hostId,
+      generatedAt: '2026-01-01T00:00:00.000Z',
+      overrides: [{ appId: manifest.id, manifest, reason: 'local' }],
+    });
+    const store = createDevSessionStore(firstRun, faker.internet.url());
+
+    store.markDocumentReady(firstRun);
+    store.register({ ...firstRun, generatedAt: '2026-01-02T00:00:00.000Z' });
+
+    expect(store.devSession(hostId)).toBeUndefined();
+  });
+
+  it('should keep the host ready when the same host registration is refreshed', () => {
+    const hostId = faker.string.uuid();
+    const hostOverride = aHostManifest({ id: hostId });
+    const document = {
+      ...anOverrideDocument({ hostId, overrides: [] }),
+      hostOverride,
+    };
+    const store = createDevSessionStore(document, faker.internet.url());
+
+    store.markHostReady(hostId);
+    store.register(document);
+
+    expect(store.devSession(hostId)?.hostOverride).toBe(hostOverride);
+  });
+
+  describe('when a joined registration stops renewing', () => {
+    const startedAt = faker.date.recent().getTime();
+    const hostId = faker.string.uuid();
+    const owner = anAppManifest();
+    const joined = anAppManifest();
+    const ownerDocument = anOverrideDocument({
+      hostId,
+      overrides: [{ appId: owner.id, manifest: owner, reason: 'local' }],
+    });
+    const joinedDocument = anOverrideDocument({
+      hostId,
+      overrides: [{ appId: joined.id, manifest: joined, reason: 'local' }],
+    });
+    let driver: SessionDriver;
+
+    beforeEach(() => {
+      driver = new SessionDriver();
+    });
+
+    afterEach(() => {
+      driver.when.restored();
+    });
+
+    it('should keep offering the joined app when its lease is still live', () => {
+      driver.given.now(startedAt);
+
+      const store = createDevSessionStore(ownerDocument, faker.internet.url());
+
+      store.register(joinedDocument);
+      store.markDocumentReady(ownerDocument);
+      store.markDocumentReady(joinedDocument);
+      driver.given.now(startedAt + 2_999);
+
+      expect(
+        store.devSession(hostId)?.overrides.map(({ appId }) => appId),
+      ).toStrictEqual([owner.id, joined.id]);
+    });
+
+    it('should stop offering the joined app and keep the owner when its lease expires', () => {
+      driver.given.now(startedAt);
+
+      const store = createDevSessionStore(ownerDocument, faker.internet.url());
+
+      store.register(joinedDocument);
+      store.markDocumentReady(ownerDocument);
+      store.markDocumentReady(joinedDocument);
+      driver.given.now(startedAt + 3_000);
+
+      expect(
+        store.devSession(hostId)?.overrides.map(({ appId }) => appId),
+      ).toStrictEqual([owner.id]);
+    });
+
+    it('should keep the owner offered when its own lease document is registered and time passes', () => {
+      driver.given.now(startedAt);
+
+      const store = createDevSessionStore(ownerDocument, faker.internet.url());
+
+      store.register(ownerDocument);
+      store.markDocumentReady(ownerDocument);
+      driver.given.now(startedAt + 60_000);
+
+      expect(
+        store.devSession(hostId)?.overrides.map(({ appId }) => appId),
+      ).toStrictEqual([owner.id]);
+    });
+
+    it('should stop offering a joined host when its lease expires', () => {
+      const document = {
+        ...anOverrideDocument({ hostId, overrides: [] }),
+        hostOverride: aHostManifest({ id: hostId }),
+      };
+
+      driver.given.now(startedAt);
+
+      const store = createDevSessionStore(ownerDocument, faker.internet.url());
+
+      store.register(document);
+      store.markHostReady(hostId);
+      driver.given.now(startedAt + 3_000);
+
+      expect(store.devSession(hostId)?.hostOverride).toBeUndefined();
+    });
   });
 });

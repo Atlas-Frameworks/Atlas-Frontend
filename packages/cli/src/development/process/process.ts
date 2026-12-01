@@ -88,6 +88,7 @@ export function waitForShutdown(
     const removeSignalListeners = (): void => {
       process.off('SIGINT', stop);
       process.off('SIGTERM', stop);
+      process.off('SIGHUP', stop);
     };
     const resolveAfterShutdown = (): void => {
       if (settled || !childExited || !serverClosed) return;
@@ -116,6 +117,7 @@ export function waitForShutdown(
     };
     process.once('SIGINT', stop);
     process.once('SIGTERM', stop);
+    process.once('SIGHUP', stop);
     child.once('error', (error) => {
       if (settled) return;
       settled = true;
