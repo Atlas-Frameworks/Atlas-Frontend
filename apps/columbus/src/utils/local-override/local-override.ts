@@ -1,4 +1,5 @@
 import type { ArtifactVersion } from '../../types/artifact-version';
+import type { ColumbusState } from '../../types/columbus-state';
 import { isRecord } from '../messages/messages';
 
 interface FederationMetadata {
@@ -16,6 +17,26 @@ export async function validateLocalOverride(
     manifest.exposes?.entry ?? './entry',
   );
   if (failure) throw new Error(failure);
+}
+
+export async function validateChangedLocalOverrides({
+  nextColumbusState,
+  previousColumbusState,
+}: {
+  nextColumbusState: ColumbusState;
+  previousColumbusState: ColumbusState | undefined;
+}): Promise<void> {
+  const previousOverrides =
+    previousColumbusState?.enabledArtifactVersionOverrides;
+
+  await Promise.all(
+    [...nextColumbusState.enabledArtifactVersionOverrides]
+      .filter(
+        ([artifactKey, artifactVersion]) =>
+          previousOverrides?.get(artifactKey) !== artifactVersion,
+      )
+      .map(([, artifactVersion]) => validateLocalOverride(artifactVersion)),
+  );
 }
 
 async function remoteEntryFailure(

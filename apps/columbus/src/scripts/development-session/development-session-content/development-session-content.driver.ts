@@ -31,7 +31,6 @@ export class DevelopmentSessionContentDriver {
         window.removeEventListener(type, listener),
       );
     document.head.innerHTML = '';
-    sessionStorage.clear();
     history.replaceState(null, '', '/');
     window.postMessage = postMessage;
     this.chrome.onRuntimeMessage = this.runtimeMessage;
@@ -41,11 +40,6 @@ export class DevelopmentSessionContentDriver {
   readonly given = {
     addressBarSearch: (search: string) => {
       history.replaceState(null, '', `/${search}`);
-
-      return this;
-    },
-    sessionStorageItem: (key: string, value: string) => {
-      sessionStorage.setItem(key, value);
 
       return this;
     },
@@ -76,7 +70,6 @@ export class DevelopmentSessionContentDriver {
     bridgeMarkerName: () => document.querySelector('meta')?.name,
     addressBarSearch: () => location.search,
     pageUrl: () => location.href,
-    sessionStorageItem: (key: string) => sessionStorage.getItem(key),
     runtimeMessage: () => this.runtimeMessage,
     postMessage: () => postMessage,
   };

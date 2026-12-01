@@ -52,6 +52,27 @@ describe('useSaveArtifactOverrideMutation', () => {
       );
     });
 
+    it('should call saveOverride without an override version when the selection is the deployed production version', async () => {
+      const deployed = anAppManifest({ channel: 'production' });
+
+      driver.given
+        .overrideOptions(
+          anArtifactOverrideOptions({ deployedArtifactVersion: deployed }),
+        )
+        .given.selection({
+          type: 'production',
+          value: `production:${deployed.version}:${deployed.buildId}`,
+        })
+        .when.rendered();
+
+      await driver.when.mutated();
+
+      expect(driver.get.saveOverride()).toHaveBeenCalledWith({
+        deployedArtifactVersion: deployed,
+        selectedOverrideArtifactVersion: undefined,
+      });
+    });
+
     describe('when the selection is a custom localhost URL', () => {
       const baseUrl = `http://localhost:${faker.internet.port()}`;
 

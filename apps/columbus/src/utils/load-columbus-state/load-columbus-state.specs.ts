@@ -16,6 +16,10 @@ describe('loadColumbusState', () => {
   describe('when a cached host exists and its page state is read', () => {
     const cache = { hostData: aHostData(), tabId: faker.number.int() };
     const pageState = {
+      overrides: undefined,
+      overrideScope: 'tab' as const,
+      developmentOffers: undefined,
+      dismissedOfferIds: {},
       visibleAppIds: [faker.string.uuid()],
       runtimeErrors: [{ message: faker.lorem.sentence() }],
     };
@@ -58,6 +62,12 @@ describe('loadColumbusState', () => {
       expect(columbusState.hostData.runtimeErrors).toStrictEqual(
         pageState.runtimeErrors,
       );
+    });
+
+    it('should resolve with the live override scope when the cache is not bypassed', async () => {
+      const columbusState = await loadColumbusState({ bypassCache: false });
+
+      expect(columbusState.scope).toBe('tab');
     });
 
     it('should not read the cache when a columbusState exists', async () => {
@@ -108,7 +118,14 @@ describe('loadColumbusState', () => {
     it('should resolve with the active tab id when the cached host overrides cannot be read', async () => {
       driver.given
         .hostDataCache({ hostData: aHostData(), tabId: faker.number.int() })
-        .given.pageState({ visibleAppIds: [], runtimeErrors: [] })
+        .given.pageState({
+          overrides: undefined,
+          overrideScope: undefined,
+          developmentOffers: undefined,
+          dismissedOfferIds: {},
+          visibleAppIds: [],
+          runtimeErrors: [],
+        })
         .given.disabledArtifactVersionOverridesFailure(
           new Error(faker.lorem.sentence()),
         );

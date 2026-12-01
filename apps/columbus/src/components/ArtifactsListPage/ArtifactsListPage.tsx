@@ -15,7 +15,12 @@ import manifest from '../../../public/manifest.json';
 
 export function ArtifactsListPage() {
   const { loadHost, message, status } = useHost();
-  const { clearAllOverrides, hasOverrides } = useOverrides();
+  const {
+    clearAllOverrides,
+    hasOverrides,
+    message: overrideMessage,
+    status: overrideStatus,
+  } = useOverrides();
   const actionsDisabled = useActionsDisabled();
 
   return (
@@ -61,6 +66,13 @@ export function ArtifactsListPage() {
         }
       />
       <Page.Content>
+        {overrideStatus === 'ERROR' && (
+          <Box marginBottom="SP2">
+            <Text dataHook="overrides-error" role="alert" skin="error">
+              {overrideMessage}
+            </Text>
+          </Box>
+        )}
         {status === 'LOADING' && (
           <Box align="center" verticalAlign="middle" paddingTop="80px">
             <Loader dataHook="host-loader" status="loading" />

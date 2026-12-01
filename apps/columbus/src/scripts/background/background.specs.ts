@@ -4,7 +4,7 @@ import { faker } from '@faker-js/faker';
 import {
   actionThemeMessage,
   loadDevelopmentSessionRequest,
-  overrideCountMessage,
+  badgeStateMessage,
 } from '../../utils/messages/messages';
 import { BackgroundDriver } from './background.driver';
 
@@ -60,15 +60,18 @@ describe('background', () => {
     });
   });
 
-  it('should not touch the badge when an override count message arrives without a sender tab', async () => {
+  it('should not touch the badge when a badge state message arrives without a sender tab', async () => {
     await driver.when.messageReceived(
-      overrideCountMessage(faker.number.int({ min: 1 })),
+      badgeStateMessage({
+        overrideCount: faker.number.int({ min: 1 }),
+        hasLoadError: faker.datatype.boolean(),
+      }),
     );
 
     expect(driver.get.badgeTexts()).toStrictEqual([]);
   });
 
-  describe('when an override count message arrives from a tab', () => {
+  describe('when a badge state message arrives from a tab', () => {
     const tabId = faker.number.int();
 
     beforeEach(() => {
@@ -78,30 +81,66 @@ describe('background', () => {
     it('should show the count on the badge of the tab when overrides exist', async () => {
       const overrideCount = faker.number.int({ min: 1, max: 99 });
 
-      await driver.when.messageReceived(overrideCountMessage(overrideCount));
+      await driver.when.messageReceived(
+        badgeStateMessage({
+          overrideCount,
+          hasLoadError: faker.datatype.boolean(),
+        }),
+      );
 
       expect(driver.get.badgeTexts()).toStrictEqual([
         { tabId, text: String(overrideCount) },
       ]);
     });
 
-    it('should clear the badge of the tab when no overrides exist', async () => {
-      await driver.when.messageReceived(overrideCountMessage(0));
+    it('should clear the badge of the tab when no overrides exist and no app failed to load', async () => {
+      await driver.when.messageReceived(
+        badgeStateMessage({ overrideCount: 0, hasLoadError: false }),
+      );
 
       expect(driver.get.badgeTexts()).toStrictEqual([{ tabId, text: '' }]);
     });
 
-    it('should paint the badge background when the count updates', async () => {
+    it('should show the load error mark on the badge of the tab when no overrides exist and an app failed to load', async () => {
       await driver.when.messageReceived(
-        overrideCountMessage(faker.number.int({ min: 1 })),
+        badgeStateMessage({ overrideCount: 0, hasLoadError: true }),
       );
 
-      expect(driver.get.badgeBackgroundColors()).toStrictEqual(['#dfe3ea']);
+      expect(driver.get.badgeTexts()).toStrictEqual([{ tabId, text: '!' }]);
+    });
+
+    it('should paint the badge background of the tab neutral when no app failed to load', async () => {
+      await driver.when.messageReceived(
+        badgeStateMessage({
+          overrideCount: faker.number.int({ min: 1 }),
+          hasLoadError: false,
+        }),
+      );
+
+      expect(driver.get.badgeBackgroundColors()).toStrictEqual([
+        { tabId, color: '#dfe3ea' },
+      ]);
+    });
+
+    it('should paint the badge background of the tab light red when an app failed to load', async () => {
+      await driver.when.messageReceived(
+        badgeStateMessage({
+          overrideCount: faker.number.int({ min: 1 }),
+          hasLoadError: true,
+        }),
+      );
+
+      expect(driver.get.badgeBackgroundColors()).toStrictEqual([
+        { tabId, color: '#ffc9c9' },
+      ]);
     });
 
     it('should paint the badge text when the count updates', async () => {
       await driver.when.messageReceived(
-        overrideCountMessage(faker.number.int({ min: 1 })),
+        badgeStateMessage({
+          overrideCount: faker.number.int({ min: 1 }),
+          hasLoadError: faker.datatype.boolean(),
+        }),
       );
 
       expect(driver.get.badgeTextColors()).toStrictEqual(['#17202a']);
@@ -149,7 +188,11 @@ describe('background', () => {
 
         expect(driver.get.loadDevelopmentSession()).toHaveBeenCalledWith(
           request,
-          { fetchJson: expect.any(Function) },
+          {
+            fetchJson: expect.any(Function),
+            readRememberedControlPort: expect.any(Function),
+            rememberControlPort: expect.any(Function),
+          },
         );
       });
 
@@ -281,6 +324,59 @@ describe('background', () => {
       await expect(
         dependencies.fetchJson(faker.internet.url()),
       ).resolves.toEqual(body);
+    });
+
+    it('should resolve undefined when the fetch cannot reach the control server', async () => {
+      const [, dependencies] =
+        driver.get.loadDevelopmentSession().mock.calls[0];
+
+      driver.given.fetchFailure(new TypeError(faker.lorem.sentence()));
+
+      await expect(
+        dependencies.fetchJson(faker.internet.url()),
+      ).resolves.toBeUndefined();
+    });
+
+    it('should resolve undefined when the control server has no ready session', async () => {
+      const [, dependencies] =
+        driver.get.loadDevelopmentSession().mock.calls[0];
+
+      driver.given.fetchResponse(new Response(null, { status: 503 }));
+
+      await expect(
+        dependencies.fetchJson(faker.internet.url()),
+      ).resolves.toBeUndefined();
+    });
+
+    it('should store the control port under the preview origin when remembered', async () => {
+      const origin = faker.internet.url({ appendSlash: false });
+      const controlPort = faker.internet.port();
+      const [, dependencies] =
+        driver.get.loadDevelopmentSession().mock.calls[0];
+
+      await dependencies.rememberControlPort({ origin, controlPort });
+
+      expect(
+        driver.get.sessionStorageItem(
+          `atlas.development-control-port.${origin}`,
+        ),
+      ).toBe(controlPort);
+    });
+
+    it('should read the control port stored under the preview origin when read', async () => {
+      const origin = faker.internet.url({ appendSlash: false });
+      const controlPort = faker.internet.port();
+      const [, dependencies] =
+        driver.get.loadDevelopmentSession().mock.calls[0];
+
+      driver.given.sessionStorageItem(
+        `atlas.development-control-port.${origin}`,
+        controlPort,
+      );
+
+      await expect(
+        dependencies.readRememberedControlPort(origin),
+      ).resolves.toBe(controlPort);
     });
 
     it('should reject with the server error when the fetch fails with a message', async () => {

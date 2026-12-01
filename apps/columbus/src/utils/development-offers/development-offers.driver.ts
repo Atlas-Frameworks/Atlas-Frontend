@@ -18,7 +18,6 @@ export class DevelopmentOffersDriver {
   private readonly runtimeMessage = jest.fn<FakeChrome['onRuntimeMessage']>();
 
   constructor() {
-    sessionStorage.clear();
     history.replaceState(null, '', '/');
     this.chrome.onRuntimeMessage = this.runtimeMessage;
   }
@@ -26,11 +25,6 @@ export class DevelopmentOffersDriver {
   readonly given = {
     pagePath: (path: string) => {
       history.replaceState(null, '', path);
-
-      return this;
-    },
-    sessionStorageItem: (key: string, value: string) => {
-      sessionStorage.setItem(key, value);
 
       return this;
     },

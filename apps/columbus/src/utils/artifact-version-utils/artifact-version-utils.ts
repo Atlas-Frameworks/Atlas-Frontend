@@ -4,7 +4,8 @@ import {
 } from '../../types/artifact-version';
 import { placementTargetsHost } from '@atlas/schema';
 import { CUSTOM_BUILD_ID, CUSTOM_VERSION } from '../constants/constants';
-import type { ArtifactOverride } from '../../types/artifact';
+import type { ArtifactOverride, OverrideSelection } from '../../types/artifact';
+import { versionKey } from '../artifact-version-keys/artifact-version-keys';
 
 const SHORT_BUILD_ID_LENGTH = 7;
 
@@ -50,6 +51,32 @@ export function createCustomArtifactVersion({
       }));
   }
   return artifactVersion;
+}
+
+export function deployedProductionSelection(
+  deployedArtifactVersion: ArtifactVersion,
+): OverrideSelection {
+  return {
+    type: 'production',
+    value:
+      deployedArtifactVersion.channel === 'production'
+        ? versionKey(deployedArtifactVersion)
+        : '',
+  };
+}
+
+export function isDeployedVersionSelection({
+  deployedArtifactVersion,
+  selection,
+}: {
+  deployedArtifactVersion: ArtifactVersion;
+  selection: OverrideSelection;
+}): boolean {
+  return (
+    selection.type === 'production' &&
+    deployedArtifactVersion.channel === 'production' &&
+    selection.value === versionKey(deployedArtifactVersion)
+  );
 }
 
 export function normalizeStoredArtifactVersion(

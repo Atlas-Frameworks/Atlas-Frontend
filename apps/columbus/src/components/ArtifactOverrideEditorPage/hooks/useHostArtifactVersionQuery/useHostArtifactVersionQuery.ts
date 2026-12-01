@@ -1,6 +1,7 @@
 import { skipToken, useQuery } from '@tanstack/react-query';
 import { useColumbusState } from '../../../../hooks';
 import { versionKey } from '../../../../utils/artifact-version-keys/artifact-version-keys';
+import { isDeployedVersionSelection } from '../../../../utils/artifact-version-utils/artifact-version-utils';
 import { loadArtifactVersionFromHostTab } from '../../../../utils/host-tabs/host-tabs';
 import type {
   ArtifactOverrideOptions,
@@ -28,7 +29,9 @@ export function useHostArtifactVersionQuery({
       selection.value,
     ],
     queryFn:
-      overrideOptions && columbusState && selection.type !== 'custom'
+      overrideOptions &&
+      columbusState &&
+      selectionNeedsHostArtifactVersion({ overrideOptions, selection })
         ? () =>
             loadArtifactVersionFromHostTab({
               tabId: columbusState.tabId,
@@ -39,6 +42,23 @@ export function useHostArtifactVersionQuery({
             })
         : skipToken,
   });
+}
+
+function selectionNeedsHostArtifactVersion({
+  overrideOptions,
+  selection,
+}: {
+  overrideOptions: ArtifactOverrideOptions;
+  selection: OverrideSelection;
+}): boolean {
+  return (
+    selection.type !== 'custom' &&
+    selection.value !== '' &&
+    !isDeployedVersionSelection({
+      deployedArtifactVersion: overrideOptions.deployedArtifactVersion,
+      selection,
+    })
+  );
 }
 
 function artifactVersionFromSelection({

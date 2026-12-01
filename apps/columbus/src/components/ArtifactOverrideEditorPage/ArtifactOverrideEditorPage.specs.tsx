@@ -103,6 +103,88 @@ describe('ArtifactOverrideEditorPage', () => {
     expect(await driver.get.radioGroup().getSelectedValue()).toBe(scope);
   });
 
+  describe('when no override is selected and the deployed version is a production version', () => {
+    const deployed = anAppManifest({ channel: 'production' });
+
+    beforeEach(() => {
+      driver.given.actionsDisabled(false).given.overrideOptions(
+        anArtifactOverrideOptions({
+          deployedArtifactVersion: deployed,
+          selectedOverrideArtifactVersion: undefined,
+        }),
+      );
+    });
+
+    it('should check the production card when rendered', async () => {
+      await driver.when.rendered();
+
+      expect(
+        await driver.get.radio('override-card-production').isChecked(),
+      ).toBe(true);
+    });
+
+    it('should disable save button when rendered', async () => {
+      await driver.when.rendered();
+
+      expect(await driver.get.saveButton().isButtonDisabled()).toBe(true);
+    });
+
+    it('should hide the error when the override status is idle', async () => {
+      await driver.given.overrideStatus('IDLE').when.rendered();
+
+      expect(await driver.get.error().exists()).toBe(false);
+    });
+  });
+
+  it('should check the custom card when no override is selected and the deployed version is a local version', async () => {
+    await driver.given
+      .overrideOptions(
+        anArtifactOverrideOptions({
+          deployedArtifactVersion: anAppManifest({ channel: 'local' }),
+          selectedOverrideArtifactVersion: undefined,
+        }),
+      )
+      .when.rendered();
+
+    expect(await driver.get.radio('override-card-custom').isChecked()).toBe(
+      true,
+    );
+  });
+
+  describe('when a pr override of a deployed production version is selected', () => {
+    const deployed = anAppManifest({ channel: 'production' });
+    const selected = anAppManifest({ channel: 'pr' });
+
+    beforeEach(async () => {
+      await driver.given
+        .actionsDisabled(false)
+        .given.overrideOptions(
+          anArtifactOverrideOptions({
+            deployedArtifactVersion: deployed,
+            selectedOverrideArtifactVersion: selected,
+            prArtifactVersions: [selected],
+          }),
+        )
+        .when.rendered();
+    });
+
+    it('should enable save button when the production card is selected', async () => {
+      await driver.when.productionCardSelected();
+
+      expect(await driver.get.saveButton().isButtonDisabled()).toBe(false);
+    });
+
+    it('should call saveOverride without an override version when the production card is selected and save button is clicked', async () => {
+      await driver.when.productionCardSelected();
+      await driver.when.saveClicked();
+
+      expect(driver.get.saveOverride()).toHaveBeenCalledWith({
+        deployedArtifactVersion: deployed,
+        selectedOverrideArtifactVersion: undefined,
+      });
+    });
+  });
+
   describe('when actions are disabled', () => {
     beforeEach(async () => {
       await driver.given.actionsDisabled(true).when.rendered();

@@ -118,6 +118,30 @@ describe('focusPreviewTab', () => {
     expect(driver.get.activatedTabIds()).toStrictEqual([recent.id]);
   });
 
+  it('should reload every tab of the preview origin when several show the preview', async () => {
+    const previewUrl = faker.internet.url();
+    const launcherTab = {
+      id: faker.number.int({ min: 1, max: 100 }),
+      url: `http://localhost/atlas.open?previewUrl=${encodeURIComponent(previewUrl)}`,
+    };
+    const first = {
+      id: faker.number.int({ min: 101, max: 200 }),
+      url: previewUrl,
+      lastAccessed: faker.number.int({ min: 1_001, max: 2_000 }),
+    };
+    const second = {
+      id: faker.number.int({ min: 201, max: 300 }),
+      url: `${previewUrl}/${faker.lorem.word()}`,
+      lastAccessed: faker.number.int({ min: 1, max: 1_000 }),
+    };
+
+    driver.given.openTabs([launcherTab, first, second]);
+
+    await focusPreviewTab({ launcherTab });
+
+    expect(driver.get.reloadedTabIds()).toStrictEqual([first.id, second.id]);
+  });
+
   it('should return false when no tab shows the launched preview', async () => {
     const launcherTab = {
       id: faker.number.int({ min: 1, max: 100 }),

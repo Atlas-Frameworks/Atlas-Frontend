@@ -2,7 +2,7 @@ import { faker } from '@faker-js/faker';
 import {
   disabledOverridesKey,
   hostDataCacheKey,
-  persistedOverridesKey,
+  controlPortKey,
 } from './storage-keys';
 
 describe('hostDataCacheKey', () => {
@@ -13,11 +13,13 @@ describe('hostDataCacheKey', () => {
   });
 });
 
-describe('persistedOverridesKey', () => {
-  it('should scope the key by host when built', () => {
-    const hostId = faker.string.uuid();
+describe('controlPortKey', () => {
+  it('should scope the key by origin when built', () => {
+    const origin = faker.internet.url({ appendSlash: false });
 
-    expect(persistedOverridesKey(hostId)).toBe(`atlas.overrides.${hostId}`);
+    expect(controlPortKey(origin)).toBe(
+      `atlas.development-control-port.${origin}`,
+    );
   });
 });
 

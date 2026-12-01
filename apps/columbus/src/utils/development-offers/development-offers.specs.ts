@@ -10,7 +10,7 @@ describe('readDevelopmentOffers', () => {
     driver = new DevelopmentOffersDriver();
   });
 
-  it('should send the development session request for the host and page url when no control port is remembered', async () => {
+  it('should send the development session request for the host and page url when read', async () => {
     const hostId = faker.string.uuid();
 
     driver.given
@@ -23,24 +23,6 @@ describe('readDevelopmentOffers', () => {
       type: 'atlas.load-development-session',
       hostId,
       previewUrl: driver.get.pageUrl(),
-    });
-  });
-
-  it('should send the remembered control port with the development session request when a control port is remembered', async () => {
-    const hostId = faker.string.uuid();
-    const controlPort = faker.number.int({ min: 1, max: 65_535 });
-
-    driver.given
-      .sessionStorageItem('atlas.development-control-port', String(controlPort))
-      .given.runtimeResponse({ document: null });
-
-    await readDevelopmentOffers(hostId);
-
-    expect(driver.get.runtimeMessage()).toHaveBeenCalledWith({
-      type: 'atlas.load-development-session',
-      hostId,
-      previewUrl: driver.get.pageUrl(),
-      controlPort,
     });
   });
 

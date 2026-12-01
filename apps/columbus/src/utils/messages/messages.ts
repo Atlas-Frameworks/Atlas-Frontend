@@ -18,9 +18,13 @@ export interface LoadArtifactVersionRequest {
   versionKey: string;
 }
 
-export interface OverrideCountMessage {
-  type: 'atlas.override-count';
+export interface BadgeState {
   overrideCount: number;
+  hasLoadError: boolean;
+}
+
+export interface BadgeStateMessage extends BadgeState {
+  type: 'atlas.badge-state';
 }
 
 export interface FocusPreviewRequest {
@@ -82,20 +86,19 @@ export function isLoadArtifactVersionRequest(
   );
 }
 
-export function overrideCountMessage(
-  overrideCount: number,
-): OverrideCountMessage {
-  return { type: 'atlas.override-count', overrideCount };
+export function badgeStateMessage(badgeState: BadgeState): BadgeStateMessage {
+  return { type: 'atlas.badge-state', ...badgeState };
 }
 
-export function isOverrideCountMessage(
+export function isBadgeStateMessage(
   value: unknown,
-): value is OverrideCountMessage {
+): value is BadgeStateMessage {
   return (
-    isMessage(value, 'atlas.override-count') &&
+    isMessage(value, 'atlas.badge-state') &&
     typeof value.overrideCount === 'number' &&
     Number.isInteger(value.overrideCount) &&
-    value.overrideCount >= 0
+    value.overrideCount >= 0 &&
+    typeof value.hasLoadError === 'boolean'
   );
 }
 

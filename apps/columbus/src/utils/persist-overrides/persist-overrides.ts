@@ -3,7 +3,6 @@ import type { ArtifactVersion } from '../../types/artifact-version';
 import type { ColumbusState } from '../../types/columbus-state';
 import type { DevelopmentOffers } from '../../types/host-data';
 import { reloadHostTab } from '../host-tabs/host-tabs';
-import { validateLocalOverride } from '../local-override/local-override';
 import { createOverrideDocument } from '../override-document/override-document';
 import {
   writeDisabledArtifactVersionOverrides,
@@ -13,11 +12,6 @@ import {
 export async function persistColumbusState(
   columbusState: ColumbusState,
 ): Promise<void> {
-  await Promise.all(
-    [...columbusState.enabledArtifactVersionOverrides.values()].map(
-      validateLocalOverride,
-    ),
-  );
   const offers = columbusState.hostData.developmentOffers;
   const offeredArtifactVersions = offers
     ? offeredArtifactVersionsOf(offers)

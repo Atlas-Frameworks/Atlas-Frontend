@@ -15,6 +15,33 @@ describe('usePersistOverridesMutation', () => {
     expect(driver.get.result().isPending).toBe(false);
   });
 
+  it('should call validateChangedLocalOverrides with the next and previous columbusState when mutated', async () => {
+    const previousColumbusState = aColumbusState();
+    const nextColumbusState = aColumbusState();
+
+    driver.given
+      .columbusState(previousColumbusState)
+      .given.persist(Promise.resolve())
+      .when.rendered();
+
+    await driver.when.mutated(nextColumbusState);
+
+    expect(driver.get.validateChangedLocalOverrides()).toHaveBeenCalledWith({
+      nextColumbusState,
+      previousColumbusState,
+    });
+  });
+
+  it('should not call persistColumbusState when validation fails', async () => {
+    driver.given
+      .validationFailure(new Error(faker.lorem.sentence()))
+      .when.rendered();
+
+    await driver.when.mutated(aColumbusState());
+
+    expect(driver.get.persistColumbusState()).not.toHaveBeenCalled();
+  });
+
   describe('when persisting succeeds', () => {
     beforeEach(() => {
       driver.given.persist(Promise.resolve()).when.rendered();

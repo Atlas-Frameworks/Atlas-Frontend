@@ -1,24 +1,22 @@
+import type { BadgeState } from '../../../utils/messages/messages';
+
 interface BadgeRefreshDependencies {
-  readCount: () => Promise<number>;
-  publishCount: (count: number) => Promise<void>;
+  readBadgeState: () => Promise<BadgeState>;
+  publishBadgeState: (badgeState: BadgeState) => Promise<void>;
 }
 
 export function createBadgeRefresher({
-  readCount,
-  publishCount,
+  readBadgeState,
+  publishBadgeState,
 }: BadgeRefreshDependencies): () => Promise<void> {
   let refreshQueued = false;
   let activeRefresh: Promise<void> | undefined;
-  let publishedCount: number | undefined;
 
   async function drainRefreshQueue(): Promise<void> {
     while (refreshQueued) {
       refreshQueued = false;
       try {
-        const count = await readCount();
-        if (count === publishedCount) continue;
-        await publishCount(count);
-        publishedCount = count;
+        await publishBadgeState(await readBadgeState());
       } catch {
         continue;
       }

@@ -21,6 +21,10 @@ export interface AtlasRuntimeError {
 }
 
 export interface HostPageState {
+  overrides: AtlasOverrideDocument | undefined;
+  overrideScope: 'all' | 'tab' | undefined;
+  developmentOffers: DevelopmentOffers | undefined;
+  dismissedOfferIds: AtlasDevelopmentOfferIds;
   visibleAppIds: string[];
   runtimeErrors: AtlasRuntimeError[];
 }
@@ -30,9 +34,5 @@ export interface HostData extends HostPageState {
   pageUrl: string;
   catalog: AtlasHostCatalog;
   versions: Record<string, ArtifactVersion[]>;
-  overrides: AtlasOverrideDocument | undefined;
-  overrideScope: 'all' | 'tab' | undefined;
-  developmentOffers: DevelopmentOffers | undefined;
-  dismissedOfferIds: AtlasDevelopmentOfferIds;
   versionErrors: string[];
 }

@@ -7,6 +7,7 @@ import {
   HeadingTestkit,
   IconButtonTestkit,
   RadioGroupTestkit,
+  RadioTestkit,
   TextTestkit,
 } from '@wix/design-system/dist/testkit/testing-library';
 import type { ArtifactOverrideOptions } from '../../types/artifact';
@@ -158,6 +159,8 @@ export class ArtifactOverrideEditorPageDriver {
     cancelClicked: () => this.get.cancelButton().click(),
     clearClicked: () => this.get.clearButton().click(),
     scopeChosen: (scope: Scope) => this.get.radioGroup().selectByValue(scope),
+    productionCardSelected: () =>
+      this.get.radio('override-card-production').click(),
   };
 
   readonly get = {
@@ -191,6 +194,8 @@ export class ArtifactOverrideEditorPageDriver {
         wrapper: this.baseElement,
         dataHook: 'override-scope',
       }),
+    radio: (dataHook: string) =>
+      RadioTestkit({ wrapper: this.baseElement, dataHook }),
     navigate: () => this.navigate,
     navigateMock: () => NavigateMock,
     loadArtifactVersionFromHostTab: () => loadArtifactVersionFromHostTabMock,

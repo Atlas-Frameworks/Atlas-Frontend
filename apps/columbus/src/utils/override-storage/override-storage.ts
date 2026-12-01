@@ -10,13 +10,8 @@ import { normalizeStoredArtifactVersion } from '../artifact-version-utils/artifa
 import {
   OVERRIDE_DOCUMENT_KEY,
   disabledOverridesKey,
-  persistedOverridesKey,
 } from '../storage-keys/storage-keys';
-import {
-  countOverrides,
-  isStoredManifest,
-  isStoredOverrideDocument,
-} from '../override-document/override-document';
+import { isStoredManifest } from '../override-document/override-document';
 
 export interface OverrideStorageLocation {
   hostId: string;
@@ -30,19 +25,6 @@ interface WriteOverrideDocumentOptions {
   documentValue: OverrideDocument;
   scope: Scope;
   dismissedOfferIds: AtlasDevelopmentOfferIds;
-}
-
-export async function readPersistedOverrideDocument(
-  hostData: HostData,
-): Promise<OverrideDocument | undefined> {
-  const key = persistedOverridesKey(hostData.config.hostId);
-  const persisted = await chrome.storage.local.get(key);
-  const value = persisted[key];
-
-  return isStoredOverrideDocument(value) &&
-    value.hostId === hostData.config.hostId
-    ? value
-    : undefined;
 }
 
 export async function writeOverrideDocument({
@@ -64,12 +46,6 @@ export async function writeOverrideDocument({
       { documentValue, scope, dismissedOfferIds },
     ],
   });
-  if (scope !== 'all') return;
-
-  const key = persistedOverridesKey(hostId);
-  if (countOverrides(documentValue))
-    await chrome.storage.local.set({ [key]: documentValue });
-  else await chrome.storage.local.remove(key);
 }
 
 export async function readDisabledArtifactVersionOverrides(
@@ -132,6 +108,17 @@ function persistOverridesInPage(
   const hasDismissedOffers = Object.keys(dismissedOfferIds).length > 0;
 
   if (scope !== 'all') {
+    if (
+      !hasOverrides &&
+      !hasDismissedOffers &&
+      localStorage.getItem(documentKey) === null
+    ) {
+      sessionStorage.removeItem(documentKey);
+      sessionStorage.removeItem(dismissedOffersKey);
+
+      return;
+    }
+
     sessionStorage.setItem(documentKey, serializedDocument);
     sessionStorage.setItem(dismissedOffersKey, serializedDismissedOffers);
 

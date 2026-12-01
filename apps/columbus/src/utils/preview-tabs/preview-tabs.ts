@@ -27,23 +27,24 @@ export async function focusPreviewTab({
 
   if (!previewUrl || launcherTab.id === undefined) return false;
 
-  const previewTab = (await chrome.tabs.query({}))
+  const previewTabs = (await chrome.tabs.query({}))
     .filter(
-      (tab) =>
+      (tab): tab is chrome.tabs.Tab & { id: number } =>
         tab.id !== undefined &&
         tab.id !== launcherTab.id &&
         showsPreview({ tabUrl: tab.url, previewUrl }),
     )
     .sort(
       (first, second) => (second.lastAccessed ?? 0) - (first.lastAccessed ?? 0),
-    )[0];
+    );
+  const previewTab = previewTabs[0];
 
-  if (previewTab?.id === undefined) return false;
+  if (!previewTab) return false;
 
   await chrome.tabs.update(previewTab.id, { active: true });
   if (previewTab.windowId !== undefined)
     await chrome.windows.update(previewTab.windowId, { focused: true });
-  await chrome.tabs.reload(previewTab.id);
+  await Promise.all(previewTabs.map((tab) => chrome.tabs.reload(tab.id)));
   await chrome.tabs.remove(launcherTab.id);
 
   return true;

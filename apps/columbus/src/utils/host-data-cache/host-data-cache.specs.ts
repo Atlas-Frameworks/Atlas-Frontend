@@ -177,7 +177,7 @@ describe('writeHostDataCache', () => {
       visibleAppIds: [faker.string.uuid()],
       runtimeErrors: [{ message: faker.lorem.sentence() }],
     });
-    const { visibleAppIds, runtimeErrors, ...cachedHostData } = hostData;
+    const { config, pageUrl, catalog, versions, versionErrors } = hostData;
     const tabId = faker.number.int();
     const tabUrl = faker.internet.url();
 
@@ -185,7 +185,11 @@ describe('writeHostDataCache', () => {
 
     expect(
       driver.get.sessionStorageItem(`atlas.host-data-cache.${tabId}`),
-    ).toStrictEqual({ hostData: cachedHostData, tabId, tabUrl });
+    ).toStrictEqual({
+      hostData: { config, pageUrl, catalog, versions, versionErrors },
+      tabId,
+      tabUrl,
+    });
   });
 });
 

@@ -1,5 +1,6 @@
 import {
   BADGE_BACKGROUND_COLOR,
+  BADGE_LOAD_ERROR_BACKGROUND_COLOR,
   BADGE_TEXT_COLOR,
 } from '../../utils/constants/constants';
 import { CONTROL_PORT_PARAMETER } from '../../utils/control-port/control-port';
@@ -8,13 +9,15 @@ import { actionIconPathsFor } from '../../utils/action-icon-theme/action-icon-th
 import { messageFromError } from '../../utils/errors/errors';
 import { focusPreviewTab } from '../../utils/preview-tabs/preview-tabs';
 import {
+  type BadgeState,
   isActionThemeMessage,
+  isBadgeStateMessage,
   isFocusPreviewRequest,
   isLoadDevelopmentSessionRequest,
-  isOverrideCountMessage,
   isRecord,
   type LoadDevelopmentSessionRequest,
 } from '../../utils/messages/messages';
+import { controlPortKey } from '../../utils/storage-keys/storage-keys';
 import { loadDevelopmentSession } from '../development-session/development-session-background/development-session-background';
 
 chrome.tabs.onUpdated.addListener((tabId, changeInfo) => {
@@ -48,8 +51,8 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
     return;
   }
 
-  if (isOverrideCountMessage(message) && typeof sender.tab?.id === 'number') {
-    void updateActionBadge(sender.tab.id, message.overrideCount);
+  if (isBadgeStateMessage(message) && typeof sender.tab?.id === 'number') {
+    void updateActionBadge({ tabId: sender.tab.id, ...message });
   }
 });
 
@@ -67,14 +70,33 @@ async function loadForTab(
 
   return loadDevelopmentSession(request, {
     fetchJson: fetchDevelopmentSession,
+    readRememberedControlPort,
+    rememberControlPort,
   });
+}
+
+async function readRememberedControlPort(origin: string): Promise<unknown> {
+  const key = controlPortKey(origin);
+
+  return (await chrome.storage.session.get(key))[key];
+}
+
+async function rememberControlPort({
+  origin,
+  controlPort,
+}: {
+  origin: string;
+  controlPort: number;
+}): Promise<void> {
+  await chrome.storage.session.set({ [controlPortKey(origin)]: controlPort });
 }
 
 async function fetchDevelopmentSession(url: string): Promise<unknown> {
   const response = await fetch(url, {
     cache: 'no-store',
     signal: AbortSignal.timeout(5_000),
-  });
+  }).catch(() => undefined);
+  if (!response || response.status === 503) return undefined;
   if (!response.ok) {
     const body: unknown = await response.json().catch(() => undefined);
     throw new Error(
@@ -87,18 +109,28 @@ async function fetchDevelopmentSession(url: string): Promise<unknown> {
   return response.json();
 }
 
-async function updateActionBadge(
-  tabId: number,
-  overrideCount: number,
-): Promise<void> {
+async function updateActionBadge({
+  tabId,
+  overrideCount,
+  hasLoadError,
+}: BadgeState & { tabId: number }): Promise<void> {
   await chrome.action.setBadgeBackgroundColor({
-    color: BADGE_BACKGROUND_COLOR,
+    tabId,
+    color: hasLoadError
+      ? BADGE_LOAD_ERROR_BACKGROUND_COLOR
+      : BADGE_BACKGROUND_COLOR,
   });
   await chrome.action.setBadgeTextColor?.({ color: BADGE_TEXT_COLOR });
   await chrome.action.setBadgeText({
     tabId,
-    text: overrideCount > 0 ? String(overrideCount) : '',
+    text: badgeTextOf({ overrideCount, hasLoadError }),
   });
+}
+
+function badgeTextOf({ overrideCount, hasLoadError }: BadgeState): string {
+  if (overrideCount > 0) return String(overrideCount);
+
+  return hasLoadError ? '!' : '';
 }
 
 function previewIdentity(value: string): string {

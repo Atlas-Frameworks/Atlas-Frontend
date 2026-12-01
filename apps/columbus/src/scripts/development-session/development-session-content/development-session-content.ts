@@ -8,8 +8,6 @@ import {
 import {
   CONTROL_PORT_PARAMETER,
   parseControlPort,
-  rememberControlPort,
-  rememberedControlPort,
 } from '../../../utils/control-port/control-port';
 import { messageFromError } from '../../../utils/errors/errors';
 import {
@@ -17,7 +15,9 @@ import {
   loadDevelopmentSessionRequest,
 } from '../../../utils/messages/messages';
 
-const controlPort = readControlPort();
+const controlPort = parseControlPort(
+  new URL(location.href).searchParams.get(CONTROL_PORT_PARAMETER),
+);
 removeControlPortFromAddressBar();
 installBridgeMarker();
 window.addEventListener('message', relayDevelopmentSessionRequest);
@@ -86,16 +86,6 @@ function publishResponse(
     ...(response?.error ? { error: response.error } : {}),
   };
   window.postMessage(message, location.origin);
-}
-
-function readControlPort(): number | undefined {
-  const port = parseControlPort(
-    new URL(location.href).searchParams.get(CONTROL_PORT_PARAMETER),
-  );
-  if (port === undefined) return rememberedControlPort();
-  rememberControlPort(port);
-
-  return port;
 }
 
 function removeControlPortFromAddressBar(): void {

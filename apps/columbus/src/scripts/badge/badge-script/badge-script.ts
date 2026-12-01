@@ -4,40 +4,39 @@ import { hasAtlasBootstrapSignature } from '../atlas-bootstrap-signature/atlas-b
 import { messageFromError } from '../../../utils/errors/errors';
 import {
   actionThemeMessage,
+  type BadgeState,
+  badgeStateMessage,
   isInspectHostRequest,
   isLoadArtifactVersionRequest,
   isReadPageStateRequest,
   isRecord,
-  overrideCountMessage,
 } from '../../../utils/messages/messages';
-import {
-  OVERRIDE_DOCUMENT_KEY,
-  persistedOverridesKey,
-} from '../../../utils/storage-keys/storage-keys';
+import { OVERRIDE_DOCUMENT_KEY } from '../../../utils/storage-keys/storage-keys';
 import {
   countOverrides,
   isStoredOverrideDocument,
 } from '../../../utils/override-document/override-document';
 import { readDevelopmentOffers } from '../../../utils/development-offers/development-offers';
-import type { DevelopmentOffers } from '../../../types/host-data';
+import type { HostPageState } from '../../../types/host-data';
 import { createArtifactRegistry } from '../../../utils/artifact-registry/artifact-registry';
 import { inspectAtlasHost } from '../../../utils/inspect-atlas-host/inspect-atlas-host';
+import { fetchWithTimeout } from '../../../utils/manifest-fetch/manifest-fetch';
 import {
   readDismissedOfferIds,
   readRuntimeErrors,
+  readStoredOverrides,
   readVisibleAppIds,
 } from '../../../utils/page-runtime-state/page-runtime-state';
 
 const REFRESH_INTERVAL_MS = 2_000;
 const darkColorScheme = window.matchMedia('(prefers-color-scheme: dark)');
 const artifactRegistry = createArtifactRegistry();
-let runtimeConfigPromise: Promise<{ hostId?: string } | undefined> | undefined;
-let developmentOffers: DevelopmentOffers | undefined;
+let runtimeConfig: { hostId?: string } | undefined;
 
 const refreshBadge = createBadgeRefresher({
-  readCount: readOverrideCount,
-  publishCount: async (overrideCount) => {
-    await chrome.runtime.sendMessage(overrideCountMessage(overrideCount));
+  readBadgeState,
+  publishBadgeState: async (badgeState) => {
+    await chrome.runtime.sendMessage(badgeStateMessage(badgeState));
   },
 });
 
@@ -57,15 +56,12 @@ chrome.runtime.onMessage.addListener((message, _sender, sendResponse) => {
     return true;
   }
   if (isReadPageStateRequest(message)) {
-    sendResponse({
-      ok: true,
-      pageState: {
-        visibleAppIds: readVisibleAppIds(),
-        runtimeErrors: readRuntimeErrors(),
-      },
-    });
+    void readHostPageState().then(
+      (pageState) => sendResponse({ ok: true, pageState }),
+      (error) => sendResponse({ ok: false, error: messageFromError(error) }),
+    );
 
-    return false;
+    return true;
   }
   if (isLoadArtifactVersionRequest(message)) {
     void artifactRegistry
@@ -89,9 +85,30 @@ async function publishActionTheme(): Promise<void> {
 
 async function startBadgeRefresh(): Promise<void> {
   await refreshBadge();
-  if (await readRuntimeConfig()) {
+  if (hasAtlasBootstrapSignature(document)) {
     window.setInterval(() => void refreshBadge(), REFRESH_INTERVAL_MS);
   }
+}
+
+async function readHostPageState(): Promise<HostPageState> {
+  const hostId = (await readRuntimeConfig())?.hostId;
+
+  if (!hostId) throw new Error('Active page has no Atlas host id.');
+
+  return {
+    ...readStoredOverrides(OVERRIDE_DOCUMENT_KEY, hostId),
+    developmentOffers: await readDevelopmentOffers(hostId),
+    dismissedOfferIds: readDismissedOfferIds(hostId),
+    visibleAppIds: readVisibleAppIds(),
+    runtimeErrors: readRuntimeErrors(),
+  };
+}
+
+async function readBadgeState(): Promise<BadgeState> {
+  return {
+    overrideCount: await readOverrideCount(),
+    hasLoadError: readRuntimeErrors().length > 0,
+  };
 }
 
 async function readOverrideCount(): Promise<number> {
@@ -103,20 +120,17 @@ async function readOverrideCount(): Promise<number> {
 
   if (!hostId) return stored ? countStoredOverrides(parseJson(stored)) : 0;
 
-  const document = stored
-    ? parseJson(stored)
-    : (await chrome.storage.local.get(persistedOverridesKey(hostId)))[
-        persistedOverridesKey(hostId)
-      ];
-  const selection = isStoredOverrideDocument(document)
-    ? {
-        overrides: document.overrides,
-        ...(document.hostOverride
-          ? { hostOverride: document.hostOverride }
-          : {}),
-      }
-    : { overrides: [] };
-  developmentOffers ??= await readDevelopmentOffers(hostId);
+  const storedDocument = stored ? parseJson(stored) : undefined;
+  const selection =
+    isStoredOverrideDocument(storedDocument) && storedDocument.hostId === hostId
+      ? {
+          overrides: storedDocument.overrides,
+          ...(storedDocument.hostOverride
+            ? { hostOverride: storedDocument.hostOverride }
+            : {}),
+        }
+      : { overrides: [] };
+  const developmentOffers = await readDevelopmentOffers(hostId);
 
   return countOverrides(
     developmentOffers
@@ -130,18 +144,16 @@ async function readOverrideCount(): Promise<number> {
 }
 
 async function readRuntimeConfig(): Promise<{ hostId?: string } | undefined> {
-  runtimeConfigPromise ??= fetchRuntimeConfig();
+  runtimeConfig ??= await fetchRuntimeConfig();
 
-  return runtimeConfigPromise;
+  return runtimeConfig;
 }
 
 async function fetchRuntimeConfig(): Promise<{ hostId?: string } | undefined> {
   if (!hasAtlasBootstrapSignature(document)) return undefined;
 
   try {
-    const response = await fetch('/atlas.runtime.json', {
-      cache: 'no-store',
-    });
+    const response = await fetchWithTimeout('/atlas.runtime.json');
     if (!response.ok) return undefined;
 
     const value: unknown = await response.json();

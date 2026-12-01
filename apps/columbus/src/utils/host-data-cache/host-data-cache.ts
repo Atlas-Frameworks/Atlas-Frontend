@@ -40,9 +40,9 @@ export async function writeHostDataCache({
   tabId,
   tabUrl,
 }: WriteHostDataCacheOptions): Promise<void> {
-  const { visibleAppIds, runtimeErrors, ...cachedHostData } = hostData;
+  const { config, pageUrl, catalog, versions, versionErrors } = hostData;
   const snapshot: HostDataSnapshot = {
-    hostData: cachedHostData,
+    hostData: { config, pageUrl, catalog, versions, versionErrors },
     tabId,
     tabUrl,
   };

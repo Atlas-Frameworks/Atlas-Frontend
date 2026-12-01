@@ -6,9 +6,13 @@ import {
   EmptyStateTestkit,
   LoaderTestkit,
   TextButtonTestkit,
+  TextTestkit,
 } from '@wix/design-system/dist/testkit/testing-library';
 import type { HostStatus } from '../../types/host-status';
-import { OVERRIDE_STATUSES } from '../../types/override-status';
+import {
+  OVERRIDE_STATUSES,
+  type OverrideStatus,
+} from '../../types/override-status';
 import type { useHost as useHostType } from '../../hooks/useHost/useHost';
 import type { OverridesValue } from '../../hooks/useOverrides/useOverrides';
 import { SCOPES } from '../../types/columbus-state';
@@ -31,6 +35,8 @@ export class ArtifactsListPageDriver {
   ]);
   private hostMessage = faker.lorem.sentence();
   private hasOverrides = faker.datatype.boolean();
+  private overrideStatus = faker.helpers.arrayElement(OVERRIDE_STATUSES);
+  private overrideMessage = faker.lorem.sentence();
   private actionsDisabled = faker.datatype.boolean();
   private readonly loadHost =
     jest.fn<ReturnType<typeof useHostType>['loadHost']>();
@@ -50,6 +56,16 @@ export class ArtifactsListPageDriver {
     },
     hostMessage: (message: string) => {
       this.hostMessage = message;
+
+      return this;
+    },
+    overrideStatus: (status: OverrideStatus) => {
+      this.overrideStatus = status;
+
+      return this;
+    },
+    overrideMessage: (message: string) => {
+      this.overrideMessage = message;
 
       return this;
     },
@@ -76,8 +92,8 @@ export class ArtifactsListPageDriver {
       useOverridesMock.mockReturnValue({
         hasOverrides: this.hasOverrides,
         scope: faker.helpers.arrayElement(SCOPES),
-        status: faker.helpers.arrayElement(OVERRIDE_STATUSES),
-        message: faker.lorem.sentence(),
+        status: this.overrideStatus,
+        message: this.overrideMessage,
         clearAllOverrides: this.clearAllOverrides,
         clearOverride: jest.fn<OverridesValue['clearOverride']>(),
         saveOverride: jest.fn<OverridesValue['saveOverride']>(),
@@ -92,6 +108,8 @@ export class ArtifactsListPageDriver {
   };
 
   readonly get = {
+    overridesError: () =>
+      TextTestkit({ wrapper: this.baseElement, dataHook: 'overrides-error' }),
     loader: () =>
       LoaderTestkit({ wrapper: this.baseElement, dataHook: 'host-loader' }),
     emptyState: () =>

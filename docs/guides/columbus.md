@@ -84,7 +84,7 @@ A version is disabled in the list when its manifest does not support the current
 
 When `npx atlas dev` runs, it serves the development session on port 4400 by default. On every load of a deployed Atlas page, Columbus asks the development session for the local builds it offers, and the loader applies them automatically. You do not need to enter a custom URL.
 
-If you start `npx atlas dev` with another `--control-port`, open the preview URL that `npx atlas dev` prints. That URL carries the port, and Columbus remembers it for the tab.
+If you start `npx atlas dev` with another `--control-port`, open the preview URL that `npx atlas dev` prints. That URL carries the port, and Columbus remembers it for that origin in every tab until the browser restarts.
 
 See [Local development](local-development.md#run-inside-a-deployed-page) for the complete workflow.
 

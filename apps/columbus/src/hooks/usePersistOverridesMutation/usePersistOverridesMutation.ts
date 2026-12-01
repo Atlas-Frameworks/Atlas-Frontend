@@ -1,4 +1,5 @@
 import { useMutation, useMutationState } from '@tanstack/react-query';
+import { validateChangedLocalOverrides } from '../../utils/local-override/local-override';
 import { persistColumbusState } from '../../utils/persist-overrides/persist-overrides';
 import { failureMessage } from '../../utils/errors/errors';
 import type { ColumbusState } from '../../types/columbus-state';
@@ -26,7 +27,11 @@ export function usePersistOverridesMutation(): PersistOverridesMutation {
     PersistOverridesContext
   >({
     mutationKey: PERSIST_OVERRIDES_MUTATION_KEY,
-    mutationFn: persistOverrides,
+    mutationFn: (nextColumbusState) =>
+      persistOverrides({
+        nextColumbusState,
+        previousColumbusState: columbusState,
+      }),
     onMutate: (nextColumbusState) => {
       setColumbusState(nextColumbusState);
 
@@ -51,9 +56,19 @@ export function usePersistOverridesMutation(): PersistOverridesMutation {
   };
 }
 
-async function persistOverrides(columbusState: ColumbusState): Promise<void> {
+async function persistOverrides({
+  nextColumbusState,
+  previousColumbusState,
+}: {
+  nextColumbusState: ColumbusState;
+  previousColumbusState: ColumbusState | undefined;
+}): Promise<void> {
   try {
-    await persistColumbusState(columbusState);
+    await validateChangedLocalOverrides({
+      nextColumbusState,
+      previousColumbusState,
+    });
+    await persistColumbusState(nextColumbusState);
   } catch (error) {
     throw new Error(
       failureMessage(

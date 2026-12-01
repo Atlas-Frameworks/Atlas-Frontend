@@ -1,5 +1,7 @@
 import { faker } from '@faker-js/faker';
 import {
+  badgeStateMessage,
+  isBadgeStateMessage,
   actionThemeMessage,
   inspectHostRequest,
   isActionThemeMessage,
@@ -8,13 +10,11 @@ import {
   isLoadArtifactVersionRequest,
   isLoadDevelopmentSessionRequest,
   isManifestResponse,
-  isOverrideCountMessage,
   isPageStateResponse,
   isReadPageStateRequest,
   isRecord,
   loadArtifactVersionRequest,
   loadDevelopmentSessionRequest,
-  overrideCountMessage,
   readPageStateRequest,
 } from './messages';
 
@@ -60,19 +60,32 @@ describe('isLoadArtifactVersionRequest', () => {
   });
 });
 
-describe('isOverrideCountMessage', () => {
+describe('isBadgeStateMessage', () => {
   it('should accept the message when built by its constructor', () => {
-    const message = overrideCountMessage(faker.number.int({ min: 0 }));
+    const message = badgeStateMessage({
+      overrideCount: faker.number.int({ min: 0 }),
+      hasLoadError: faker.datatype.boolean(),
+    });
 
-    expect(isOverrideCountMessage(message)).toBe(true);
+    expect(isBadgeStateMessage(message)).toBe(true);
   });
 
   it('should reject the message when the count is negative', () => {
-    const message = overrideCountMessage(
-      faker.number.int({ min: -100, max: -1 }),
-    );
+    const message = badgeStateMessage({
+      overrideCount: faker.number.int({ min: -100, max: -1 }),
+      hasLoadError: faker.datatype.boolean(),
+    });
 
-    expect(isOverrideCountMessage(message)).toBe(false);
+    expect(isBadgeStateMessage(message)).toBe(false);
+  });
+
+  it('should reject the message when the load error flag is missing', () => {
+    expect(
+      isBadgeStateMessage({
+        type: 'atlas.badge-state',
+        overrideCount: faker.number.int({ min: 0 }),
+      }),
+    ).toBe(false);
   });
 });
 
@@ -94,7 +107,11 @@ describe('isActionThemeMessage', () => {
   });
 
   it('should reject the message when its type differs', () => {
-    expect(isActionThemeMessage(overrideCountMessage(1))).toBe(false);
+    expect(
+      isActionThemeMessage(
+        badgeStateMessage({ overrideCount: 1, hasLoadError: false }),
+      ),
+    ).toBe(false);
   });
 });
 

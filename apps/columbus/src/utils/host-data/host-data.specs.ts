@@ -59,38 +59,5 @@ describe('readHostData', () => {
         tabId: tab.id,
       });
     });
-
-    it('should fill in the persisted overrides when the page reports none', async () => {
-      const persisted = {
-        schemaVersion: '1' as const,
-        hostId: faker.string.uuid(),
-        overrides: [],
-        generatedAt: faker.date.recent().toISOString(),
-      };
-
-      driver.given
-        .hostTab({ tab, hostData: aHostData({ overrides: undefined }) })
-        .given.persistedOverrideDocument(persisted);
-
-      expect((await readHostData()).hostData.overrides).toBe(persisted);
-    });
-
-    it('should keep the page overrides when the page reports them', async () => {
-      const pageOverrides = {
-        schemaVersion: '1' as const,
-        hostId: faker.string.uuid(),
-        overrides: [],
-        generatedAt: faker.date.recent().toISOString(),
-      };
-
-      driver.given
-        .hostTab({ tab, hostData: aHostData({ overrides: pageOverrides }) })
-        .given.persistedOverrideDocument({
-          ...pageOverrides,
-          hostId: faker.string.uuid(),
-        });
-
-      expect((await readHostData()).hostData.overrides).toBe(pageOverrides);
-    });
   });
 });

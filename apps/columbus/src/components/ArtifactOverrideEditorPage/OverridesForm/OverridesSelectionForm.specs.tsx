@@ -7,6 +7,7 @@ import { OverridesSelectionFormDriver } from './OverridesSelectionForm.driver';
 const NOT_CUSTOM_TYPES = ['production', 'pr'] satisfies OverrideType[];
 const NOT_PRODUCTION_TYPES = ['custom', 'pr'] satisfies OverrideType[];
 const NOT_PR_TYPES = ['custom', 'production'] satisfies OverrideType[];
+const EMPTY_SELECTION_TYPES = ['custom', 'pr'] satisfies OverrideType[];
 
 describe('OverridesSelectionForm', () => {
   let driver: OverridesSelectionFormDriver;
@@ -226,7 +227,7 @@ describe('OverridesSelectionForm', () => {
       );
     });
 
-    it.each(OVERRIDE_TYPES)(
+    it.each(EMPTY_SELECTION_TYPES)(
       'should call onChange with empty selection of type %s when its card is selected',
       async (type) => {
         const current = faker.helpers.arrayElement(
@@ -244,6 +245,43 @@ describe('OverridesSelectionForm', () => {
         });
       },
     );
+  });
+
+  it('should call onChange with the deployed version key when the production card is selected and the deployed version is a production version', async () => {
+    const deployed = anAppManifest({ channel: 'production' });
+
+    driver.given
+      .selection({ type: 'custom', value: faker.internet.url() })
+      .given.overrideOptions(
+        anArtifactOverrideOptions({ deployedArtifactVersion: deployed }),
+      )
+      .when.rendered();
+
+    await driver.when.overrideTypeSelected('production');
+
+    expect(driver.get.changeMock()).toHaveBeenCalledWith({
+      type: 'production',
+      value: `production:${deployed.version}:${deployed.buildId}`,
+    });
+  });
+
+  it('should call onChange with an empty production selection when the production card is selected and the deployed version is a pr version', async () => {
+    driver.given
+      .selection({ type: 'custom', value: faker.internet.url() })
+      .given.overrideOptions(
+        anArtifactOverrideOptions({
+          deployedArtifactVersion: anAppManifest({ channel: 'pr' }),
+          productionArtifactVersions: [anAppManifest()],
+        }),
+      )
+      .when.rendered();
+
+    await driver.when.overrideTypeSelected('production');
+
+    expect(driver.get.changeMock()).toHaveBeenCalledWith({
+      type: 'production',
+      value: '',
+    });
   });
 
   it('should call onChange with production selection of chosen version key when the selection type is production and a production version that supports the host is chosen', async () => {

@@ -30,7 +30,7 @@ export interface FakeChrome {
   tabMessages: Array<{ tabId: number; message: unknown }>;
   runtimeMessages: unknown[];
   badgeTexts: Array<{ tabId?: number; text: string }>;
-  badgeBackgroundColors: string[];
+  badgeBackgroundColors: Array<{ tabId?: number; color: string }>;
   badgeTextColors: string[];
   actionIconPaths: Array<Record<string, string>>;
   onTabMessage: (tabId: number, message: unknown) => Promise<unknown>;
@@ -137,8 +137,11 @@ export function installFakeChrome(): FakeChrome {
         setIcon: async ({ path }: { path: Record<string, string> }) => {
           fake.actionIconPaths.push(path);
         },
-        setBadgeBackgroundColor: async ({ color }: { color: string }) => {
-          fake.badgeBackgroundColors.push(color);
+        setBadgeBackgroundColor: async (details: {
+          tabId?: number;
+          color: string;
+        }) => {
+          fake.badgeBackgroundColors.push(details);
         },
         setBadgeTextColor: async ({ color }: { color: string }) => {
           fake.badgeTextColors.push(color);

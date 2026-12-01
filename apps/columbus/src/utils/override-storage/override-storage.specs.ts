@@ -3,64 +3,12 @@ import { aHostManifest, anAppManifest } from '@atlas/testkit';
 import { aHostData } from '../../testkit/host-data.testkit';
 import {
   readDisabledArtifactVersionOverrides,
-  readPersistedOverrideDocument,
   writeDisabledArtifactVersionOverrides,
   writeOverrideDocument,
 } from './override-storage';
 import { OverrideStorageDriver } from './override-storage.driver';
 
 const DOCUMENT_KEY = 'atlas.runtime-overrides';
-
-describe('readPersistedOverrideDocument', () => {
-  let driver: OverrideStorageDriver;
-
-  beforeEach(() => {
-    driver = new OverrideStorageDriver();
-  });
-
-  it('should return nothing when no document is stored', async () => {
-    await expect(
-      readPersistedOverrideDocument(aHostData()),
-    ).resolves.toBeUndefined();
-  });
-
-  it('should return the document when a valid one is stored for the host', async () => {
-    const hostData = aHostData();
-    const document = {
-      schemaVersion: '1',
-      hostId: hostData.config.hostId,
-      overrides: [],
-      generatedAt: faker.date.recent().toISOString(),
-    };
-
-    driver.given.extensionStorageItem(
-      `atlas.overrides.${hostData.config.hostId}`,
-      document,
-    );
-
-    await expect(readPersistedOverrideDocument(hostData)).resolves.toBe(
-      document,
-    );
-  });
-
-  it('should return nothing when the stored document belongs to another host', async () => {
-    const hostData = aHostData();
-
-    driver.given.extensionStorageItem(
-      `atlas.overrides.${hostData.config.hostId}`,
-      {
-        schemaVersion: '1',
-        hostId: faker.string.uuid(),
-        overrides: [],
-        generatedAt: faker.date.recent().toISOString(),
-      },
-    );
-
-    await expect(
-      readPersistedOverrideDocument(hostData),
-    ).resolves.toBeUndefined();
-  });
-});
 
 describe('writeOverrideDocument', () => {
   let driver: OverrideStorageDriver;
@@ -102,13 +50,51 @@ describe('writeOverrideDocument', () => {
         ),
       ).toStrictEqual(dismissedOfferIds);
     });
+  });
 
-    it('should not persist the document in extension storage when written', () => {
+  describe('when scope is tab, the document is empty, and no offer is dismissed', () => {
+    const hostData = aHostData();
+    const dismissedOffersKey = `atlas.dismissed-development-offers.${hostData.config.hostId}`;
+    const write = () =>
+      writeOverrideDocument({
+        tabId: faker.number.int(),
+        hostData,
+        documentValue: {
+          schemaVersion: '1',
+          hostId: hostData.config.hostId,
+          overrides: [],
+          generatedAt: faker.date.recent().toISOString(),
+        },
+        scope: 'tab',
+        dismissedOfferIds: {},
+      });
+
+    it('should remove the document from page session storage when page local storage has no document', async () => {
+      driver.given.pageSessionStorageItem(DOCUMENT_KEY, '{}');
+
+      await write();
+
+      expect(driver.get.pageSessionStorageItem(DOCUMENT_KEY)).toBeUndefined();
+    });
+
+    it('should remove the dismissed offer ids from page session storage when page local storage has no document', async () => {
+      driver.given.pageSessionStorageItem(dismissedOffersKey, '{}');
+
+      await write();
+
       expect(
-        driver.get.extensionStorageItem(
-          `atlas.overrides.${hostData.config.hostId}`,
-        ),
+        driver.get.pageSessionStorageItem(dismissedOffersKey),
       ).toBeUndefined();
+    });
+
+    it('should keep the empty document in page session storage when page local storage has a document', async () => {
+      driver.given.pageLocalStorageItem(DOCUMENT_KEY, '{}');
+
+      await write();
+
+      expect(driver.get.pageSessionStorageItem(DOCUMENT_KEY)).toMatchObject({
+        overrides: [],
+      });
     });
   });
 
@@ -176,14 +162,6 @@ describe('writeOverrideDocument', () => {
           documentValue,
         );
       });
-
-      it('should persist the document in extension storage when written', () => {
-        expect(
-          driver.get.extensionStorageItem(
-            `atlas.overrides.${hostData.config.hostId}`,
-          ),
-        ).toStrictEqual(documentValue);
-      });
     });
   });
 
@@ -237,27 +215,6 @@ describe('writeOverrideDocument', () => {
 
       expect(
         driver.get.pageSessionStorageItem(dismissedOffersKey),
-      ).toBeUndefined();
-    });
-
-    it('should remove the persisted document from extension storage when written', async () => {
-      driver.given.extensionStorageItem(
-        `atlas.overrides.${hostData.config.hostId}`,
-        documentValue,
-      );
-
-      await writeOverrideDocument({
-        tabId: faker.number.int(),
-        hostData,
-        documentValue,
-        scope: 'all',
-        dismissedOfferIds,
-      });
-
-      expect(
-        driver.get.extensionStorageItem(
-          `atlas.overrides.${hostData.config.hostId}`,
-        ),
       ).toBeUndefined();
     });
 

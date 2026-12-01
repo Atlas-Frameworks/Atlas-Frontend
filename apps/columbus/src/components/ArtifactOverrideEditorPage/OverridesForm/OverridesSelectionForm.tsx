@@ -5,6 +5,7 @@ import type {
 } from '../../../types/artifact';
 import { Box, Input } from '@wix/design-system';
 import { OverrideVersionDropdown } from './OverrideVersionDropdown/OverrideVersionDropdown';
+import { deployedProductionSelection } from '../../../utils/artifact-version-utils/artifact-version-utils';
 
 interface OverridesSelectionFormProps {
   selection: OverrideSelection;
@@ -45,7 +46,13 @@ export const OverridesSelectionForm = ({
         title="Production"
         checked={selection.type === 'production'}
         disabled={overrideOptions.productionArtifactVersions.length === 0}
-        onSelect={() => onChange({ type: 'production', value: '' })}
+        onSelect={() =>
+          onChange(
+            deployedProductionSelection(
+              overrideOptions.deployedArtifactVersion,
+            ),
+          )
+        }
       >
         <OverrideVersionDropdown
           dataHook="override-version-production"

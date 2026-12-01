@@ -63,6 +63,16 @@ export class BackgroundDriver {
 
       return this;
     },
+    fetchFailure: (error: Error) => {
+      fetch.mockRejectedValue(error);
+
+      return this;
+    },
+    sessionStorageItem: (key: string, value: unknown) => {
+      this.chrome.sessionStorage.set(key, value);
+
+      return this;
+    },
     fetchResponse: (response: Response) => {
       fetch.mockResolvedValue(response);
 
@@ -97,6 +107,7 @@ export class BackgroundDriver {
     loadDevelopmentSession: () => loadDevelopmentSession,
     focusPreviewTab: () => focusPreviewTab,
     fetch: () => fetch,
+    sessionStorageItem: (key: string) => this.chrome.sessionStorage.get(key),
     actionIconPaths: () => this.chrome.actionIconPaths,
     badgeTexts: () => this.chrome.badgeTexts,
     badgeBackgroundColors: () => this.chrome.badgeBackgroundColors,

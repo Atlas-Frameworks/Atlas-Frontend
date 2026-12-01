@@ -8,11 +8,83 @@ import {
 import {
   baseUrlFromRemoteEntry,
   createCustomArtifactVersion,
+  deployedProductionSelection,
   isArtifactVersionSupportedByHost,
+  isDeployedVersionSelection,
   normalizeStoredArtifactVersion,
   versionBuildIdLabel,
   versionLabel,
 } from './artifact-version-utils';
+
+describe('deployedProductionSelection', () => {
+  it('should return a production selection of the deployed version key when the deployed version is a production version', () => {
+    const deployed = anAppManifest({ channel: 'production' });
+
+    expect(deployedProductionSelection(deployed)).toStrictEqual({
+      type: 'production',
+      value: `production:${deployed.version}:${deployed.buildId}`,
+    });
+  });
+
+  it('should return an empty production selection when the deployed version is a pr version', () => {
+    expect(
+      deployedProductionSelection(anAppManifest({ channel: 'pr' })),
+    ).toStrictEqual({ type: 'production', value: '' });
+  });
+});
+
+describe('isDeployedVersionSelection', () => {
+  it('should return true when the selection is the key of the deployed production version', () => {
+    const deployed = anAppManifest({ channel: 'production' });
+
+    expect(
+      isDeployedVersionSelection({
+        deployedArtifactVersion: deployed,
+        selection: {
+          type: 'production',
+          value: `production:${deployed.version}:${deployed.buildId}`,
+        },
+      }),
+    ).toBe(true);
+  });
+
+  it('should return false when the selection is another production version', () => {
+    expect(
+      isDeployedVersionSelection({
+        deployedArtifactVersion: anAppManifest({ channel: 'production' }),
+        selection: { type: 'production', value: faker.string.uuid() },
+      }),
+    ).toBe(false);
+  });
+
+  it('should return false when the selection type is pr', () => {
+    const deployed = anAppManifest({ channel: 'production' });
+
+    expect(
+      isDeployedVersionSelection({
+        deployedArtifactVersion: deployed,
+        selection: {
+          type: 'pr',
+          value: `production:${deployed.version}:${deployed.buildId}`,
+        },
+      }),
+    ).toBe(false);
+  });
+
+  it('should return false when the deployed version is a local version', () => {
+    const deployed = anAppManifest({ channel: 'local' });
+
+    expect(
+      isDeployedVersionSelection({
+        deployedArtifactVersion: deployed,
+        selection: {
+          type: 'production',
+          value: `local:${deployed.version}:${deployed.buildId}`,
+        },
+      }),
+    ).toBe(false);
+  });
+});
 
 describe('createCustomArtifactVersion', () => {
   it('should build a local manifest when the raw url is a base url', () => {

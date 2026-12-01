@@ -1,6 +1,14 @@
 import { faker } from '@faker-js/faker';
+import type { BadgeState } from '../../../utils/messages/messages';
 import { createBadgeRefresher } from './badge-refresh';
 import { BadgeRefreshDriver } from './badge-refresh.driver';
+
+function aBadgeState(): BadgeState {
+  return {
+    overrideCount: faker.number.int({ min: 0 }),
+    hasLoadError: faker.datatype.boolean(),
+  };
+}
 
 describe('createBadgeRefresher', () => {
   let driver: BadgeRefreshDriver;
@@ -9,76 +17,76 @@ describe('createBadgeRefresher', () => {
     driver = new BadgeRefreshDriver();
   });
 
-  it('should publish the count when refreshed', async () => {
-    const count = faker.number.int();
+  it('should publish the badge state when refreshed', async () => {
+    const badgeState = aBadgeState();
     const refresh = createBadgeRefresher({
-      readCount: driver.get.readCount(),
-      publishCount: driver.get.publishCount(),
+      readBadgeState: driver.get.readBadgeState(),
+      publishBadgeState: driver.get.publishBadgeState(),
     });
 
-    driver.given.count(count);
+    driver.given.badgeState(badgeState);
 
     await refresh();
 
-    expect(driver.get.publishCount()).toHaveBeenCalledWith(count);
+    expect(driver.get.publishBadgeState()).toHaveBeenCalledWith(badgeState);
   });
 
-  it('should publish once when the count is unchanged between refreshes', async () => {
-    const count = faker.number.int();
+  it('should publish again when the badge state is unchanged between refreshes', async () => {
+    const badgeState = aBadgeState();
     const refresh = createBadgeRefresher({
-      readCount: driver.get.readCount(),
-      publishCount: driver.get.publishCount(),
+      readBadgeState: driver.get.readBadgeState(),
+      publishBadgeState: driver.get.publishBadgeState(),
     });
 
-    driver.given.count(count).given.count(count);
+    driver.given.badgeState(badgeState).given.badgeState(badgeState);
 
     await refresh();
     await refresh();
 
-    expect(driver.get.publishCount()).toHaveBeenCalledTimes(1);
+    expect(driver.get.publishBadgeState()).toHaveBeenCalledTimes(2);
   });
 
   it('should publish once when the second read fails', async () => {
     const refresh = createBadgeRefresher({
-      readCount: driver.get.readCount(),
-      publishCount: driver.get.publishCount(),
+      readBadgeState: driver.get.readBadgeState(),
+      publishBadgeState: driver.get.publishBadgeState(),
     });
 
     driver.given
-      .count(faker.number.int())
-      .given.countFailure(new Error(faker.lorem.sentence()));
+      .badgeState(aBadgeState())
+      .given.badgeStateFailure(new Error(faker.lorem.sentence()));
 
     await refresh();
     await refresh();
 
-    expect(driver.get.publishCount()).toHaveBeenCalledTimes(1);
+    expect(driver.get.publishBadgeState()).toHaveBeenCalledTimes(1);
   });
 
-  it('should publish both counts in order when a refresh is queued while the first read pends', async () => {
-    const firstCount = faker.number.int();
-    const secondCount = faker.number.int();
-    let resolveFirstRead: (count: number) => void = () => undefined;
+  it('should publish both badge states in order when a refresh is queued while the first read pends', async () => {
+    const firstState = aBadgeState();
+    const secondState = aBadgeState();
+    let resolveFirstRead: (badgeState: BadgeState) => void = () => undefined;
     const refresh = createBadgeRefresher({
-      readCount: driver.get.readCount(),
-      publishCount: driver.get.publishCount(),
+      readBadgeState: driver.get.readBadgeState(),
+      publishBadgeState: driver.get.publishBadgeState(),
     });
 
     driver.given
-      .countRead(
+      .badgeStateRead(
         new Promise((resolve) => {
           resolveFirstRead = resolve;
         }),
       )
-      .given.count(secondCount);
+      .given.badgeState(secondState);
 
     const first = refresh();
     const second = refresh();
-    resolveFirstRead(firstCount);
+    resolveFirstRead(firstState);
     await Promise.all([first, second]);
 
-    expect(driver.get.publishCount().mock.calls).toStrictEqual([
-      [firstCount],
-      [secondCount],
+    expect(driver.get.publishBadgeState().mock.calls).toStrictEqual([
+      [firstState],
+      [secondState],
     ]);
   });
 });

@@ -41,28 +41,6 @@ describe('development-session-content', () => {
 
       expect(driver.get.addressBarSearch()).toBe('?tab=orders');
     });
-
-    it('should remember the control port when the address bar has a valid one', async () => {
-      const controlPort = faker.internet.port();
-
-      driver.given.addressBarSearch(`?atlas-dev-port=${controlPort}`);
-
-      await driver.when.started();
-
-      expect(
-        driver.get.sessionStorageItem('atlas.development-control-port'),
-      ).toBe(String(controlPort));
-    });
-
-    it('should not remember a control port when the address bar has an invalid one', async () => {
-      driver.given.addressBarSearch('?atlas-dev-port=abc');
-
-      await driver.when.started();
-
-      expect(
-        driver.get.sessionStorageItem('atlas.development-control-port'),
-      ).toBeNull();
-    });
   });
 
   describe('when a session request is posted from the page window', () => {
@@ -94,44 +72,6 @@ describe('development-session-content', () => {
         hostId: request.hostId,
         previewUrl: driver.get.pageUrl(),
         controlPort,
-      });
-    });
-
-    it('should relay the remembered control port when the address bar has none', async () => {
-      const controlPort = faker.internet.port();
-
-      driver.given.sessionStorageItem(
-        'atlas.development-control-port',
-        String(controlPort),
-      );
-
-      await driver.when.messagePosted(request);
-
-      expect(driver.get.runtimeMessage()).toHaveBeenCalledWith({
-        type: 'atlas.load-development-session',
-        hostId: request.hostId,
-        previewUrl: driver.get.pageUrl(),
-        controlPort,
-      });
-    });
-
-    it('should relay the address bar control port when both are given', async () => {
-      const addressBarPort = faker.internet.port();
-
-      driver.given
-        .sessionStorageItem(
-          'atlas.development-control-port',
-          String(faker.internet.port()),
-        )
-        .given.addressBarSearch(`?atlas-dev-port=${addressBarPort}`);
-
-      await driver.when.messagePosted(request);
-
-      expect(driver.get.runtimeMessage()).toHaveBeenCalledWith({
-        type: 'atlas.load-development-session',
-        hostId: request.hostId,
-        previewUrl: driver.get.pageUrl(),
-        controlPort: addressBarPort,
       });
     });
 

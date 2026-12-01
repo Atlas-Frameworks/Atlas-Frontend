@@ -11,6 +11,26 @@ describe('ArtifactsListPage', () => {
     driver = new ArtifactsListPageDriver();
   });
 
+  it('should show the override message as error when override status is ERROR', async () => {
+    const message = faker.lorem.sentence();
+
+    driver.given
+      .overrideStatus('ERROR')
+      .given.overrideMessage(message)
+      .when.rendered();
+
+    expect(await driver.get.overridesError().getText()).toBe(message);
+  });
+
+  it.each(['IDLE', 'APPLYING'] as const)(
+    'should hide the override error when override status is %s',
+    async (status) => {
+      driver.given.overrideStatus(status).when.rendered();
+
+      expect(await driver.get.overridesError().exists()).toBe(false);
+    },
+  );
+
   it('should show loader when host status is LOADING', async () => {
     driver.given.hostStatus('LOADING').when.rendered();
 

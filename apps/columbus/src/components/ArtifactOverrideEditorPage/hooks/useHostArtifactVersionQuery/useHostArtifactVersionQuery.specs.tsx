@@ -24,6 +24,51 @@ describe('useHostArtifactVersionQuery', () => {
     expect(driver.get.loadArtifactVersionFromHostTab()).not.toHaveBeenCalled();
   });
 
+  it.each(HOST_SELECTION_TYPES)(
+    'should not call loadArtifactVersionFromHostTab when the %s selection has no version yet',
+    async (type) => {
+      await driver.given
+        .columbusState(aColumbusState())
+        .given.overrideOptions(anArtifactOverrideOptions())
+        .given.selection({ type, value: '' })
+        .when.rendered();
+
+      expect(
+        driver.get.loadArtifactVersionFromHostTab(),
+      ).not.toHaveBeenCalled();
+    },
+  );
+
+  it.each(HOST_SELECTION_TYPES)(
+    'should not fail when the %s selection has no version yet',
+    async (type) => {
+      await driver.given
+        .columbusState(aColumbusState())
+        .given.overrideOptions(anArtifactOverrideOptions())
+        .given.selection({ type, value: '' })
+        .when.rendered();
+
+      expect(driver.get.result().error).toBeNull();
+    },
+  );
+
+  it('should not call loadArtifactVersionFromHostTab when the selection is the deployed production version', async () => {
+    const deployed = anAppManifest({ channel: 'production' });
+
+    await driver.given
+      .columbusState(aColumbusState())
+      .given.overrideOptions(
+        anArtifactOverrideOptions({ deployedArtifactVersion: deployed }),
+      )
+      .given.selection({
+        type: 'production',
+        value: `production:${deployed.version}:${deployed.buildId}`,
+      })
+      .when.rendered();
+
+    expect(driver.get.loadArtifactVersionFromHostTab()).not.toHaveBeenCalled();
+  });
+
   describe('when the selection is a production or pr version', () => {
     beforeEach(() => {
       driver.given.selection({

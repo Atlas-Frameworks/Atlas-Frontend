@@ -72,6 +72,7 @@ declare global {
         tabId?: number;
       }): Promise<void>;
       function setBadgeBackgroundColor(details: {
+        tabId?: number;
         color: string;
       }): Promise<void>;
       const setBadgeTextColor:

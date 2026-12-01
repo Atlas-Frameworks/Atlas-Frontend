@@ -19,7 +19,7 @@ import type {
 } from '../../../utils/page-runtime-state/page-runtime-state';
 import {
   isActionThemeMessage,
-  isOverrideCountMessage,
+  isBadgeStateMessage,
 } from '../../../utils/messages/messages';
 
 const inspectAtlasHost = jest.fn<typeof inspectAtlasHostType>();
@@ -97,6 +97,9 @@ export class BadgeScriptDriver {
     localStorage.clear();
     this.chrome.onRuntimeMessage = this.runtimeMessage;
     this.runtimeMessage.mockResolvedValue(undefined);
+    readVisibleAppIds.mockReturnValue([]);
+    readRuntimeErrors.mockReturnValue([]);
+    fetch.mockReset();
     fetch.mockResolvedValue({ ok: false, status: 404, json: async () => null });
     Object.assign(globalThis, { fetch });
     Object.assign(window, {
@@ -134,8 +137,8 @@ export class BadgeScriptDriver {
 
       return this;
     },
-    extensionStorageItem: (key: string, value: unknown) => {
-      this.chrome.localStorage.set(key, value);
+    fetchRejectedOnce: (error: Error) => {
+      fetch.mockRejectedValueOnce(error);
 
       return this;
     },
@@ -236,8 +239,12 @@ export class BadgeScriptDriver {
     response: () => this.response,
     publishedOverrideCounts: () =>
       this.chrome.runtimeMessages
-        .filter(isOverrideCountMessage)
+        .filter(isBadgeStateMessage)
         .map(({ overrideCount }) => overrideCount),
+    publishedLoadErrors: () =>
+      this.chrome.runtimeMessages
+        .filter(isBadgeStateMessage)
+        .map(({ hasLoadError }) => hasLoadError),
     publishedColorSchemes: () =>
       this.chrome.runtimeMessages
         .filter(isActionThemeMessage)

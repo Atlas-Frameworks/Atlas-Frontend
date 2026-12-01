@@ -13,49 +13,6 @@ describe('persistColumbusState', () => {
     driver = new PersistOverridesDriver();
   });
 
-  it('should validate every enabled override when persisting', async () => {
-    const first = anAppManifest();
-    const second = anAppManifest();
-
-    await persistColumbusState(
-      aColumbusState({
-        enabledArtifactVersionOverrides: new Map([
-          [first.id, first],
-          [second.id, second],
-        ]),
-      }),
-    );
-
-    expect(
-      driver.get
-        .validateLocalOverride()
-        .mock.calls.map(([manifest]) => manifest),
-    ).toStrictEqual([first, second]);
-  });
-
-  describe('when validation fails', () => {
-    const reason = faker.lorem.sentence();
-    const columbusState = aColumbusState({
-      enabledArtifactVersionOverrides: new Map([
-        [faker.string.uuid(), anAppManifest()],
-      ]),
-    });
-
-    beforeEach(() => {
-      driver.given.validationFailure(new Error(reason));
-    });
-
-    it('should reject with the validation error when persisting', async () => {
-      await expect(persistColumbusState(columbusState)).rejects.toThrow(reason);
-    });
-
-    it('should not write the override document when persisting', async () => {
-      await persistColumbusState(columbusState).catch(() => undefined);
-
-      expect(driver.get.writeOverrideDocument()).not.toHaveBeenCalled();
-    });
-  });
-
   it('should write document, disabled overrides, then reload when persisting', async () => {
     await persistColumbusState(aColumbusState());
 
@@ -98,7 +55,10 @@ describe('persistColumbusState', () => {
 
     await persistColumbusState(
       aColumbusState({
-        hostData: aHostData({ developmentOffers: undefined, dismissedOfferIds }),
+        hostData: aHostData({
+          developmentOffers: undefined,
+          dismissedOfferIds,
+        }),
       }),
     );
 

@@ -1,33 +1,35 @@
 import { jest } from '@jest/globals';
+import type { BadgeState } from '../../../utils/messages/messages';
 
 export class BadgeRefreshDriver {
-  private readonly readCount = jest.fn<() => Promise<number>>();
-  private readonly publishCount = jest.fn<(count: number) => Promise<void>>();
+  private readonly readBadgeState = jest.fn<() => Promise<BadgeState>>();
+  private readonly publishBadgeState =
+    jest.fn<(badgeState: BadgeState) => Promise<void>>();
 
   constructor() {
-    this.publishCount.mockResolvedValue(undefined);
+    this.publishBadgeState.mockResolvedValue(undefined);
   }
 
   readonly given = {
-    count: (count: number) => {
-      this.readCount.mockResolvedValueOnce(count);
+    badgeState: (badgeState: BadgeState) => {
+      this.readBadgeState.mockResolvedValueOnce(badgeState);
 
       return this;
     },
-    countFailure: (error: Error) => {
-      this.readCount.mockRejectedValueOnce(error);
+    badgeStateFailure: (error: Error) => {
+      this.readBadgeState.mockRejectedValueOnce(error);
 
       return this;
     },
-    countRead: (read: Promise<number>) => {
-      this.readCount.mockReturnValueOnce(read);
+    badgeStateRead: (read: Promise<BadgeState>) => {
+      this.readBadgeState.mockReturnValueOnce(read);
 
       return this;
     },
   };
 
   readonly get = {
-    readCount: () => this.readCount,
-    publishCount: () => this.publishCount,
+    readBadgeState: () => this.readBadgeState,
+    publishBadgeState: () => this.publishBadgeState,
   };
 }

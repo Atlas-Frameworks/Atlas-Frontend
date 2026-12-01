@@ -6,8 +6,8 @@ export function hostDataCacheKey(tabId: number): string {
   return `atlas.host-data-cache.${tabId}`;
 }
 
-export function persistedOverridesKey(hostId: string): string {
-  return `atlas.overrides.${hostId}`;
+export function controlPortKey(origin: string): string {
+  return `atlas.development-control-port.${origin}`;
 }
 
 export function disabledOverridesKey(

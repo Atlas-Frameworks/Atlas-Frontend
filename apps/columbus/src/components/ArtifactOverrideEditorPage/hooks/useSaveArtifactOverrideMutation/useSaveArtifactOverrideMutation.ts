@@ -3,6 +3,7 @@ import { useOverrides } from '../../../../hooks';
 import {
   createCustomArtifactVersion,
   isArtifactVersionSupportedByHost,
+  isDeployedVersionSelection,
 } from '../../../../utils/artifact-version-utils/artifact-version-utils';
 import type {
   ArtifactOverrideOptions,
@@ -28,6 +29,20 @@ export function useSaveArtifactOverrideMutation({
   return useMutation<void, Error>({
     mutationFn: async () => {
       if (!overrideOptions || !hostId) return;
+
+      if (
+        isDeployedVersionSelection({
+          deployedArtifactVersion: overrideOptions.deployedArtifactVersion,
+          selection,
+        })
+      ) {
+        await saveOverride({
+          deployedArtifactVersion: overrideOptions.deployedArtifactVersion,
+          selectedOverrideArtifactVersion: undefined,
+        });
+
+        return;
+      }
 
       const selectedOverrideArtifactVersion =
         selection.type === 'custom'

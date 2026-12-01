@@ -287,7 +287,14 @@ describe('readPageStateFromHostTab', () => {
 
     driver.given.tabMessageResponse({
       ok: true,
-      pageState: { visibleAppIds: [], runtimeErrors: [] },
+      pageState: {
+        overrides: undefined,
+        overrideScope: undefined,
+        developmentOffers: undefined,
+        dismissedOfferIds: {},
+        visibleAppIds: [],
+        runtimeErrors: [],
+      },
     });
 
     await readPageStateFromHostTab(tabId);
@@ -299,6 +306,10 @@ describe('readPageStateFromHostTab', () => {
 
   it('should return the page state the page responds with when the page succeeds', async () => {
     const pageState = {
+      overrides: undefined,
+      overrideScope: undefined,
+      developmentOffers: undefined,
+      dismissedOfferIds: {},
       visibleAppIds: [faker.string.uuid()],
       runtimeErrors: [{ message: faker.lorem.sentence() }],
     };

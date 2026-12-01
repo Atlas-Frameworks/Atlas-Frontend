@@ -77,6 +77,29 @@ test.describe('Atlas Columbus extension', () => {
   test('should apply release to one tab when tab scope is selected', async () => {
     const firstHost = await session.context.newPage();
     await firstHost.goto(hostUrl);
+    const secondHost = await session.context.newPage();
+    await secondHost.goto(hostUrl);
+
+    const tabPopup = await openPopup(session, firstHost);
+    await editApp(tabPopup, 'Dashboard React');
+    await tabPopup.getByText('This tab', { exact: true }).click();
+    await selectActiveDropdown(tabPopup, /^0\.0\.9\b/);
+    await saveAndWaitForReload(tabPopup, firstHost);
+
+    expect({
+      tabVersion: await storedVersion(firstHost, 'sessionStorage'),
+      tabOverrides: await overrideCount(firstHost, 'sessionStorage'),
+      globalVersion: await storedVersion(secondHost, 'localStorage'),
+    }).toStrictEqual({
+      tabVersion: '0.0.9',
+      tabOverrides: 1,
+      globalVersion: undefined,
+    });
+  });
+
+  test('should run deployed version in one tab when tab scope selects it over an all-tabs override', async () => {
+    const firstHost = await session.context.newPage();
+    await firstHost.goto(hostUrl);
     await selectOtherRelease(session, firstHost, /^0\.0\.9\b/);
     const secondHost = await session.context.newPage();
     await secondHost.goto(hostUrl);
@@ -89,12 +112,16 @@ test.describe('Atlas Columbus extension', () => {
     await saveAndWaitForReload(tabPopup, firstHost);
 
     expect({
-      tabVersion: await storedVersion(firstHost, 'sessionStorage'),
       tabOverrides: await overrideCount(firstHost, 'sessionStorage'),
+      tabBadge: await waitForBadgeText(
+        session.serviceWorker,
+        firstHost.url(),
+        '',
+      ),
       globalVersion: await storedVersion(secondHost, 'localStorage'),
     }).toStrictEqual({
-      tabVersion: '0.1.0',
-      tabOverrides: 1,
+      tabOverrides: 0,
+      tabBadge: '',
       globalVersion: '0.0.9',
     });
   });
@@ -331,7 +358,7 @@ test.describe('Atlas Columbus extension', () => {
         'atlas.runtime-overrides',
         JSON.stringify({
           schemaVersion: '1',
-          hostId: 'test-host',
+          hostId: '060a7f62-1c95-402c-9993-55749faf36d9',
           generatedAt: '2026-01-01T00:00:00.000Z',
           overrides: [localApp('orders'), localApp('dashboard')],
         }),

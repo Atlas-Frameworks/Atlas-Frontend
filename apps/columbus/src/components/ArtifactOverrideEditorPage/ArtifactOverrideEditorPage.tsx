@@ -2,10 +2,16 @@ import { Box, Heading, Page, Text } from '@wix/design-system';
 import { useState } from 'react';
 import { Navigate, useNavigate } from 'react-router-dom';
 import { ARTIFACTS_ROUTE } from '../../routing/routes/routes';
-import { baseUrlFromRemoteEntry } from '../../utils/artifact-version-utils/artifact-version-utils';
+import {
+  baseUrlFromRemoteEntry,
+  deployedProductionSelection,
+  isDeployedVersionSelection,
+} from '../../utils/artifact-version-utils/artifact-version-utils';
 import { versionKey } from '../../utils/artifact-version-keys/artifact-version-keys';
-import type { OverrideSelection } from '../../types/artifact';
-import type { ArtifactVersion } from '../../types/artifact-version';
+import type {
+  ArtifactOverrideOptions,
+  OverrideSelection,
+} from '../../types/artifact';
 import { BrowserOverrideScopePicker } from './BrowserOverrideScopePicker/BrowserOverrideScopePicker';
 import {
   useActionsDisabled,
@@ -27,7 +33,7 @@ export function ArtifactOverrideEditorPage() {
   const { clearOverride, message, scope, setScope, status } = useOverrides();
   const actionsDisabled = useActionsDisabled();
   const [selection, setSelection] = useState(() =>
-    initialOverrideSelection(overrideOptions?.selectedOverrideArtifactVersion),
+    initialOverrideSelection(overrideOptions),
   );
   const hostArtifactVersion = useHostArtifactVersionQuery({
     overrideOptions,
@@ -45,7 +51,13 @@ export function ArtifactOverrideEditorPage() {
 
   const disabled = actionsDisabled || isPending;
   const saveDisabled =
-    disabled || (selection.type !== 'custom' && !hostArtifactVersion.data);
+    disabled ||
+    (isDeployedVersionSelection({
+      deployedArtifactVersion: overrideOptions.deployedArtifactVersion,
+      selection,
+    })
+      ? !overrideOptions.selectedOverrideArtifactVersion
+      : selection.type !== 'custom' && !hostArtifactVersion.data);
   const failure = error ?? hostArtifactVersion.error;
   const errorMessage = failure
     ? failureMessage(
@@ -119,9 +131,16 @@ export function ArtifactOverrideEditorPage() {
 }
 
 function initialOverrideSelection(
-  selectedOverrideArtifactVersion: ArtifactVersion | undefined,
+  overrideOptions: ArtifactOverrideOptions | undefined,
 ): OverrideSelection {
-  if (!selectedOverrideArtifactVersion) return { type: 'custom', value: '' };
+  const selectedOverrideArtifactVersion =
+    overrideOptions?.selectedOverrideArtifactVersion;
+
+  if (!selectedOverrideArtifactVersion)
+    return overrideOptions?.deployedArtifactVersion.channel === 'production'
+      ? deployedProductionSelection(overrideOptions.deployedArtifactVersion)
+      : { type: 'custom', value: '' };
+
   if (selectedOverrideArtifactVersion.channel === 'local')
     return {
       type: 'custom',
