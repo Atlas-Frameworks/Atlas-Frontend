@@ -70,7 +70,7 @@
     "semantic_hash": ""
   },
   "examples/apps/dashboard-angular/src/entry.ts": {
-    "mtime": 1790593221.0215752,
+    "mtime": 1793885857.9034781,
     "ast_hash": "7d76343801f77ca1ee09f61a64fae48e",
     "semantic_hash": ""
   },
@@ -100,12 +100,12 @@
     "semantic_hash": ""
   },
   "examples/apps/dashboard-react/package.json": {
-    "mtime": 1790593257.6270366,
+    "mtime": 1793882099.3828409,
     "ast_hash": "7d11056fd5ce731332da5314a0a2d13f",
     "semantic_hash": ""
   },
   "examples/apps/dashboard-react/src/entry.tsx": {
-    "mtime": 1790593257.6266265,
+    "mtime": 1793882099.382173,
     "ast_hash": "fb4641788844143a852513f8a4e25a74",
     "semantic_hash": ""
   },
@@ -140,7 +140,7 @@
     "semantic_hash": ""
   },
   "examples/apps/orders-angular/src/entry.ts": {
-    "mtime": 1788782978.6704657,
+    "mtime": 1793696778.661111,
     "ast_hash": "b23c274b66ac7c6afb05e90e4273acb1",
     "semantic_hash": ""
   },
@@ -160,12 +160,12 @@
     "semantic_hash": "bee14a9d1b3c7627c43c654113c01ecd"
   },
   "examples/apps/orders-angular/tsconfig.federation.json": {
-    "mtime": 1784537550.0547533,
+    "mtime": 1793696805.0374446,
     "ast_hash": "bee14a9d1b3c7627c43c654113c01ecd",
     "semantic_hash": "bee14a9d1b3c7627c43c654113c01ecd"
   },
   "examples/apps/orders-angular/tsconfig.json": {
-    "mtime": 1783011280.80632,
+    "mtime": 1793696795.0469313,
     "ast_hash": "95a143a9a30978290bfbea8db7853497",
     "semantic_hash": "95a143a9a30978290bfbea8db7853497"
   },
@@ -695,28 +695,28 @@
     "semantic_hash": "5e21818f528d2aaba14bba4907efb9eb"
   },
   "apps/columbus/src/scripts/background/background.ts": {
-    "mtime": 1790340191.8300807,
-    "ast_hash": "52eab3a0397cbf788a8188ca6ce6a7f4",
+    "mtime": 1793814959.5442958,
+    "ast_hash": "f44ddb345a7c49c051995489cb2a383d",
     "semantic_hash": ""
   },
   "apps/columbus/src/scripts/badge/badge-refresh/badge-refresh.driver.ts": {
-    "mtime": 1790159144.7647347,
-    "ast_hash": "de1849814ee4cf74a85c31b6fa54c368",
+    "mtime": 1793815153.4077687,
+    "ast_hash": "358846b857c2adf717873e59484a8584",
     "semantic_hash": ""
   },
   "apps/columbus/src/scripts/badge/badge-refresh/badge-refresh.specs.ts": {
-    "mtime": 1790340197.9677181,
-    "ast_hash": "217ba74a732599a9eba03e14be40dbed",
+    "mtime": 1793815153.4078658,
+    "ast_hash": "29a1e875b434d61cb46ff209ac1d0216",
     "semantic_hash": ""
   },
   "apps/columbus/src/scripts/badge/badge-refresh/badge-refresh.ts": {
-    "mtime": 1790339921.7666616,
-    "ast_hash": "6b9f5fdbdf0d90e61498606c1f2a73e2",
+    "mtime": 1793814959.5444787,
+    "ast_hash": "c17ec5ca151a3db361c96b3b7d7e4a30",
     "semantic_hash": ""
   },
   "apps/columbus/src/types/chrome.d.ts": {
-    "mtime": 1790340298.906442,
-    "ast_hash": "4e69e91f29695e8305d1449fdd46b599",
+    "mtime": 1793815153.3876874,
+    "ast_hash": "b41efe3d83858f8c70e5989176c15694",
     "semantic_hash": ""
   },
   "apps/columbus/src/index.html": {
@@ -985,28 +985,28 @@
     "semantic_hash": ""
   },
   "packages/cli/src/development/process/process.driver.ts": {
-    "mtime": 1789655280.7720926,
-    "ast_hash": "7459d09d9162b31bc2830dd04e0abafc",
+    "mtime": 1793815196.8707166,
+    "ast_hash": "5fab26649ea5a3eb4a5c535cb001d9e2",
     "semantic_hash": ""
   },
   "packages/cli/src/development/process/process.specs.ts": {
-    "mtime": 1789655280.7724335,
-    "ast_hash": "37f9edede0bb618d2f4c15cf1a67bb92",
+    "mtime": 1793815204.9735627,
+    "ast_hash": "500a6c702c7ecc597a2b54c31002c43e",
     "semantic_hash": ""
   },
   "packages/cli/src/development/process/process.ts": {
-    "mtime": 1789655258.5057652,
-    "ast_hash": "c427925846c8844abb3c7088ea79738e",
+    "mtime": 1793815017.536553,
+    "ast_hash": "3bdad8b2b77be283e443c4babf9cdf57",
     "semantic_hash": ""
   },
   "packages/cli/src/development/session/session.specs.ts": {
-    "mtime": 1790341246.9233944,
-    "ast_hash": "0364627937a2dddf89cd43d9cc3a1ad0",
+    "mtime": 1793815341.4311745,
+    "ast_hash": "d6bc6b28f5e8624c2d73efacd5c2d862",
     "semantic_hash": ""
   },
   "packages/cli/src/development/session/session.ts": {
-    "mtime": 1790339259.2399993,
-    "ast_hash": "b46fdd94b8a1123df16caf8940c59565",
+    "mtime": 1793815017.5346105,
+    "ast_hash": "3ab598affc829a2fe615567329df370c",
     "semantic_hash": ""
   },
   "packages/cli/src/generation/files/files.driver.ts": {
@@ -1325,13 +1325,13 @@
     "semantic_hash": ""
   },
   "apps/columbus/src/scripts/background/background.driver.ts": {
-    "mtime": 1790340393.11805,
-    "ast_hash": "6e47be8ef9241698cb1ca51fda1ae7da",
+    "mtime": 1793815153.4066544,
+    "ast_hash": "33438d3b27102367e547821fd08c8da5",
     "semantic_hash": ""
   },
   "apps/columbus/src/scripts/background/background.specs.ts": {
-    "mtime": 1790340393.1186216,
-    "ast_hash": "e534d1e1d44022e5ad6e305c308b5b2c",
+    "mtime": 1793815153.4061978,
+    "ast_hash": "28750727f1685d98a5d4652e7e0e3686",
     "semantic_hash": ""
   },
   "apps/columbus/src/types/artifact-version.ts": {
@@ -1350,8 +1350,8 @@
     "semantic_hash": ""
   },
   "apps/columbus/src/types/host-data.ts": {
-    "mtime": 1790339796.3995197,
-    "ast_hash": "62c548029eeaa5d16bdbabc943c525d0",
+    "mtime": 1793814959.537445,
+    "ast_hash": "6878439af6a8933b3dfad2c648ae4960",
     "semantic_hash": ""
   },
   "apps/columbus/src/types/override-document.ts": {
@@ -1385,33 +1385,33 @@
     "semantic_hash": ""
   },
   "packages/bootstrap/src/browser/development-session/development-session.driver.ts": {
-    "mtime": 1789645629.2192733,
-    "ast_hash": "47e4f12fe077ef4f0d8dd8218260bcbb",
+    "mtime": 1793815196.8724315,
+    "ast_hash": "e80ea0a23fbd314f3c9536a0238c2f06",
     "semantic_hash": ""
   },
   "packages/bootstrap/src/browser/development-session/development-session.specs.ts": {
-    "mtime": 1790444616.365569,
-    "ast_hash": "4431f7f38bc8f33dfe3b2d6138e6c133",
+    "mtime": 1793815196.8729434,
+    "ast_hash": "b05799040787599261ca9e534632a1d6",
     "semantic_hash": ""
   },
   "packages/bootstrap/src/browser/development-session/development-session.ts": {
-    "mtime": 1790444616.3658366,
-    "ast_hash": "a8bda6603a49978fe3a674bc5748ff7b",
+    "mtime": 1793815017.5376837,
+    "ast_hash": "bd16a6c21cad413b576ee02e40f4e19b",
     "semantic_hash": ""
   },
   "packages/bootstrap/src/browser/fatal-error/fatal-error.driver.ts": {
-    "mtime": 1789651065.0728703,
-    "ast_hash": "c549ad187047a4a6c6b06a30fdaf3f7a",
+    "mtime": 1793815204.9738932,
+    "ast_hash": "599cf3964bc991c0a0cbf14f3b883407",
     "semantic_hash": ""
   },
   "packages/bootstrap/src/browser/fatal-error/fatal-error.specs.ts": {
-    "mtime": 1789651065.0759997,
-    "ast_hash": "01b8887148332b3eb5d1ab1ec457f459",
+    "mtime": 1793815196.8737025,
+    "ast_hash": "b3186a285813186daf84e4592a6c5e16",
     "semantic_hash": ""
   },
   "packages/bootstrap/src/browser/fatal-error/fatal-error.ts": {
-    "mtime": 1789636820.2883284,
-    "ast_hash": "f277dc25f2419d515f01305519beacb0",
+    "mtime": 1793814959.5471716,
+    "ast_hash": "7cc064f2af44f7bc8fb990c389e5f54a",
     "semantic_hash": ""
   },
   "packages/bootstrap/src/browser/fetch-json/fetch-json.driver.ts": {
@@ -1515,18 +1515,18 @@
     "semantic_hash": ""
   },
   "packages/cli/src/development/session-runner/session-runner.driver.ts": {
-    "mtime": 1790228316.256637,
-    "ast_hash": "c4a1a8a72f01c6f8f9175a6ddf24306c",
+    "mtime": 1793705491.47507,
+    "ast_hash": "0669652695906ff870fdad973fcce928",
     "semantic_hash": ""
   },
   "packages/cli/src/development/session-runner/session-runner.specs.ts": {
-    "mtime": 1790341233.0945132,
-    "ast_hash": "9fb5e0d86cddbdc2d9fd6766583c46f7",
+    "mtime": 1793705491.4753914,
+    "ast_hash": "ac89758d50e75f4ccf3c479336beef78",
     "semantic_hash": ""
   },
   "packages/cli/src/development/session-runner/session-runner.ts": {
-    "mtime": 1790346461.6282685,
-    "ast_hash": "9eefbc5547b0870444320b5e52133f3e",
+    "mtime": 1793705491.4756217,
+    "ast_hash": "632617c91741d8ca8a0ab05a10fcc1ef",
     "semantic_hash": ""
   },
   "packages/cli/src/generation/project-options/project-options.driver.ts": {
@@ -1975,8 +1975,8 @@
     "semantic_hash": ""
   },
   "packages/generators/src/angular/federation/angular-federation.ts": {
-    "mtime": 1789655037.4029787,
-    "ast_hash": "7f82315b5bc64621386f2b42791fb7bb",
+    "mtime": 1793705491.4759002,
+    "ast_hash": "f18eaeeb4724fcebfa29c5675f820a75",
     "semantic_hash": ""
   },
   "packages/generators/src/angular/generator/angular-generator.ts": {
@@ -2020,13 +2020,13 @@
     "semantic_hash": ""
   },
   "packages/generators/src/angular/package/angular-package-generator.specs.ts": {
-    "mtime": 1789655165.847474,
-    "ast_hash": "bf325faca8ac8976b88f07b4f617624e",
+    "mtime": 1793705491.4764438,
+    "ast_hash": "483d1cd84574e999159aad356405a77f",
     "semantic_hash": ""
   },
   "packages/generators/src/angular/package/angular-package-generator.ts": {
-    "mtime": 1790758595.3077111,
-    "ast_hash": "039814996a77be28c6b20d849f1fd6b1",
+    "mtime": 1793705491.4767337,
+    "ast_hash": "e147edeee2caaf584615d6c6bdf0a800",
     "semantic_hash": ""
   },
   "packages/generators/src/angular/workspace/angular-workspace-generator.driver.ts": {
@@ -3525,8 +3525,8 @@
     "semantic_hash": ""
   },
   "packages/bootstrap/src/browser/development-session/development-session.types.ts": {
-    "mtime": 1789636820.2785554,
-    "ast_hash": "1484d4d90cbd453cc8258f80c9831aea",
+    "mtime": 1793815017.53693,
+    "ast_hash": "fea4bbc0ce719881b3a77619792cb74e",
     "semantic_hash": ""
   },
   "packages/bootstrap/src/browser/development-session/index.ts": {
@@ -4310,13 +4310,13 @@
     "semantic_hash": ""
   },
   "packages/cli/src/development/control-server/control-request-handler.ts": {
-    "mtime": 1790665899.5531502,
-    "ast_hash": "918dadf1be99cf620fcd726d247cf342",
+    "mtime": 1793815341.394305,
+    "ast_hash": "1533a76d05468ff74df9ee3f1542e510",
     "semantic_hash": ""
   },
   "packages/cli/src/development/control-server/joined-control-server.ts": {
-    "mtime": 1789637073.291029,
-    "ast_hash": "1da77791a6a7bd0e6d22fff4d498452c",
+    "mtime": 1793815017.5359788,
+    "ast_hash": "b0b83252df9d850520206979f4912d7c",
     "semantic_hash": ""
   },
   "packages/cli/src/development/control-server/owned-control-server.ts": {
@@ -5075,18 +5075,18 @@
     "semantic_hash": ""
   },
   "apps/columbus/src/components/ArtifactOverrideEditorPage/ArtifactOverrideEditorPage.driver.tsx": {
-    "mtime": 1790228260.6699421,
-    "ast_hash": "b1aaecdb6ca6fccb418e895e1a32d03d",
+    "mtime": 1793814765.1996105,
+    "ast_hash": "a384b5f510d3f9f149b9fc50f2320fdb",
     "semantic_hash": ""
   },
   "apps/columbus/src/components/ArtifactOverrideEditorPage/ArtifactOverrideEditorPage.specs.tsx": {
-    "mtime": 1790228242.3141816,
-    "ast_hash": "f302e6785ab7ca76795d50b0c4b0a5e4",
+    "mtime": 1793815341.2794466,
+    "ast_hash": "06d94f2639cba04e4814a9b5ad731c9e",
     "semantic_hash": ""
   },
   "apps/columbus/src/components/ArtifactOverrideEditorPage/ArtifactOverrideEditorPage.tsx": {
-    "mtime": 1790161345.389768,
-    "ast_hash": "1ce9fdea4cce2cac157442a3d9321de6",
+    "mtime": 1793814765.196111,
+    "ast_hash": "71d23d2e7ef961612c2bf26646a20c89",
     "semantic_hash": ""
   },
   "apps/columbus/src/components/ArtifactOverrideEditorPage/ArtifactOverrideEditorPageActions/ArtifactOverrideEditorPageActions.driver.tsx": {
@@ -5155,13 +5155,13 @@
     "semantic_hash": ""
   },
   "apps/columbus/src/components/ArtifactOverrideEditorPage/OverridesForm/OverridesSelectionForm.specs.tsx": {
-    "mtime": 1790228260.721607,
-    "ast_hash": "5a57254f0b407459f8435ac2d6d86e79",
+    "mtime": 1793814765.19861,
+    "ast_hash": "47e201c74c568f9d7785f6a64b910551",
     "semantic_hash": ""
   },
   "apps/columbus/src/components/ArtifactOverrideEditorPage/OverridesForm/OverridesSelectionForm.tsx": {
-    "mtime": 1790159144.7524736,
-    "ast_hash": "28daf2ff7a283a3a3f90a0c4597efe20",
+    "mtime": 1793815341.30203,
+    "ast_hash": "cb3740e354ee0079eb3c4f26fe661c1b",
     "semantic_hash": ""
   },
   "apps/columbus/src/components/ArtifactOverrideEditorPage/hooks/useArtifactOverrideOptions/useArtifactOverrideOptions.driver.ts": {
@@ -5185,13 +5185,13 @@
     "semantic_hash": ""
   },
   "apps/columbus/src/components/ArtifactOverrideEditorPage/hooks/useHostArtifactVersionQuery/useHostArtifactVersionQuery.specs.tsx": {
-    "mtime": 1790591044.423296,
-    "ast_hash": "d348a6d51b33294eea254b5c9cd75b68",
+    "mtime": 1793814765.1973553,
+    "ast_hash": "241ed97378ac433502714790dc3ffa8d",
     "semantic_hash": ""
   },
   "apps/columbus/src/components/ArtifactOverrideEditorPage/hooks/useHostArtifactVersionQuery/useHostArtifactVersionQuery.ts": {
-    "mtime": 1790159144.754213,
-    "ast_hash": "ea70447dd54e54dd32991e1036ecd5e0",
+    "mtime": 1793814765.1949594,
+    "ast_hash": "4a3d4e4a837023c4b13d7c8322d5983c",
     "semantic_hash": ""
   },
   "apps/columbus/src/components/ArtifactOverrideEditorPage/hooks/useSaveArtifactOverrideMutation/useSaveArtifactOverrideMutation.driver.tsx": {
@@ -5200,28 +5200,28 @@
     "semantic_hash": ""
   },
   "apps/columbus/src/components/ArtifactOverrideEditorPage/hooks/useSaveArtifactOverrideMutation/useSaveArtifactOverrideMutation.specs.tsx": {
-    "mtime": 1790228242.3157837,
-    "ast_hash": "b13c156dcc3c69218e47755cc79d0f5a",
+    "mtime": 1793814765.197839,
+    "ast_hash": "fac17491968487db1e64d7a6c561bdac",
     "semantic_hash": ""
   },
   "apps/columbus/src/components/ArtifactOverrideEditorPage/hooks/useSaveArtifactOverrideMutation/useSaveArtifactOverrideMutation.ts": {
-    "mtime": 1790159144.7545433,
-    "ast_hash": "c1ac2234f1875ee969e49fd763d07515",
+    "mtime": 1793814765.1952782,
+    "ast_hash": "ffa6523b0306d90b7d59ac6efac3170b",
     "semantic_hash": ""
   },
   "apps/columbus/src/components/ArtifactsListPage/ArtifactsListPage.driver.tsx": {
-    "mtime": 1790159144.7546337,
-    "ast_hash": "b106a02ed69e8d2f702a013b30052381",
+    "mtime": 1793815153.3950686,
+    "ast_hash": "a7c89ac8c1fa5f6d7f840a517d0ec2c7",
     "semantic_hash": ""
   },
   "apps/columbus/src/components/ArtifactsListPage/ArtifactsListPage.specs.tsx": {
-    "mtime": 1790159144.7548714,
-    "ast_hash": "97c47f1e251437c65265ef4aecb2580b",
+    "mtime": 1793815153.3953485,
+    "ast_hash": "906a97d466210b6570f4a3f02dd3e7d1",
     "semantic_hash": ""
   },
   "apps/columbus/src/components/ArtifactsListPage/ArtifactsListPage.tsx": {
-    "mtime": 1790159144.7549853,
-    "ast_hash": "8c7bfec0154cc29be04cb4f7a9f170cd",
+    "mtime": 1793814959.5367692,
+    "ast_hash": "715e5737fd0d8fb9f55badf2b94dd1a8",
     "semantic_hash": ""
   },
   "apps/columbus/src/components/ArtifactsListPage/ArtifactsListTable/ArtifactName/ArtifactName.driver.tsx": {
@@ -5425,18 +5425,18 @@
     "semantic_hash": ""
   },
   "apps/columbus/src/hooks/usePersistOverridesMutation/usePersistOverridesMutation.driver.tsx": {
-    "mtime": 1790274917.1309397,
-    "ast_hash": "5bca115fafd0ca3423777b093de78ccf",
+    "mtime": 1793815153.393409,
+    "ast_hash": "965712c4caa719895606aa93d333d582",
     "semantic_hash": ""
   },
   "apps/columbus/src/hooks/usePersistOverridesMutation/usePersistOverridesMutation.specs.tsx": {
-    "mtime": 1790274924.3132963,
-    "ast_hash": "928dc4f0f5e0254a8d2794f97fb68089",
+    "mtime": 1793815153.393924,
+    "ast_hash": "2c40b7ce40b243badd001f17ce528572",
     "semantic_hash": ""
   },
   "apps/columbus/src/hooks/usePersistOverridesMutation/usePersistOverridesMutation.ts": {
-    "mtime": 1790274911.2157457,
-    "ast_hash": "eaf8543a554c84c6cceab3b16c9dbbd3",
+    "mtime": 1793814959.5359704,
+    "ast_hash": "3a2022c084ed1a16eb9f23f9ffef7b03",
     "semantic_hash": ""
   },
   "apps/columbus/src/utils/load-columbus-state/load-columbus-state.driver.ts": {
@@ -5445,8 +5445,8 @@
     "semantic_hash": ""
   },
   "apps/columbus/src/utils/load-columbus-state/load-columbus-state.specs.ts": {
-    "mtime": 1790340094.6958299,
-    "ast_hash": "4f44c804f96b38ae4080f615f8672cab",
+    "mtime": 1793815282.5733113,
+    "ast_hash": "4b17e4c68d81d6ff92c5f53fb2d8731d",
     "semantic_hash": ""
   },
   "apps/columbus/src/utils/load-columbus-state/load-columbus-state.ts": {
@@ -5475,48 +5475,48 @@
     "semantic_hash": ""
   },
   "apps/columbus/src/scripts/badge/badge-script/badge-script.driver.ts": {
-    "mtime": 1790668198.9293046,
-    "ast_hash": "c771ca78858b5ada7160ad48f689e4e1",
+    "mtime": 1793815153.4103222,
+    "ast_hash": "a6eb8bf1dbfcc222b1ac600146ab1883",
     "semantic_hash": ""
   },
   "apps/columbus/src/scripts/badge/badge-script/badge-script.specs.ts": {
-    "mtime": 1790668198.9296243,
-    "ast_hash": "86e9efe255d651fd3572a99519b3dc01",
+    "mtime": 1793815323.6195529,
+    "ast_hash": "efb84fa8c90a57766e18c23820d263bd",
     "semantic_hash": ""
   },
   "apps/columbus/src/scripts/badge/badge-script/badge-script.ts": {
-    "mtime": 1790668198.9298987,
-    "ast_hash": "9fd788e8236174f80524e927fb1a6d8b",
+    "mtime": 1793814959.5458295,
+    "ast_hash": "21f2bcffe30588f9bc5ba7b01ae9c896",
     "semantic_hash": ""
   },
   "apps/columbus/src/scripts/development-session/development-session-background/development-session-background.driver.ts": {
-    "mtime": 1790159144.766963,
-    "ast_hash": "9ba5138b0b8abf02c442aff504e7d585",
+    "mtime": 1793815153.4054542,
+    "ast_hash": "52e086fe79e2e151acbfb4455dc7e2f7",
     "semantic_hash": ""
   },
   "apps/columbus/src/scripts/development-session/development-session-background/development-session-background.specs.ts": {
-    "mtime": 1790159144.7670622,
-    "ast_hash": "5f608844483ebc0e02dd7194c98dc071",
+    "mtime": 1793815153.4053297,
+    "ast_hash": "9f28355bac7d71af524c14f0fde65992",
     "semantic_hash": ""
   },
   "apps/columbus/src/scripts/development-session/development-session-background/development-session-background.ts": {
-    "mtime": 1790159144.7671518,
-    "ast_hash": "9a0a0010dd754bf41600a968f518a83f",
+    "mtime": 1793815362.0151267,
+    "ast_hash": "bdd5673700f39096d05a5592ae96abc7",
     "semantic_hash": ""
   },
   "apps/columbus/src/scripts/development-session/development-session-content/development-session-content.driver.ts": {
-    "mtime": 1790159144.7673717,
-    "ast_hash": "1c3ca52ae3085bd2e521c0a6675eb7f4",
+    "mtime": 1793815153.4049058,
+    "ast_hash": "0fdbc47e0a0ddc3f3953dba53048fd12",
     "semantic_hash": ""
   },
   "apps/columbus/src/scripts/development-session/development-session-content/development-session-content.specs.ts": {
-    "mtime": 1790159144.7675903,
-    "ast_hash": "8932bebb736a86e5d4fcfb08d5e025c7",
+    "mtime": 1793815153.4045439,
+    "ast_hash": "b8dd65d6c1f022166a50139cb88a56c8",
     "semantic_hash": ""
   },
   "apps/columbus/src/scripts/development-session/development-session-content/development-session-content.ts": {
-    "mtime": 1790159961.1157215,
-    "ast_hash": "eeee05b0f01bec4f2e18aa6e1ba4c4b5",
+    "mtime": 1793814959.5420437,
+    "ast_hash": "c50c5c3f2223748b6fc283fc783b08cf",
     "semantic_hash": ""
   },
   "apps/columbus/src/testkit/artifact.testkit.ts": {
@@ -5525,8 +5525,8 @@
     "semantic_hash": ""
   },
   "apps/columbus/src/testkit/chrome.testkit.ts": {
-    "mtime": 1790340325.9573984,
-    "ast_hash": "4521d87b8446d0cfee58878a69e68318",
+    "mtime": 1793815153.4073033,
+    "ast_hash": "326866246240096433472f4255f3a70f",
     "semantic_hash": ""
   },
   "apps/columbus/src/testkit/columbus-state.testkit.ts": {
@@ -5560,18 +5560,18 @@
     "semantic_hash": ""
   },
   "apps/columbus/src/utils/persist-overrides/persist-overrides.driver.ts": {
-    "mtime": 1790340137.3186681,
-    "ast_hash": "3a5d4844a4477cec16fdc40b1971a8ab",
+    "mtime": 1793815153.3908856,
+    "ast_hash": "c94a0bdd51681745d9ff16632aafd831",
     "semantic_hash": ""
   },
   "apps/columbus/src/utils/persist-overrides/persist-overrides.specs.ts": {
-    "mtime": 1790341268.3587487,
-    "ast_hash": "ec49cd70d2ea07a65eb3c34ce7f8f394",
+    "mtime": 1793815341.3683221,
+    "ast_hash": "8e05aef94c7cf4422a51b59e64727bcf",
     "semantic_hash": ""
   },
   "apps/columbus/src/utils/persist-overrides/persist-overrides.ts": {
-    "mtime": 1790341196.757111,
-    "ast_hash": "2cfb14ef10f98674ad71d361c1b22974",
+    "mtime": 1793814959.5348206,
+    "ast_hash": "020c1129483138b1c33e6f2230637ff5",
     "semantic_hash": ""
   },
   "packages/cli/src/publication/static-registry/resolution/artifact-resolution.driver.ts": {
@@ -5900,13 +5900,13 @@
     "semantic_hash": ""
   },
   "apps/columbus/src/utils/artifact-version-utils/artifact-version-utils.specs.ts": {
-    "mtime": 1790228260.991439,
-    "ast_hash": "1418c78735706c754bf1a5551e192bd2",
+    "mtime": 1793814765.1969016,
+    "ast_hash": "cfa24e5aadadcac667b43908e9e9ad79",
     "semantic_hash": ""
   },
   "apps/columbus/src/utils/artifact-version-utils/artifact-version-utils.ts": {
-    "mtime": 1790159144.763265,
-    "ast_hash": "34a527eb52022dfd837eb70d99198607",
+    "mtime": 1793814765.1942582,
+    "ast_hash": "cf828dc8bcfcc69b47a623f580f6630f",
     "semantic_hash": ""
   },
   "apps/columbus/src/utils/concurrency/concurrency.specs.ts": {
@@ -5920,23 +5920,18 @@
     "semantic_hash": ""
   },
   "apps/columbus/src/utils/constants/constants.ts": {
-    "mtime": 1790159144.7730613,
-    "ast_hash": "c5dcf90614ec3e6394dabbb20c3e3e61",
-    "semantic_hash": ""
-  },
-  "apps/columbus/src/utils/control-port/control-port.driver.ts": {
-    "mtime": 1790159144.7731364,
-    "ast_hash": "fc02c9421f36051826aeff9803fded7c",
+    "mtime": 1793814959.5432413,
+    "ast_hash": "cac0e136a67763ad0491b16394432048",
     "semantic_hash": ""
   },
   "apps/columbus/src/utils/control-port/control-port.specs.ts": {
-    "mtime": 1790159144.77322,
-    "ast_hash": "92f0dd801439cc5878f43c78d6dda2bd",
+    "mtime": 1793815153.4024122,
+    "ast_hash": "502c04380ba3ff0b5936f526f4b1d868",
     "semantic_hash": ""
   },
   "apps/columbus/src/utils/control-port/control-port.ts": {
-    "mtime": 1790159144.7733026,
-    "ast_hash": "56b81a9b3f8e5b61b916f7ea6c225581",
+    "mtime": 1793814959.5407248,
+    "ast_hash": "a0b3f2e355c638a689a6f2ad02cb9739",
     "semantic_hash": ""
   },
   "apps/columbus/src/utils/errors/errors.specs.ts": {
@@ -5970,28 +5965,28 @@
     "semantic_hash": ""
   },
   "apps/columbus/src/utils/host-data-cache/host-data-cache.specs.ts": {
-    "mtime": 1790160998.149256,
-    "ast_hash": "352818cffdd4cd5de1efd4dfce52a390",
+    "mtime": 1793815153.3982701,
+    "ast_hash": "685a5992f6f56aa53ded55e2aab7496b",
     "semantic_hash": ""
   },
   "apps/columbus/src/utils/host-data-cache/host-data-cache.ts": {
-    "mtime": 1790160617.2809231,
-    "ast_hash": "55578aa319bf841f558a1761d2de3fce",
+    "mtime": 1793814959.5379817,
+    "ast_hash": "b48e83718f3c6944bdb60773eacbcd93",
     "semantic_hash": ""
   },
   "apps/columbus/src/utils/host-data/host-data.driver.ts": {
-    "mtime": 1790160263.597659,
-    "ast_hash": "2b9c0dfe11cb5494771ab75e34ab5c98",
+    "mtime": 1793815153.3976545,
+    "ast_hash": "59c68870abf5a8a8ba43a45d2f1c7eab",
     "semantic_hash": ""
   },
   "apps/columbus/src/utils/host-data/host-data.specs.ts": {
-    "mtime": 1790159144.7694707,
-    "ast_hash": "83c09b07aa32e3c3de1e0383801ba724",
+    "mtime": 1793815153.3960483,
+    "ast_hash": "1196b9d9686542c00a53dbe5af649f26",
     "semantic_hash": ""
   },
   "apps/columbus/src/utils/host-data/host-data.ts": {
-    "mtime": 1790159144.7696483,
-    "ast_hash": "bed47522e27bcbbf15ec490c211c0a28",
+    "mtime": 1793814959.5384412,
+    "ast_hash": "dbe3affe3e6c2f04ad63069cbcd00528",
     "semantic_hash": ""
   },
   "apps/columbus/src/utils/host-tabs/host-tabs.driver.ts": {
@@ -6000,8 +5995,8 @@
     "semantic_hash": ""
   },
   "apps/columbus/src/utils/host-tabs/host-tabs.specs.ts": {
-    "mtime": 1790228242.3194199,
-    "ast_hash": "d522a4847d82ba08716315da6f1a89ae",
+    "mtime": 1793815277.6367805,
+    "ast_hash": "5d9c06e56106aabf17e6e7c3cb98a79b",
     "semantic_hash": ""
   },
   "apps/columbus/src/utils/host-tabs/host-tabs.ts": {
@@ -6030,13 +6025,13 @@
     "semantic_hash": ""
   },
   "apps/columbus/src/utils/local-override/local-override.specs.ts": {
-    "mtime": 1790228242.3201234,
-    "ast_hash": "f5edb5d1fb406c6bc31f9aa7b50e75ab",
+    "mtime": 1793815153.3917701,
+    "ast_hash": "1687b8fd953ea0483439e664b56f8f68",
     "semantic_hash": ""
   },
   "apps/columbus/src/utils/local-override/local-override.ts": {
-    "mtime": 1790159144.771867,
-    "ast_hash": "ad087dee0cfd3b099dfaa9bf19949d7b",
+    "mtime": 1793814959.5342274,
+    "ast_hash": "6c73d102d64de398891654fcdce4a0fa",
     "semantic_hash": ""
   },
   "apps/columbus/src/utils/manifest-fetch/manifest-fetch.driver.ts": {
@@ -6055,13 +6050,13 @@
     "semantic_hash": ""
   },
   "apps/columbus/src/utils/messages/messages.specs.ts": {
-    "mtime": 1790161032.9780538,
-    "ast_hash": "7e485dd10e07e7b77a99dd2b108e4e12",
+    "mtime": 1793815341.3446774,
+    "ast_hash": "bb26da1443acfedd21b9ed1d0260a9a2",
     "semantic_hash": ""
   },
   "apps/columbus/src/utils/messages/messages.ts": {
-    "mtime": 1790340172.3440797,
-    "ast_hash": "5c842bd14aaea9134fd3148c4144d473",
+    "mtime": 1793814959.5430274,
+    "ast_hash": "c95849144fe2776761096b107e63fcb9",
     "semantic_hash": ""
   },
   "apps/columbus/src/utils/override-document/override-document.specs.ts": {
@@ -6075,18 +6070,18 @@
     "semantic_hash": ""
   },
   "apps/columbus/src/utils/override-storage/override-storage.driver.ts": {
-    "mtime": 1790340094.52883,
+    "mtime": 1793815277.6362295,
     "ast_hash": "3999e6cb8af588b2f5e107f6f118a523",
     "semantic_hash": ""
   },
   "apps/columbus/src/utils/override-storage/override-storage.specs.ts": {
-    "mtime": 1790340094.5294771,
-    "ast_hash": "8baffba310cee70215a67463a7b98079",
+    "mtime": 1793815153.39995,
+    "ast_hash": "921fb2f9799c43a1b7e78314e6baa1bb",
     "semantic_hash": ""
   },
   "apps/columbus/src/utils/override-storage/override-storage.ts": {
-    "mtime": 1790339889.7807534,
-    "ast_hash": "e90060a091c3cce5a1178b531e372953",
+    "mtime": 1793814959.5399308,
+    "ast_hash": "8a313de04b0fbfd7994c3bea726fd96d",
     "semantic_hash": ""
   },
   "apps/columbus/src/utils/page-runtime-state/page-runtime-state.driver.ts": {
@@ -6105,13 +6100,13 @@
     "semantic_hash": ""
   },
   "apps/columbus/src/utils/storage-keys/storage-keys.specs.ts": {
-    "mtime": 1790340050.0215454,
-    "ast_hash": "17bd50e5df9c0f8350fbdb4f07b5af2e",
+    "mtime": 1793815153.4014676,
+    "ast_hash": "90c148601d758077c72846753a09a715",
     "semantic_hash": ""
   },
   "apps/columbus/src/utils/storage-keys/storage-keys.ts": {
-    "mtime": 1790339889.7810464,
-    "ast_hash": "e4964c0421a548ca723b8e0dabd33bd1",
+    "mtime": 1793814959.5404258,
+    "ast_hash": "e12e72e503c16e331674a5bdc12c974c",
     "semantic_hash": ""
   },
   "apps/columbus/src/utils/urls/urls.specs.ts": {
@@ -6145,13 +6140,13 @@
     "semantic_hash": ""
   },
   "packages/cli/src/development/control-server/control-server.driver.ts": {
-    "mtime": 1790341221.5808663,
-    "ast_hash": "9ce676cb6f16955759f6365dd10ce76e",
+    "mtime": 1793815196.8694727,
+    "ast_hash": "d9d7a385ff8e2b7e0dd5e030b8de9087",
     "semantic_hash": ""
   },
   "packages/cli/src/development/control-server/control-server.specs.ts": {
-    "mtime": 1790665985.3302562,
-    "ast_hash": "a24f49cd20ed21469213373476c7c365",
+    "mtime": 1793815341.407685,
+    "ast_hash": "eb946c4e7862a28b0a3e1f85b42d52e8",
     "semantic_hash": ""
   },
   "packages/cli/src/development/http/http.driver.ts": {
@@ -6365,8 +6360,8 @@
     "semantic_hash": ""
   },
   "examples/e2e/extension.specs.ts": {
-    "mtime": 1790461886.5284202,
-    "ast_hash": "e549fb0c9099f905d86cc3577f72c787",
+    "mtime": 1793881997.5388806,
+    "ast_hash": "cb510cc44e69a9eb7602488635e32dfe",
     "semantic_hash": ""
   },
   "examples/e2e/host-widgets.driver.ts": {
@@ -6575,23 +6570,23 @@
     "semantic_hash": ""
   },
   "apps/columbus/src/utils/development-offers/development-offers.driver.ts": {
-    "mtime": 1790340195.024911,
-    "ast_hash": "ff05168de4c6c617bc3482deb1ef9ad4",
+    "mtime": 1793815153.4034686,
+    "ast_hash": "7981d606b43b0297722b7c25153de95e",
     "semantic_hash": ""
   },
   "apps/columbus/src/utils/development-offers/development-offers.specs.ts": {
-    "mtime": 1790340141.9781015,
-    "ast_hash": "d7fb007781bdb82cc99836ab2b5e2075",
+    "mtime": 1793815153.4032574,
+    "ast_hash": "3afd6e7ac8e8a653b87487feeceb0aea",
     "semantic_hash": ""
   },
   "apps/columbus/src/utils/development-offers/development-offers.ts": {
-    "mtime": 1790341196.758425,
-    "ast_hash": "ad7455282e2a83c82f082c276bfc5f27",
+    "mtime": 1793815341.3280199,
+    "ast_hash": "1d8d77f35203fb89d2dc4c9000e5e990",
     "semantic_hash": ""
   },
   "apps/columbus/src/utils/preview-tabs/preview-tabs.ts": {
-    "mtime": 1790343167.0855656,
-    "ast_hash": "84d3d7f36de9759ab6184b7988a7365e",
+    "mtime": 1793814959.5463915,
+    "ast_hash": "798215abd64d2a962916334722f0fd48",
     "semantic_hash": ""
   },
   "apps/columbus/vite-preview-launcher.config.ts": {
@@ -6640,8 +6635,8 @@
     "semantic_hash": ""
   },
   "apps/columbus/src/utils/preview-tabs/preview-tabs.specs.ts": {
-    "mtime": 1790343167.124445,
-    "ast_hash": "3411a92e3c615821389c9ef3b5d010e2",
+    "mtime": 1793815153.4108977,
+    "ast_hash": "b990eb1f97ad77d8ead70d0f638106e4",
     "semantic_hash": ""
   },
   "packages/cli/src/shared/concurrency/concurrency.specs.ts": {
@@ -7105,13 +7100,13 @@
     "semantic_hash": ""
   },
   "docs/guides/angular/troubleshooting.md": {
-    "mtime": 1790614809.4607468,
-    "ast_hash": "ddf70ea28f1c8ce9bcd9b1961441eef9",
+    "mtime": 1793705491.4696527,
+    "ast_hash": "65a591648b5a9ddfb44c17ced8ff6a28",
     "semantic_hash": ""
   },
   "docs/guides/columbus.md": {
-    "mtime": 1790614809.4611197,
-    "ast_hash": "e99e9c627c1dc140dc06685834b4e046",
+    "mtime": 1793815153.388457,
+    "ast_hash": "21492f8f7d7d9c310a8eb96850f2237b",
     "semantic_hash": ""
   },
   "docs/guides/exported-widgets.md": {
@@ -7125,8 +7120,8 @@
     "semantic_hash": ""
   },
   "docs/guides/local-development.md": {
-    "mtime": 1790614809.4621074,
-    "ast_hash": "3f2e8f781c4f008f23f53ad5c709652b",
+    "mtime": 1793705491.4703758,
+    "ast_hash": "e93c1c754a5fa8487e5b2ce91f11330b",
     "semantic_hash": ""
   },
   "docs/guides/migrate-existing-spa.md": {
@@ -7195,8 +7190,8 @@
     "semantic_hash": ""
   },
   "docs/guides/workspaces-and-ci.md": {
-    "mtime": 1790614809.4676723,
-    "ast_hash": "18435a577c554f7c5c5ce6373ddd8f7c",
+    "mtime": 1793705491.470781,
+    "ast_hash": "75ea1d7a6246af7f0699f44c2d073576",
     "semantic_hash": ""
   },
   "docs/introduction/architecture.md": {
@@ -7367,6 +7362,71 @@
   "packages/sdk/src/core/sdk-facade-overrides/sdk-facade-overrides.ts": {
     "mtime": 1793011852.0824144,
     "ast_hash": "c5279c05bec6fe0974a7fd59eaed69bf",
+    "semantic_hash": ""
+  },
+  "docs/superpowers/specs/2026-11-03-angular-linked-deps-live-reload-design.md": {
+    "mtime": 1793705491.4717052,
+    "ast_hash": "494e77665bcd72b6eb5a9366dfa72567",
+    "semantic_hash": ""
+  },
+  "docs/superpowers/plans/2026-11-03-angular-linked-deps-live-reload.md": {
+    "mtime": 1793705491.4712145,
+    "ast_hash": "03cf8390dd12d3ad32f816c840ed8d48",
+    "semantic_hash": ""
+  },
+  "packages/cli/src/development/linked-dependencies/linked-dependencies.driver.ts": {
+    "mtime": 1793705491.4742258,
+    "ast_hash": "b9c172c8da9ed7f5484dd6a5fe7b4d01",
+    "semantic_hash": ""
+  },
+  "packages/cli/src/development/linked-dependencies/linked-dependencies.specs.ts": {
+    "mtime": 1793705491.4745803,
+    "ast_hash": "7e6a62a000ddd669088c5c9407cda1bf",
+    "semantic_hash": ""
+  },
+  "packages/cli/src/development/linked-dependencies/linked-dependencies.ts": {
+    "mtime": 1793705491.4747493,
+    "ast_hash": "b35bdec85623b02c42341ea3cc2e4365",
+    "semantic_hash": ""
+  },
+  "packages/cli/src/development/linked-dependencies/linked-dependencies-mode.driver.ts": {
+    "mtime": 1793705491.4723854,
+    "ast_hash": "95e24dfbfb1a17feb7d4c6788b554543",
+    "semantic_hash": ""
+  },
+  "packages/cli/src/development/linked-dependencies/linked-dependencies-mode.specs.ts": {
+    "mtime": 1793705491.472651,
+    "ast_hash": "51e301e3515a8fc8c0e64e3a914d61a8",
+    "semantic_hash": ""
+  },
+  "packages/cli/src/development/linked-dependencies/linked-dependencies-mode.ts": {
+    "mtime": 1793705491.4728851,
+    "ast_hash": "c3b4bced9122db6a666f4bc03796d90f",
+    "semantic_hash": ""
+  },
+  "packages/cli/src/development/linked-dependencies/index.ts": {
+    "mtime": 1793705491.47209,
+    "ast_hash": "92b5c45135b73d7bab8b12041c16233b",
+    "semantic_hash": ""
+  },
+  "packages/cli/src/development/linked-dependencies/linked-dependencies-watcher.driver.ts": {
+    "mtime": 1793705491.473454,
+    "ast_hash": "ea7a135c98dce75fc3b9c368e56d271c",
+    "semantic_hash": ""
+  },
+  "packages/cli/src/development/linked-dependencies/linked-dependencies-watcher.specs.ts": {
+    "mtime": 1793705491.4737163,
+    "ast_hash": "19cca1e995548e2f8228508fc3d904e6",
+    "semantic_hash": ""
+  },
+  "packages/cli/src/development/linked-dependencies/linked-dependencies-watcher.ts": {
+    "mtime": 1793705491.4739797,
+    "ast_hash": "08e7d78d9f1bfeab38150f142e4213ac",
+    "semantic_hash": ""
+  },
+  "packages/cli/src/development/session/session.driver.ts": {
+    "mtime": 1793815196.8673973,
+    "ast_hash": "ae0f9fdcd119b94efcb9f060275af750",
     "semantic_hash": ""
   }
 }
