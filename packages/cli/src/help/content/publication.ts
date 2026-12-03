@@ -115,6 +115,69 @@ export const PUBLICATION_HELP: Readonly<Record<string, CommandHelp>> = {
       'atlas deploy orders --to production --version staging --source-registry-url https://main.example/atlas --target-registry-url https://prod.example/atlas',
     ],
   },
+  import: {
+    summary:
+      'Copy one published release from a source registry into a target registry.',
+    usage: 'atlas import <artifact> --version <selector> [options]',
+    arguments: [
+      {
+        label: 'artifact',
+        description:
+          'Project/package name, stable UUID, or unique display name',
+      },
+    ],
+    options: [
+      {
+        label: '--version <selector>',
+        description: 'Exact published version or latest in the source registry',
+      },
+      {
+        label: '--target-registry-url <url>',
+        description: 'Public target registry root',
+      },
+      {
+        label: '--source-storage <s3|artifactory>',
+        description: 'Source storage provider; overrides ATLAS_SOURCE_STORAGE',
+      },
+      {
+        label: '--target-storage <s3|artifactory>',
+        description: 'Target storage provider; overrides ATLAS_TARGET_STORAGE',
+      },
+      {
+        label: '--registry-config <path>',
+        description: 'Optional atlas.registry.ts path for the target',
+      },
+      {
+        label: '--parallel-uploads <count>',
+        description:
+          'Parallel storage requests for uploads and checks; default 16',
+      },
+      {
+        label: '--dry-run',
+        description: 'Validate source and target without writes',
+      },
+      { label: '-h, --help', description: 'Show help for this command' },
+    ],
+    environment: [
+      {
+        label: 'ATLAS_SOURCE_*, ATLAS_TARGET_*',
+        description:
+          'Storage settings per side, such as ATLAS_SOURCE_STORAGE or ATLAS_TARGET_S3_BUCKET; see the CLI reference',
+      },
+      {
+        label: 'ATLAS_TARGET_REGISTRY_URL',
+        description: 'Public target registry root',
+      },
+      {
+        label: 'ATLAS_PARALLEL_UPLOADS',
+        description:
+          'Parallel storage requests; --parallel-uploads wins; default 16',
+      },
+    ],
+    examples: [
+      'atlas import orders --version 1.5.0 --target-registry-url https://s3.example/atlas',
+    ],
+  },
   'remove-preview': {
     summary:
       'Remove one artifact preview selection without workspace discovery.',
@@ -212,7 +275,8 @@ function buildStorageEnvironmentHelp({
     },
     {
       label: 'ATLAS_ARTIFACTORY_LOCK_RESOURCE',
-      description: 'Optional shared external writer lock name; when set, writes require it',
+      description:
+        'Optional shared external writer lock name; when set, writes require it',
     },
     {
       label: 'ATLAS_PUBLICATION_LOCK',

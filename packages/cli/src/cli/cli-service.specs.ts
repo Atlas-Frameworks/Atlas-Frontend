@@ -172,6 +172,32 @@ describe('runAtlasCli', () => {
       expect(driver.get.detectWorkspaceMock()).not.toHaveBeenCalled();
     });
 
+    it('should run import service with artifact when import command is invoked', async () => {
+      await driver.when.run(['import', 'orders', '--version=1.0.0']);
+
+      expect(driver.get.importRunMock()).toHaveBeenCalledWith(
+        'orders',
+        undefined,
+      );
+      expect(driver.get.detectWorkspaceMock()).not.toHaveBeenCalled();
+    });
+
+    it('should print already imported message when result is not imported', async () => {
+      driver.given.importResult({
+        artifactId: 'orders',
+        version: '1.0.0',
+        imported: false,
+        dryRun: false,
+        registryRevision: 'sha256:r',
+      });
+
+      await driver.when.run(['import', 'orders', '--version=1.0.0']);
+
+      expect(driver.get.infoOutput()).toContain(
+        'orders version 1.0.0 is already imported.',
+      );
+    });
+
     it('should verify configured host URLs after a deploy when the registry config lists them', async () => {
       const hostUrl = faker.internet.url();
       driver.given.registryConfig({ hostUrls: [hostUrl] });

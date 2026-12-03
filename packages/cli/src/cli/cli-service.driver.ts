@@ -7,6 +7,7 @@ import type { AtlasBootstrapService as BootstrapType } from '../bootstrap/index.
 import type { compileAtlasConfig as compileAtlasConfigType } from '../workspace/index.js';
 import type { AtlasDeployService as DeployType } from '../deployment/index.js';
 import type { AtlasGenerateService as GenerateType } from '../generation/index.js';
+import type { AtlasImportService as ImportType } from '../import/index.js';
 import type {
   readOpenPreviews as readOpenPreviewsType,
   AtlasPublishService as PublishType,
@@ -28,6 +29,7 @@ const devRun = jest.fn<DevType['run']>();
 const generateProject = jest.fn<GenerateType['project']>();
 const generateWidget = jest.fn<GenerateType['widget']>();
 const generateInstall = jest.fn<GenerateType['installDependencies']>();
+const importRun = jest.fn<ImportType['run']>();
 const publishRun = jest.fn<PublishType['run']>();
 const removePreview = jest.fn<PublishType['removePreview']>();
 const prunePreviews = jest.fn<PublishType['prunePreviews']>();
@@ -66,6 +68,11 @@ jest.unstable_mockModule('../build/service/build.service.js', () => ({
 jest.unstable_mockModule('../deployment/service/deploy.service.js', () => ({
   AtlasDeployService: class {
     run = deployRun;
+  },
+}));
+jest.unstable_mockModule('../import/service/import.service.js', () => ({
+  AtlasImportService: class {
+    run = importRun;
   },
 }));
 jest.unstable_mockModule('../development/index.js', () => ({
@@ -131,6 +138,7 @@ export class CliServiceDriver {
       generateProject,
       generateWidget,
       generateInstall,
+      importRun,
       publishRun,
       removePreview,
       prunePreviews,
@@ -167,6 +175,13 @@ export class CliServiceDriver {
       registryRevision: 'sha256:r',
       dryRun: false,
     });
+    importRun.mockResolvedValue({
+      artifactId: 'orders',
+      version: '1.0.0',
+      imported: true,
+      dryRun: false,
+      registryRevision: 'sha256:r',
+    });
     bootstrapBuild.mockResolvedValue({
       directory: '/dist/bootstrap',
       digest: 'sha256:b',
@@ -178,6 +193,11 @@ export class CliServiceDriver {
   readonly given = {
     prompts: (answers: string[], interactive: boolean) => {
       this.prompts = new PromptTestDouble(answers, interactive);
+
+      return this;
+    },
+    importResult: (result: Awaited<ReturnType<ImportType['run']>>) => {
+      importRun.mockResolvedValue(result);
 
       return this;
     },
@@ -240,6 +260,7 @@ export class CliServiceDriver {
     removePreviewMock: () => removePreview,
     prunePreviewsMock: () => prunePreviews,
     deployRunMock: () => deployRun,
+    importRunMock: () => importRun,
     devRunMock: () => devRun,
     verifyRunMock: () => verifyRun,
     promptQuestions: (): readonly string[] => this.prompts.questions,

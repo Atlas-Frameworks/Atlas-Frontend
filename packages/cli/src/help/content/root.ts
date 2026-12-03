@@ -27,6 +27,11 @@ export const ROOT_COMMANDS: readonly HelpEntry[] = [
     description: 'Select one release for one logical environment',
   },
   {
+    label: 'import',
+    description:
+      'Copy one release from a source registry into a target registry',
+  },
+  {
     label: 'remove-preview',
     description: 'Remove one PR/MR preview selection',
   },

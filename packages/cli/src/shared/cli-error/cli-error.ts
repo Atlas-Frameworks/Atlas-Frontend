@@ -177,6 +177,7 @@ function resolveCliActions(
       ];
     case 'publish':
     case 'deploy':
+    case 'import':
     case 'remove-preview':
     case 'prune-previews':
       return [

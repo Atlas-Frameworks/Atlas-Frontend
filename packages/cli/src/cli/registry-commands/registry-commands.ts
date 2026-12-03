@@ -1,4 +1,5 @@
 import { AtlasDeployService } from '../../deployment/index.js';
+import { AtlasImportService } from '../../import/index.js';
 import {
   AtlasPublishService,
   loadAtlasRegistryConfig,
@@ -24,6 +25,12 @@ export async function runRegistryCommand({
 }): Promise<boolean> {
   if (invocation.command === 'deploy' && invocation.subcommand) {
     await deploy({ args, artifact: invocation.subcommand });
+
+    return true;
+  }
+
+  if (invocation.command === 'import' && invocation.subcommand) {
+    await importRelease({ args, artifact: invocation.subcommand });
 
     return true;
   }
@@ -80,6 +87,41 @@ async function deploy({
   const hostUrls = config?.hostUrls ?? [];
 
   if (hostUrls.length) await verifyHostUrls(hostUrls);
+}
+
+async function importRelease({
+  args,
+  artifact,
+}: {
+  args: CliArguments;
+  artifact: string;
+}): Promise<void> {
+  ui.heading(`Import · ${artifact}`);
+
+  const startedAt = Date.now();
+  const config = await loadAtlasRegistryConfig(args);
+  const result = await new AtlasImportService(args, ui.progress).run(
+    artifact,
+    config,
+  );
+
+  if (result.dryRun) {
+    ui.success(
+      `Dry run complete: ${artifact} version ${result.version} can be imported. Storage was not changed.`,
+    );
+
+    return;
+  }
+
+  if (!result.imported) {
+    ui.success(`${artifact} version ${result.version} is already imported.`);
+
+    return;
+  }
+
+  ui.success(
+    `Imported ${artifact} version ${result.version} in ${formatDuration(Date.now() - startedAt)}`,
+  );
 }
 
 async function removePreview({
