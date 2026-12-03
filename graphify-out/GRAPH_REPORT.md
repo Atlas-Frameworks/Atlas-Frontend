@@ -1,16 +1,16 @@
 # Graph Report - atlas  (2026-12-03)
 
 ## Corpus Check
-- 1475 files · ~460,006 words
+- 1475 files · ~459,990 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 8169 nodes · 18942 edges · 432 communities (367 shown, 65 thin omitted)
+- 8169 nodes · 18942 edges · 432 communities (366 shown, 66 thin omitted)
 - Extraction: 99% EXTRACTED · 1% INFERRED · 0% AMBIGUOUS · INFERRED: 188 edges (avg confidence: 0.73)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `2a3d95f5`
+- Built from commit: `93fb1eab`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -403,11 +403,13 @@
 - css-tree.d.ts
 - ArtifactsListTableToolbar.tsx
 - EmptyHostDataState.tsx
-- @faker-js/faker
+- angular-federation.specs.ts
 - http.driver.ts
-- @angular/common
+- route-pattern.driver.ts
 - @atlas/sdk
 - atlas-placement.driver.ts
+- scope-app-path-to-host.driver.ts
+- dev
 - package.json
 - @atlas/generators
 - Columbus
@@ -420,10 +422,9 @@
 - @stylable/optimizer
 - @wix/wix-ui-icons-common
 - @angular/common
-- validate-styles.driver.ts
+- @faker-js/faker
 - AtlasProjectType
 - Artifactory adapter
-- ArtifactOverrideEditorPageActions.driver.tsx
 - Security policy
 - http.driver.ts
 - @angular-architects/native-federation
@@ -432,7 +433,6 @@
 - zone.js
 - Registry import design
 - globals
-- session.ts
 - Review Focus
 - React examples
 
@@ -453,26 +453,26 @@
   examples/e2e/prepare.ts → packages/cli/src/publication/static-registry/revision/registry-revision.ts
 - `OverrideVersionDropdownProps` --references--> `ArtifactVersion`  [EXTRACTED]
   apps/columbus/src/components/ArtifactOverrideEditorPage/OverridesForm/OverrideVersionDropdown/OverrideVersionDropdown.tsx → apps/columbus/src/types/artifact-version.ts
+- `ArtifactOverrideLocationState` --references--> `ArtifactTableRow`  [EXTRACTED]
+  apps/columbus/src/components/ArtifactOverrideEditorPage/hooks/useArtifactOverrideOptions/useArtifactOverrideOptions.ts → apps/columbus/src/types/artifact.ts
 - `Artifacts` --references--> `ArtifactTableRow`  [EXTRACTED]
   apps/columbus/src/components/ArtifactsListPage/useArtifacts/useArtifacts.ts → apps/columbus/src/types/artifact.ts
 - `ColumbusStateValue` --references--> `ColumbusState`  [EXTRACTED]
   apps/columbus/src/hooks/useColumbusState/useColumbusState.ts → apps/columbus/src/types/columbus-state.ts
-- `PersistOverridesMutation` --references--> `ColumbusState`  [EXTRACTED]
-  apps/columbus/src/hooks/usePersistOverridesMutation/usePersistOverridesMutation.ts → apps/columbus/src/types/columbus-state.ts
 
 ## Import Cycles
 - 1-file cycle: `packages/runtime/jest.config.mjs -> packages/runtime/jest.config.mjs`
 - 3-file cycle: `packages/cli/src/publication/publication-storage/types.ts -> packages/cli/src/publication/s3-storage/s3-storage.ts -> packages/cli/src/publication/s3-lease/s3-lease.ts -> packages/cli/src/publication/publication-storage/types.ts`
 
-## Communities (432 total, 65 thin omitted)
+## Communities (432 total, 66 thin omitted)
 
 ### Community 0 - "index.ts"
 Cohesion: 0.09
 Nodes (35): ATLAS_FRAMEWORKS, ATLAS_ROUTE_MATCHES, validateAtlasManifest(), flushAsyncWork(), aHostCatalog(), aHostRuntimeConfig(), aHostManifest(), anAppManifest() (+27 more)
 
 ### Community 1 - "react-generator.ts"
-Cohesion: 0.09
-Nodes (32): BrowserOverrideScopePicker(), BrowserOverrideScopePickerDriver, ScopePickerProps, ScopePickerProps, isScope(), Scope, AtlasArtifactOverride, AtlasOverrideDocument (+24 more)
+Cohesion: 0.14
+Nodes (20): BrowserOverrideScopePicker(), BrowserOverrideScopePickerDriver, ScopePickerProps, ScopePickerProps, isScope(), Scope, reloadHostTab(), OverrideStorageLocation (+12 more)
 
 ### Community 2 - "AtlasManifest"
 Cohesion: 0.05
@@ -488,7 +488,7 @@ Nodes (59): AtlasHostProviderMissingError, AtlasSdkNotReadyError, AtlasAppRouteN
 
 ### Community 5 - "build.driver.ts"
 Cohesion: 0.12
-Nodes (24): preconnectArtifactRegistry(), createBrowserAtlasLoaderDependencies(), AtlasLoaderDriver, loadStartupCatalog, preconnectArtifactRegistry, publishRuntimeSnapshot, resolveHostCatalog(), startAtlasLoader() (+16 more)
+Nodes (25): preconnectArtifactRegistry(), createBrowserAtlasLoaderDependencies(), AtlasLoaderDriver, loadStartupCatalog, preconnectArtifactRegistry, publishRuntimeSnapshot, resolveHostCatalog(), startAtlasLoader() (+17 more)
 
 ### Community 6 - "overlay-controller.ts"
 Cohesion: 0.07
@@ -552,7 +552,7 @@ Nodes (62): WINDOW_EVENTS, aHostData(), findAtlasHostTabMock, readPageStateFromH
 
 ### Community 22 - "manifest-utils.ts"
 Cohesion: 0.07
-Nodes (47): AngularLocalRuntimeDriver, AtlasAppConfig, AtlasBaseConfig, AtlasRouteMount, AtlasSlotMount, AtlasWidgetConfig, AtlasHostManifest, REQUIRED_STRING_FIELDS (+39 more)
+Nodes (53): AngularLocalRuntimeDriver, AtlasAppConfig, AtlasBaseConfig, AtlasRouteMount, AtlasSlotMount, AtlasWidgetConfig, AtlasHostManifest, REQUIRED_STRING_FIELDS (+45 more)
 
 ### Community 23 - "dependencies"
 Cohesion: 0.05
@@ -583,8 +583,8 @@ Cohesion: 0.05
 Nodes (41): bugs, dependencies, @atlas/schema, es-module-shims, description, devDependencies, @atlas/testkit, esbuild (+33 more)
 
 ### Community 30 - "publish.service.ts"
-Cohesion: 0.18
-Nodes (3): collect(), encodeJsonBytes(), MemoryStorage
+Cohesion: 0.20
+Nodes (19): AngularGenerationDriver, BUILD_NOTIFICATIONS, addUniquePolyfill(), AngularRunnerKey, configureAngularBuildNotifications(), configureAngularDevelopmentTargets(), enableAngularBuildNotifications(), ensureAngularFederationPolyfills() (+11 more)
 
 ### Community 31 - "compilerOptions"
 Cohesion: 0.06
@@ -624,7 +624,7 @@ Nodes (45): apps/**/*.driver.ts, apps/**/*.driver.tsx, apps/**/*.specs.ts, apps/
 
 ### Community 40 - "Production deployment and CI"
 Cohesion: 0.09
-Nodes (24): assertAtlasHostCatalog(), AssertAtlasHostCatalogDriver, assertAtlasHostManifest(), AssertAtlasHostManifestDriver, assertReleaseVersion(), ReleaseVersionDriver, UNSAFE_VERSIONS, validateReleaseVersion() (+16 more)
+Nodes (30): assertAtlasHostCatalog(), AssertAtlasHostCatalogDriver, assertAtlasHostManifest(), AssertAtlasHostManifestDriver, assertReleaseVersion(), validateReleaseVersion(), assertSafeArtifactId(), assertSafeRelativePath() (+22 more)
 
 ### Community 41 - ".run"
 Cohesion: 0.12
@@ -647,8 +647,8 @@ Cohesion: 0.06
 Nodes (30): compilerOptions, composite, declaration, exactOptionalPropertyTypes, jsx, lib, module, moduleResolution (+22 more)
 
 ### Community 46 - "angular-widget.ts"
-Cohesion: 0.10
-Nodes (70): collectAtlasHostCatalogIssues(), validateAppManifestList(), collectAtlasHostManifestIssues(), collectAtlasManifestIssues(), PlacementUniqueness, validateExportedWidget(), validateExportedWidgets(), validateExposes() (+62 more)
+Cohesion: 0.09
+Nodes (71): collectAtlasHostCatalogIssues(), validateAppManifestList(), collectAtlasHostManifestIssues(), collectAtlasManifestIssues(), PlacementUniqueness, validateExportedWidget(), validateExportedWidgets(), validateExposes() (+63 more)
 
 ### Community 47 - "publication-storage.ts"
 Cohesion: 0.08
@@ -668,7 +668,7 @@ Nodes (41): createAtlasCoreSdk(), createAtlasSdk(), CommerceHostData, CommerceHo
 
 ### Community 51 - "sdk-factory.ts"
 Cohesion: 0.07
-Nodes (34): ArtifactsListPage(), ArtifactsListPageDriver, ArtifactsListTable, NOT_LOADED_HOST_STATUSES, ArtifactOverrideActions(), ArtifactOverrideToggle(), ArtifactsListTableToolbar(), ArtifactsListTableToolbarProps (+26 more)
+Nodes (36): ArtifactsListPage(), ArtifactsListPageDriver, ArtifactsListTable, NOT_LOADED_HOST_STATUSES, ArtifactOverrideActions(), ArtifactOverrideToggle(), ArtifactsListTableToolbar(), ArtifactsListTableToolbarProps (+28 more)
 
 ### Community 52 - "content-script.ts"
 Cohesion: 0.13
@@ -707,16 +707,16 @@ Cohesion: 0.23
 Nodes (15): ATLAS_BROWSER_LOADER, createBrowserAssetFiles(), ES_MODULE_SHIM, createAtlasBootstrapFiles(), BootstrapFilesDriver, ensureTrailingNewline(), applyVersionedLoaderSource(), createBootstrapHtml() (+7 more)
 
 ### Community 61 - "What You Must Do When Invoked"
-Cohesion: 0.05
-Nodes (65): ArtifactOverrideEditorPageDriver, useArtifactOverrideOptions, HOST_CHANNELS, NOT_ERROR_OVERRIDE_STATUSES, ArtifactOverrideLocationState, UseArtifactOverrideOptionsDriver, UseHostArtifactVersionQueryDriver, HostArtifactVersionQueryOptions (+57 more)
+Cohesion: 0.06
+Nodes (62): ArtifactOverrideEditorPageDriver, useArtifactOverrideOptions, HOST_CHANNELS, NOT_ERROR_OVERRIDE_STATUSES, UseArtifactOverrideOptionsDriver, UseHostArtifactVersionQueryDriver, HostArtifactVersionQueryOptions, HOST_SELECTION_TYPES (+54 more)
 
 ### Community 62 - "resilience.ts"
 Cohesion: 0.10
 Nodes (23): ATLAS_HOST_FILES, ATLAS_INTEGRATION_FILES, DELEGATED_APP_FILES, DELEGATED_HOST_FILES, OverlayDriver, generatedOverlay(), isAngularStylesheet(), GeneratorsDriver (+15 more)
 
 ### Community 63 - "deploy.service.driver.ts"
-Cohesion: 0.05
-Nodes (23): ImportServiceDriver, Invalidate, TargetPublicationStorage, VerifyDelivery, ArtifactoryOptions, ArtifactoryPublicationStorage, ArtifactoryStorageClient, assertReplaceCondition() (+15 more)
+Cohesion: 0.07
+Nodes (21): ImportServiceDriver, Invalidate, TargetPublicationStorage, VerifyDelivery, ArtifactoryOptions, ArtifactoryPublicationStorage, ArtifactoryStorageClient, assertReplaceCondition() (+13 more)
 
 ### Community 64 - "DirectoryPublicationStorage"
 Cohesion: 0.16
@@ -803,20 +803,20 @@ Cohesion: 0.12
 Nodes (16): Allow cross-origin reads from the registries, Command options, Compress responses, Example: Nginx container, Host bootstrap, Host platform contract, How the loader starts a Host, Local overrides from Columbus (+8 more)
 
 ### Community 86 - "react.ts"
-Cohesion: 0.20
-Nodes (19): AngularGenerationDriver, BUILD_NOTIFICATIONS, addUniquePolyfill(), AngularRunnerKey, configureAngularBuildNotifications(), configureAngularDevelopmentTargets(), enableAngularBuildNotifications(), ensureAngularFederationPolyfills() (+11 more)
+Cohesion: 0.13
+Nodes (20): createAtlasHostDataSignal(), AtlasHostDataSource, AtlasHostDataUpdates, HostDataDriver, ProjectHostData, ProjectHostSdk, findHostDataOwner(), findWritableHostDataIn() (+12 more)
 
 ### Community 87 - "exports"
 Cohesion: 0.10
 Nodes (19): Angular, Angular, API, Behavior, Bootstrap, Decision, Documentation, Host UI components (+11 more)
 
 ### Community 88 - "HostContext.tsx"
-Cohesion: 0.04
-Nodes (79): AtlasBootstrapSignatureDriver, hasAtlasBootstrapSignature(), artifactRegistry, countStoredOverrides(), darkColorScheme, addWindowListener, artifactRegistry, BadgeScriptDriver (+71 more)
+Cohesion: 0.06
+Nodes (51): AtlasBootstrapSignatureDriver, hasAtlasBootstrapSignature(), artifactRegistry, countStoredOverrides(), darkColorScheme, addWindowListener, artifactRegistry, BadgeScriptDriver (+43 more)
 
 ### Community 89 - "deployment.specs.ts"
-Cohesion: 0.13
-Nodes (20): createAtlasHostDataSignal(), AtlasHostDataSource, AtlasHostDataUpdates, HostDataDriver, ProjectHostData, ProjectHostSdk, findHostDataOwner(), findWritableHostDataIn() (+12 more)
+Cohesion: 0.19
+Nodes (15): bootstrap(), compileConfig(), develop(), generate(), publish(), resolveProjectArgument(), runWorkspaceCommand(), compileAtlasConfig() (+7 more)
 
 ### Community 90 - "prepare.js"
 Cohesion: 0.08
@@ -855,8 +855,8 @@ Cohesion: 0.04
 Nodes (79): ResolveHostDevTargetOptions, AtlasHostUiPortals(), createEntryElement(), createHostUiStore(), createReactHostUiRenderers(), COMPONENTS, ReactHostUiDriver, ThemeContext (+71 more)
 
 ### Community 99 - "event-bus.ts"
-Cohesion: 0.15
-Nodes (13): createBrowserHostLoaderDependencies(), HostStylesDriver, describeManifest(), ValidateArtifactUrlDriver, LOOPBACK_HOSTS, validateArtifactUrl(), validateLocalArtifactUrl(), assertAppManifests() (+5 more)
+Cohesion: 0.14
+Nodes (14): createBrowserHostLoaderDependencies(), HostLoaderDependencies, HostStylesDriver, describeManifest(), ValidateArtifactUrlDriver, LOOPBACK_HOSTS, validateArtifactUrl(), validateLocalArtifactUrl() (+6 more)
 
 ### Community 100 - "Angular Examples"
 Cohesion: 0.17
@@ -872,7 +872,7 @@ Nodes (16): VerifiedManifest, verifyAsset(), verifyExposes(), verifyFederationRe
 
 ### Community 103 - "dependencies"
 Cohesion: 0.15
-Nodes (13): dependencies, @angular/core, @angular/platform-browser, @angular/router, @atlas/schema, rxjs, tslib, @angular/core (+5 more)
+Nodes (13): dependencies, @angular/animations, @angular/platform-browser, @angular/router, @atlas/schema, rxjs, tslib, @angular/animations (+5 more)
 
 ### Community 104 - "tsconfig.app.json"
 Cohesion: 0.20
@@ -911,8 +911,8 @@ Cohesion: 0.24
 Nodes (12): DEVELOPMENT_FACADE_DIRECTORY, DevelopmentFacadeOptions, resolveReactBootstrapEntryPath(), writeReactDevelopmentFacade(), planReactFederationBuild(), composeReactViteConfig(), createReactAppViteConfig(), createReactHostViteConfig() (+4 more)
 
 ### Community 113 - "Build An Angular Host"
-Cohesion: 0.12
-Nodes (29): AtlasDevSessionDocument, assertOverrideMatchesManifest(), assertOverrideDocumentTargetsHost(), OverridesDriver, isOverrideDocumentShape(), isOverrideEntryShape(), isRecord(), loadBrowserRuntimeOverrides() (+21 more)
+Cohesion: 0.08
+Nodes (34): AtlasDevSessionDocument, assertOverrideMatchesManifest(), DevelopmentSessionDriver, isSessionRequest(), isMatchingResponse(), requestDevelopmentSession(), assertOverrideDocumentTargetsHost(), OverridesDriver (+26 more)
 
 ### Community 114 - "Angular production deployment"
 Cohesion: 0.13
@@ -971,8 +971,8 @@ Cohesion: 0.24
 Nodes (4): packageDirectories, VersionPackagesDriver, writeFileInDirectory(), writeJson()
 
 ### Community 128 - "createFormatGeneratedCommand"
-Cohesion: 0.19
-Nodes (15): bootstrap(), compileConfig(), develop(), generate(), publish(), resolveProjectArgument(), runWorkspaceCommand(), compileAtlasConfig() (+7 more)
+Cohesion: 0.15
+Nodes (11): captureProcessOutput(), CliProcessDriver, forwardAndCaptureOutput(), processOutput, processOutputClosed, ProcessOutputDestinations, readCapturedProcessOutput(), require (+3 more)
 
 ### Community 129 - "Angular Generators"
 Cohesion: 0.05
@@ -1059,8 +1059,8 @@ Cohesion: 0.15
 Nodes (13): Columbus overrides in production, Controls you can apply, Host platform controls, How overrides reach a deployed Host, Integrity and immutability, Known limit: lazy chunks are not verified, Next steps, Publication controls (+5 more)
 
 ### Community 150 - "peerDependenciesMeta"
-Cohesion: 0.15
-Nodes (11): captureProcessOutput(), CliProcessDriver, forwardAndCaptureOutput(), processOutput, processOutputClosed, ProcessOutputDestinations, readCapturedProcessOutput(), require (+3 more)
+Cohesion: 0.18
+Nodes (3): collect(), encodeJsonBytes(), MemoryStorage
 
 ### Community 151 - "AngularWidgetOutletController"
 Cohesion: 0.13
@@ -1139,8 +1139,8 @@ Cohesion: 0.08
 Nodes (25): A broken override stops the page, A local workspace package does not update or loads from the CDN, A route shows the wrong App, An origin is not allowed by the Host runtime configuration, Asset URLs break in production, Check a deployment first, Columbus shows no published versions, Find where the problem is (+17 more)
 
 ### Community 170 - "schema.driver.ts"
-Cohesion: 0.09
-Nodes (22): ValidateAtlasHostCatalogDriver, validateAtlasHostCatalog(), AtlasValidationError, AtlasValidationErrorDriver, formatAtlasValidationMessage(), AtlasValidationIssue, ValidateAtlasHostManifestDriver, AssertAtlasManifestDriver (+14 more)
+Cohesion: 0.06
+Nodes (40): aPublishedArtifact(), aRegistry(), aRegistryArtifactOf(), PublishedArtifact, ArtifactRegistry, ArtifactVersions, createArtifactRegistry(), ArtifactRegistryDriver (+32 more)
 
 ### Community 171 - "graphify reference: query, path, explain"
 Cohesion: 0.14
@@ -1148,7 +1148,7 @@ Nodes (14): API summary, Before you start, Export a Widget, Navigate, Next steps
 
 ### Community 172 - "ts-jest"
 Cohesion: 0.15
-Nodes (13): devDependencies, babel-plugin-react-compiler, eslint, react, @stylable/node, @stylable/optimizer, @wix/wix-ui-icons-common, react (+5 more)
+Nodes (13): devDependencies, @atlas/testkit, babel-plugin-react-compiler, react, @stylable/node, @stylable/optimizer, @wix/wix-ui-icons-common, @atlas/testkit (+5 more)
 
 ### Community 173 - "Consumer Testing"
 Cohesion: 0.17
@@ -1167,8 +1167,8 @@ Cohesion: 0.15
 Nodes (13): Choose one page type, Documentation guide, Follow the page template, Keep one source of truth, Related, Review checklist, Start every page the same way, The documentation tree (+5 more)
 
 ### Community 177 - "widget-adapters.specs.ts"
-Cohesion: 0.09
-Nodes (33): BuildNotificationsDependencies, BuildNotificationsDriver, isFederationRebuildCompleteEvent(), watchHostBuildNotifications(), HostLoaderDriver, installHostSharedDependencies, loadHostStyles, watchHostBuildNotifications (+25 more)
+Cohesion: 0.08
+Nodes (31): BuildNotificationsDependencies, BuildNotificationsDriver, isFederationRebuildCompleteEvent(), watchHostBuildNotifications(), HostLoaderDriver, installHostSharedDependencies, loadHostStyles, watchHostBuildNotifications (+23 more)
 
 ### Community 178 - "prepare-release.specs.ts"
 Cohesion: 0.15
@@ -1181,10 +1181,6 @@ Nodes (13): optional, optional, optional, peerDependenciesMeta, @angular/common,
 ### Community 180 - "angular-local-runtime.ts"
 Cohesion: 0.09
 Nodes (52): createRemoteAssetResolver(), AssetUrlDriver, hasSchemeOrIsProtocolRelative(), isFragmentUrl(), rewriteCssUrls(), addDocumentStyleRewriteSession(), createDocumentStyleRewriteRegistry(), createDocumentStyleRewriteSession() (+44 more)
-
-### Community 181 - "repository"
-Cohesion: 0.29
-Nodes (4): FetchJsonDriver, FINAL_STATUSES, REQUEST_URLS, RETRYABLE_STATUSES
 
 ### Community 183 - "Releasing Atlas packages"
 Cohesion: 0.06
@@ -1271,8 +1267,8 @@ Cohesion: 0.08
 Nodes (24): BackgroundDriver, clearHostDataCache, fetch, focusPreviewTab, loadDevelopmentSession, addWindowListener, DevelopmentSessionContentDriver, postMessage (+16 more)
 
 ### Community 209 - "ArtifactsListTableToolbar.tsx"
-Cohesion: 0.21
-Nodes (7): DevelopmentSessionDriver, isSessionRequest(), isMatchingResponse(), requestDevelopmentSession(), installWebPlatformGlobals(), AtlasDevelopmentSessionRequest, AtlasDevelopmentSessionResponse
+Cohesion: 0.27
+Nodes (11): COMMAND_HELP, ROOT_COMMANDS, ROOT_EXAMPLES, HelpEntry, appendHelpSection(), formatCommandHelp(), formatEntries(), formatExamples() (+3 more)
 
 ### Community 210 - "lifecycle.ts"
 Cohesion: 0.13
@@ -1292,7 +1288,7 @@ Nodes (5): DEVELOPMENT_HELP, GENERATION_HELP, PUBLICATION_HELP, CommandHelp, VER
 
 ### Community 214 - "mount-boundary.driver.ts"
 Cohesion: 0.24
-Nodes (8): ALL_ISOLATIONS, ALL_KINDS, MountBoundaryDriver, requireStyleTarget(), MountBoundary, MountBoundaryInput, MountBoundaryKind, AtlasDomIsolation
+Nodes (7): ALL_ISOLATIONS, ALL_KINDS, MountBoundaryDriver, requireStyleTarget(), MountBoundary, MountBoundaryInput, MountBoundaryKind
 
 ### Community 215 - "scripts"
 Cohesion: 0.10
@@ -1323,12 +1319,12 @@ Cohesion: 0.11
 Nodes (14): WorkspaceCommandContext, confirmPluginInstall(), ProjectOptionsDriver, ensureWorkspaceGenerator(), ProjectOptionsContext, resolveDevServerPort(), resolveInnerRouting(), resolveStylesheetFormat() (+6 more)
 
 ### Community 224 - "help.ts"
-Cohesion: 0.27
-Nodes (11): COMMAND_HELP, ROOT_COMMANDS, ROOT_EXAMPLES, HelpEntry, appendHelpSection(), formatCommandHelp(), formatEntries(), formatExamples() (+3 more)
+Cohesion: 0.23
+Nodes (9): AngularWorkspaceJson, BuilderPackageJson, BuilderSchemaJson, BuildersJson, LinkedDependenciesModeDriver, NxProjectJson, readBuilderSchema(), readServeBuilder() (+1 more)
 
 ### Community 225 - "validate-host-deployment-manifest.ts"
-Cohesion: 0.32
-Nodes (9): assertHostDeploymentManifest(), collectHostDeploymentManifestIssues(), validateHostDeploymentManifest(), validateManifestReference(), validateManifestReferences(), assertManifestDescriptor(), ValidateManifestDescriptorDriver, validateManifestDescriptor() (+1 more)
+Cohesion: 0.09
+Nodes (21): ValidateAtlasHostCatalogDriver, validateAtlasHostCatalog(), AtlasValidationError, AtlasValidationErrorDriver, formatAtlasValidationMessage(), AtlasValidationIssue, ValidateAtlasHostManifestDriver, AssertAtlasManifestDriver (+13 more)
 
 ### Community 226 - "help.ts"
 Cohesion: 0.18
@@ -1339,8 +1335,8 @@ Cohesion: 0.33
 Nodes (4): Framework, HostWidgetsDriver, WidgetScenario, FRAMEWORKS
 
 ### Community 228 - "EmptyHostDataState.tsx"
-Cohesion: 0.23
-Nodes (9): AngularWorkspaceJson, BuilderPackageJson, BuilderSchemaJson, BuildersJson, LinkedDependenciesModeDriver, NxProjectJson, readBuilderSchema(), readServeBuilder() (+1 more)
+Cohesion: 0.30
+Nodes (10): alignDelegatedAngularFederationConfig(), escapeRegExp(), assertNxProjectRootMatches(), collectNxPathOptions(), collectNxPathValues(), collectStaleNxProjectPaths(), formatStaleNxProjectRootMessage(), normalizeProjectRoot() (+2 more)
 
 ### Community 229 - "@testing-library/user-event"
 Cohesion: 0.22
@@ -1400,7 +1396,7 @@ Nodes (10): ^typecheck, cache, persistent, dependsOn, outputs, $schema, tasks, f
 
 ### Community 243 - "local-development.specs.ts"
 Cohesion: 0.07
-Nodes (49): App(), ArtifactOverrideEditorPage(), initialOverrideSelection(), isArtifactOverrideLocationState(), useArtifactOverrideOptions(), artifactVersionFromSelection(), selectionNeedsHostArtifactVersion(), useHostArtifactVersionQuery() (+41 more)
+Nodes (50): App(), ArtifactOverrideEditorPage(), initialOverrideSelection(), ArtifactOverrideLocationState, isArtifactOverrideLocationState(), useArtifactOverrideOptions(), artifactVersionFromSelection(), selectionNeedsHostArtifactVersion() (+42 more)
 
 ### Community 244 - "AtlasDevOverrideDocument"
 Cohesion: 0.22
@@ -1435,8 +1431,8 @@ Cohesion: 0.08
 Nodes (12): CliProcessResult, runCli(), EntrypointDriver, AngularWorkspaceDocument, GeneratedFramework, GeneratedProjectType, GenerationDriver, NxProjectDocument (+4 more)
 
 ### Community 252 - "nx-project.ts"
-Cohesion: 0.30
-Nodes (10): alignDelegatedAngularFederationConfig(), escapeRegExp(), assertNxProjectRootMatches(), collectNxPathOptions(), collectNxPathValues(), collectStaleNxProjectPaths(), formatStaleNxProjectRootMessage(), normalizeProjectRoot() (+2 more)
+Cohesion: 0.24
+Nodes (3): UiDriver, UiScenario, TerminalPrompter
 
 ### Community 253 - "README.md"
 Cohesion: 0.40
@@ -1465,10 +1461,6 @@ Nodes (8): atlas:config, dist/bootstrap/**, dependsOn, outputs, cache, dependsOn
 ### Community 260 - "verify.service.ts"
 Cohesion: 0.11
 Nodes (22): doesRouteMatchPath(), doesSupportAnyHost(), DevelopmentConfigDriver, listConfiguredHostIds(), listRoutePaths(), parsePort(), pickFirstRecordValue(), readAngularProjectPort() (+14 more)
-
-### Community 261 - "TerminalPrompter"
-Cohesion: 0.24
-Nodes (3): UiDriver, UiScenario, TerminalPrompter
 
 ### Community 262 - "createFormatGeneratedCommand"
 Cohesion: 0.22
@@ -1714,13 +1706,13 @@ Nodes (4): repository, directory, type, url
 Cohesion: 0.06
 Nodes (46): HostFixture(), HostSdk, ReactHostDriver, CounterWidget, CreateExportedWidgetDriver, Component, Input, WidgetProps (+38 more)
 
+### Community 353 - "http.driver.ts"
+Cohesion: 0.29
+Nodes (4): FetchJsonDriver, FINAL_STATUSES, REQUEST_URLS, RETRYABLE_STATUSES
+
 ### Community 354 - "OverrideRadioCard.driver.tsx"
 Cohesion: 0.50
 Nodes (4): scripts, build, test, typecheck
-
-### Community 355 - "angular-federation.specs.ts"
-Cohesion: 0.33
-Nodes (5): AngularFederationDriver, LEGACY_CONFIG_API_MAJORS, MAIN_PACKAGE_MAJORS, V4_CONFIG_API_MAJORS, V4_PACKAGE_MAJORS
 
 ### Community 356 - "shadow-styles.ts"
 Cohesion: 0.38
@@ -1729,10 +1721,6 @@ Nodes (3): mount, HostLayout(), HostWidgets()
 ### Community 358 - "framework-api.driver.ts"
 Cohesion: 0.15
 Nodes (12): CustomerHostSdk, FRAMEWORK_MODULES, FrameworkApiDriver, FrameworkModule, ProductEvents, SdkPackage, verifyAngularWidgetTypes(), verifyFrameworkEventTypes() (+4 more)
-
-### Community 359 - "scope-app-path-to-host.driver.ts"
-Cohesion: 0.50
-Nodes (3): ScopeAppPathToHostDriver, EXTERNAL_URLS, RELATIVE_TARGETS
 
 ### Community 360 - "help.ts"
 Cohesion: 0.33
@@ -1751,8 +1739,8 @@ Cohesion: 0.20
 Nodes (10): @angular/common, @angular/core, react, @angular/common, @angular/core, react, peerDependencies, @angular/common (+2 more)
 
 ### Community 370 - "DevSessionStore"
-Cohesion: 0.50
-Nodes (4): cache, interactive, persistent, dev
+Cohesion: 0.38
+Nodes (4): ArtifactOverrideEditorPageActions(), ArtifactOverrideEditorPageActionsProps, ActionsProps, ArtifactOverrideEditorPageActionsDriver
 
 ### Community 371 - "artifact-resolution.ts"
 Cohesion: 0.25
@@ -1785,10 +1773,6 @@ Nodes (5): CODEX_SANDBOX_NETWORK_DISABLED, test, dependsOn, env, outputs
 ### Community 382 - "keywords"
 Cohesion: 0.50
 Nodes (4): app, typescript, keywords, testing
-
-### Community 383 - "route-pattern.driver.ts"
-Cohesion: 0.50
-Nodes (3): RoutePatternDriver, INVALID_PATTERNS, VALID_PATTERNS
 
 ### Community 385 - "@faker-js/faker"
 Cohesion: 0.33
@@ -1834,9 +1818,25 @@ Nodes (4): css-tree/generator, css-tree/parser, css-tree/utils, css-tree/walker
 Cohesion: 0.40
 Nodes (4): @atlas/schema, Documentation, Example, Install
 
+### Community 400 - "angular-federation.specs.ts"
+Cohesion: 0.33
+Nodes (5): AngularFederationDriver, LEGACY_CONFIG_API_MAJORS, MAIN_PACKAGE_MAJORS, V4_CONFIG_API_MAJORS, V4_PACKAGE_MAJORS
+
+### Community 402 - "route-pattern.driver.ts"
+Cohesion: 0.50
+Nodes (3): RoutePatternDriver, INVALID_PATTERNS, VALID_PATTERNS
+
 ### Community 404 - "atlas-placement.driver.ts"
 Cohesion: 0.08
 Nodes (41): AtlasNavigationItemsService, Injectable, appendNavigationStateToPath(), createAppNavigator(), AppNavigatorDriver, AtlasNavigationTarget, NavigateToApp, buildDefaultManifestUrl() (+33 more)
+
+### Community 405 - "scope-app-path-to-host.driver.ts"
+Cohesion: 0.50
+Nodes (3): ScopeAppPathToHostDriver, EXTERNAL_URLS, RELATIVE_TARGETS
+
+### Community 406 - "dev"
+Cohesion: 0.50
+Nodes (4): cache, interactive, persistent, dev
 
 ### Community 408 - "@atlas/generators"
 Cohesion: 0.50
@@ -1858,10 +1858,6 @@ Nodes (9): 1. Build the project, 2. Publish a release, 3. Build the Host bootstr
 Cohesion: 0.29
 Nodes (7): Angular project structure, App files, Generated helper files, Host files, Next steps, Task guides, Widget files
 
-### Community 423 - "ArtifactOverrideEditorPageActions.driver.tsx"
-Cohesion: 0.38
-Nodes (4): ArtifactOverrideEditorPageActions(), ArtifactOverrideEditorPageActionsProps, ActionsProps, ArtifactOverrideEditorPageActionsDriver
-
 ### Community 432 - "Registry import design"
 Cohesion: 0.13
 Nodes (14): Anti-goals, Approaches considered, Calls made by Claude (open to correction), Command, Constraints, Decided design, Documentation, Goals (+6 more)
@@ -1877,12 +1873,12 @@ Nodes (6): App examples, Host example, Next steps, React examples, Use Apps and 
 ## Knowledge Gaps
 - **2474 isolated node(s):** `name`, `version`, `private`, `type`, `@atlas/schema` (+2469 more)
   These have ≤1 connection - possible missing edges or undocumented components.
-- **65 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **66 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Work-memory lessons
 
 **Preferred sources** — corroborated by past sessions; start here.
-- `AtlasDevService` (2× useful, score=0.086416733)
+- `AtlasDevService` (2× useful, score=0.086376597)
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
@@ -1898,6 +1894,6 @@ _Questions this graph is uniquely positioned to answer:_
 - **Should `index.ts` be split into smaller, more focused modules?**
   _Cohesion score 0.0904283447911158 - nodes in this community are weakly interconnected._
 - **Should `react-generator.ts` be split into smaller, more focused modules?**
-  _Cohesion score 0.08787878787878788 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.1402116402116402 - nodes in this community are weakly interconnected._
 - **Should `AtlasManifest` be split into smaller, more focused modules?**
   _Cohesion score 0.053297199638663056 - nodes in this community are weakly interconnected._

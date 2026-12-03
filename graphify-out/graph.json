@@ -220,8 +220,8 @@
       "source_location": "L16",
       "_origin": "ast",
       "id": "apps_columbus_package_devdependencies_atlas_testkit",
-      "community": 420,
-      "community_name": "validate-styles.driver.ts",
+      "community": 172,
+      "community_name": "ts-jest",
       "norm_label": "@atlas/testkit"
     },
     {
@@ -231,8 +231,8 @@
       "source_location": "L16",
       "_origin": "ast",
       "id": "apps_columbus_package_json_atlas_testkit",
-      "community": 420,
-      "community_name": "validate-styles.driver.ts",
+      "community": 172,
+      "community_name": "ts-jest",
       "norm_label": "@atlas/testkit"
     },
     {
@@ -264,7 +264,7 @@
       "source_location": "L18",
       "_origin": "ast",
       "id": "apps_columbus_package_devdependencies_faker_js_faker",
-      "community": 400,
+      "community": 419,
       "community_name": "@faker-js/faker",
       "norm_label": "@faker-js/faker"
     },
@@ -275,7 +275,7 @@
       "source_location": "L18",
       "_origin": "ast",
       "id": "apps_columbus_package_json_faker_js_faker",
-      "community": 400,
+      "community": 419,
       "community_name": "@faker-js/faker",
       "norm_label": "@faker-js/faker"
     },
@@ -616,8 +616,8 @@
       "source_location": "L34",
       "_origin": "ast",
       "id": "apps_columbus_package_devdependencies_eslint",
-      "community": 172,
-      "community_name": "ts-jest",
+      "community": 355,
+      "community_name": "angular-federation.specs.ts",
       "norm_label": "eslint"
     },
     {
@@ -627,8 +627,8 @@
       "source_location": "L34",
       "_origin": "ast",
       "id": "eslint",
-      "community": 172,
-      "community_name": "ts-jest",
+      "community": 355,
+      "community_name": "angular-federation.specs.ts",
       "norm_label": "eslint"
     },
     {
@@ -1331,8 +1331,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "apps_columbus_src_components_artifactoverrideeditorpage_artifactoverrideeditorpageactions_artifactoverrideeditorpageactions_driver",
-      "community": 423,
-      "community_name": "ArtifactOverrideEditorPageActions.driver.tsx",
+      "community": 370,
+      "community_name": "DevSessionStore",
       "norm_label": "artifactoverrideeditorpageactions.driver.tsx"
     },
     {
@@ -1342,8 +1342,8 @@
       "source_location": "L10",
       "_origin": "ast",
       "id": "apps_columbus_src_components_artifactoverrideeditorpage_artifactoverrideeditorpageactions_artifactoverrideeditorpageactions_driver_actionsprops",
-      "community": 423,
-      "community_name": "ArtifactOverrideEditorPageActions.driver.tsx",
+      "community": 370,
+      "community_name": "DevSessionStore",
       "norm_label": "actionsprops"
     },
     {
@@ -1353,8 +1353,8 @@
       "source_location": "L12",
       "_origin": "ast",
       "id": "apps_columbus_src_components_artifactoverrideeditorpage_artifactoverrideeditorpageactions_artifactoverrideeditorpageactions_driver_artifactoverrideeditorpageactionsdriver",
-      "community": 423,
-      "community_name": "ArtifactOverrideEditorPageActions.driver.tsx",
+      "community": 370,
+      "community_name": "DevSessionStore",
       "norm_label": "artifactoverrideeditorpageactionsdriver"
     },
     {
@@ -1364,8 +1364,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "apps_columbus_src_components_artifactoverrideeditorpage_artifactoverrideeditorpageactions_artifactoverrideeditorpageactions_specs",
-      "community": 423,
-      "community_name": "ArtifactOverrideEditorPageActions.driver.tsx",
+      "community": 370,
+      "community_name": "DevSessionStore",
       "norm_label": "artifactoverrideeditorpageactions.specs.tsx"
     },
     {
@@ -1375,8 +1375,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "apps_columbus_src_components_artifactoverrideeditorpage_artifactoverrideeditorpageactions_artifactoverrideeditorpageactions",
-      "community": 423,
-      "community_name": "ArtifactOverrideEditorPageActions.driver.tsx",
+      "community": 370,
+      "community_name": "DevSessionStore",
       "norm_label": "artifactoverrideeditorpageactions.tsx"
     },
     {
@@ -1386,8 +1386,8 @@
       "source_location": "L4",
       "_origin": "ast",
       "id": "apps_columbus_src_components_artifactoverrideeditorpage_artifactoverrideeditorpageactions_artifactoverrideeditorpageactions_artifactoverrideeditorpageactionsprops",
-      "community": 423,
-      "community_name": "ArtifactOverrideEditorPageActions.driver.tsx",
+      "community": 370,
+      "community_name": "DevSessionStore",
       "norm_label": "artifactoverrideeditorpageactionsprops"
     },
     {
@@ -1397,8 +1397,8 @@
       "source_location": "L13",
       "_origin": "ast",
       "id": "apps_columbus_src_components_artifactoverrideeditorpage_artifactoverrideeditorpageactions_artifactoverrideeditorpageactions_artifactoverrideeditorpageactions",
-      "community": 423,
-      "community_name": "ArtifactOverrideEditorPageActions.driver.tsx",
+      "community": 370,
+      "community_name": "DevSessionStore",
       "norm_label": "artifactoverrideeditorpageactions()"
     },
     {
@@ -1705,8 +1705,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "apps_columbus_src_components_artifactoverrideeditorpage_overridesform_overridesselectionform",
-      "community": 61,
-      "community_name": "What You Must Do When Invoked",
+      "community": 243,
+      "community_name": "local-development.specs.ts",
       "norm_label": "overridesselectionform.tsx"
     },
     {
@@ -1782,8 +1782,8 @@
       "source_location": "L10",
       "_origin": "ast",
       "id": "apps_columbus_src_components_artifactoverrideeditorpage_hooks_useartifactoverrideoptions_useartifactoverrideoptions_artifactoverridelocationstate",
-      "community": 61,
-      "community_name": "What You Must Do When Invoked",
+      "community": 243,
+      "community_name": "local-development.specs.ts",
       "norm_label": "artifactoverridelocationstate"
     },
     {
@@ -2717,8 +2717,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "apps_columbus_src_hooks_useactionsdisabled_useactionsdisabled_driver",
-      "community": 61,
-      "community_name": "What You Must Do When Invoked",
+      "community": 51,
+      "community_name": "sdk-factory.ts",
       "norm_label": "useactionsdisabled.driver.ts"
     },
     {
@@ -2728,8 +2728,8 @@
       "source_location": "L15",
       "_origin": "ast",
       "id": "apps_columbus_src_hooks_useactionsdisabled_useactionsdisabled_driver_hostvalue",
-      "community": 61,
-      "community_name": "What You Must Do When Invoked",
+      "community": 51,
+      "community_name": "sdk-factory.ts",
       "norm_label": "hostvalue"
     },
     {
@@ -2739,8 +2739,8 @@
       "source_location": "L16",
       "_origin": "ast",
       "id": "apps_columbus_src_hooks_useactionsdisabled_useactionsdisabled_driver_overridesvalue",
-      "community": 61,
-      "community_name": "What You Must Do When Invoked",
+      "community": 51,
+      "community_name": "sdk-factory.ts",
       "norm_label": "overridesvalue"
     },
     {
@@ -4928,8 +4928,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "apps_columbus_src_testkit_registry_testkit",
-      "community": 88,
-      "community_name": "HostContext.tsx",
+      "community": 170,
+      "community_name": "schema.driver.ts",
       "norm_label": "registry.testkit.ts"
     },
     {
@@ -4939,8 +4939,8 @@
       "source_location": "L9",
       "_origin": "ast",
       "id": "apps_columbus_src_testkit_registry_testkit_publishedartifact",
-      "community": 88,
-      "community_name": "HostContext.tsx",
+      "community": 170,
+      "community_name": "schema.driver.ts",
       "norm_label": "publishedartifact"
     },
     {
@@ -4950,8 +4950,8 @@
       "source_location": "L16",
       "_origin": "ast",
       "id": "apps_columbus_src_testkit_registry_testkit_apublishedartifact",
-      "community": 88,
-      "community_name": "HostContext.tsx",
+      "community": 170,
+      "community_name": "schema.driver.ts",
       "norm_label": "apublishedartifact()"
     },
     {
@@ -4961,8 +4961,8 @@
       "source_location": "L78",
       "_origin": "ast",
       "id": "apps_columbus_src_testkit_registry_testkit_aregistryartifactof",
-      "community": 88,
-      "community_name": "HostContext.tsx",
+      "community": 170,
+      "community_name": "schema.driver.ts",
       "norm_label": "aregistryartifactof()"
     },
     {
@@ -4972,8 +4972,8 @@
       "source_location": "L103",
       "_origin": "ast",
       "id": "apps_columbus_src_testkit_registry_testkit_aregistry",
-      "community": 88,
-      "community_name": "HostContext.tsx",
+      "community": 170,
+      "community_name": "schema.driver.ts",
       "norm_label": "aregistry()"
     },
     {
@@ -5412,8 +5412,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "apps_columbus_src_types_override_document",
-      "community": 1,
-      "community_name": "react-generator.ts",
+      "community": 88,
+      "community_name": "HostContext.tsx",
       "norm_label": "override-document.ts"
     },
     {
@@ -5423,8 +5423,8 @@
       "source_location": "L3",
       "_origin": "ast",
       "id": "apps_columbus_src_types_override_document_atlasartifactoverride",
-      "community": 1,
-      "community_name": "react-generator.ts",
+      "community": 88,
+      "community_name": "HostContext.tsx",
       "norm_label": "atlasartifactoverride"
     },
     {
@@ -5434,8 +5434,8 @@
       "source_location": "L9",
       "_origin": "ast",
       "id": "apps_columbus_src_types_override_document_atlasoverridedocument",
-      "community": 1,
-      "community_name": "react-generator.ts",
+      "community": 88,
+      "community_name": "HostContext.tsx",
       "norm_label": "atlasoverridedocument"
     },
     {
@@ -5522,8 +5522,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "apps_columbus_src_utils_artifact_registry_artifact_registry_driver",
-      "community": 88,
-      "community_name": "HostContext.tsx",
+      "community": 170,
+      "community_name": "schema.driver.ts",
       "norm_label": "artifact-registry.driver.ts"
     },
     {
@@ -5533,8 +5533,8 @@
       "source_location": "L6",
       "_origin": "ast",
       "id": "apps_columbus_src_utils_artifact_registry_artifact_registry_driver_fetchwithtimeout",
-      "community": 88,
-      "community_name": "HostContext.tsx",
+      "community": 170,
+      "community_name": "schema.driver.ts",
       "norm_label": "fetchwithtimeout"
     },
     {
@@ -5544,8 +5544,8 @@
       "source_location": "L7",
       "_origin": "ast",
       "id": "apps_columbus_src_utils_artifact_registry_artifact_registry_driver_fetchverifiedmanifest",
-      "community": 88,
-      "community_name": "HostContext.tsx",
+      "community": 170,
+      "community_name": "schema.driver.ts",
       "norm_label": "fetchverifiedmanifest"
     },
     {
@@ -5555,8 +5555,8 @@
       "source_location": "L16",
       "_origin": "ast",
       "id": "apps_columbus_src_utils_artifact_registry_artifact_registry_driver_artifactregistrydriver",
-      "community": 88,
-      "community_name": "HostContext.tsx",
+      "community": 170,
+      "community_name": "schema.driver.ts",
       "norm_label": "artifactregistrydriver"
     },
     {
@@ -5566,8 +5566,8 @@
       "source_location": "L17",
       "_origin": "ast",
       "id": "apps_columbus_src_utils_artifact_registry_artifact_registry_driver_artifactregistrydriver_constructor",
-      "community": 88,
-      "community_name": "HostContext.tsx",
+      "community": 170,
+      "community_name": "schema.driver.ts",
       "norm_label": ".constructor()"
     },
     {
@@ -5577,8 +5577,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "apps_columbus_src_utils_artifact_registry_artifact_registry_specs",
-      "community": 88,
-      "community_name": "HostContext.tsx",
+      "community": 170,
+      "community_name": "schema.driver.ts",
       "norm_label": "artifact-registry.specs.ts"
     },
     {
@@ -5588,8 +5588,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "apps_columbus_src_utils_artifact_registry_artifact_registry",
-      "community": 88,
-      "community_name": "HostContext.tsx",
+      "community": 170,
+      "community_name": "schema.driver.ts",
       "norm_label": "artifact-registry.ts"
     },
     {
@@ -5599,8 +5599,8 @@
       "source_location": "L19",
       "_origin": "ast",
       "id": "apps_columbus_src_utils_artifact_registry_artifact_registry_registry",
-      "community": 88,
-      "community_name": "HostContext.tsx",
+      "community": 170,
+      "community_name": "schema.driver.ts",
       "norm_label": "registry"
     },
     {
@@ -5610,8 +5610,8 @@
       "source_location": "L24",
       "_origin": "ast",
       "id": "apps_columbus_src_utils_artifact_registry_artifact_registry_artifactversions",
-      "community": 88,
-      "community_name": "HostContext.tsx",
+      "community": 170,
+      "community_name": "schema.driver.ts",
       "norm_label": "artifactversions"
     },
     {
@@ -5621,8 +5621,8 @@
       "source_location": "L29",
       "_origin": "ast",
       "id": "apps_columbus_src_utils_artifact_registry_artifact_registry_artifactregistry",
-      "community": 88,
-      "community_name": "HostContext.tsx",
+      "community": 170,
+      "community_name": "schema.driver.ts",
       "norm_label": "artifactregistry"
     },
     {
@@ -5643,8 +5643,8 @@
       "source_location": "L61",
       "_origin": "ast",
       "id": "apps_columbus_src_utils_artifact_registry_artifact_registry_createartifactregistry",
-      "community": 88,
-      "community_name": "HostContext.tsx",
+      "community": 170,
+      "community_name": "schema.driver.ts",
       "norm_label": "createartifactregistry()"
     },
     {
@@ -5654,8 +5654,8 @@
       "source_location": "L166",
       "_origin": "ast",
       "id": "apps_columbus_src_utils_artifact_registry_artifact_registry_readregistry",
-      "community": 88,
-      "community_name": "HostContext.tsx",
+      "community": 170,
+      "community_name": "schema.driver.ts",
       "norm_label": "readregistry()"
     },
     {
@@ -5665,8 +5665,8 @@
       "source_location": "L178",
       "_origin": "ast",
       "id": "apps_columbus_src_utils_artifact_registry_artifact_registry_isregistry",
-      "community": 88,
-      "community_name": "HostContext.tsx",
+      "community": 170,
+      "community_name": "schema.driver.ts",
       "norm_label": "isregistry()"
     },
     {
@@ -5676,8 +5676,8 @@
       "source_location": "L187",
       "_origin": "ast",
       "id": "apps_columbus_src_utils_artifact_registry_artifact_registry_isregistryartifact",
-      "community": 88,
-      "community_name": "HostContext.tsx",
+      "community": 170,
+      "community_name": "schema.driver.ts",
       "norm_label": "isregistryartifact()"
     },
     {
@@ -5687,8 +5687,8 @@
       "source_location": "L200",
       "_origin": "ast",
       "id": "apps_columbus_src_utils_artifact_registry_artifact_registry_ismanifestdescriptor",
-      "community": 88,
-      "community_name": "HostContext.tsx",
+      "community": 170,
+      "community_name": "schema.driver.ts",
       "norm_label": "ismanifestdescriptor()"
     },
     {
@@ -5698,8 +5698,8 @@
       "source_location": "L212",
       "_origin": "ast",
       "id": "apps_columbus_src_utils_artifact_registry_artifact_registry_issha256digest",
-      "community": 88,
-      "community_name": "HostContext.tsx",
+      "community": 170,
+      "community_name": "schema.driver.ts",
       "norm_label": "issha256digest()"
     },
     {
@@ -5709,8 +5709,8 @@
       "source_location": "L216",
       "_origin": "ast",
       "id": "apps_columbus_src_utils_artifact_registry_artifact_registry_isrecordof",
-      "community": 88,
-      "community_name": "HostContext.tsx",
+      "community": 170,
+      "community_name": "schema.driver.ts",
       "norm_label": "isrecordof()"
     },
     {
@@ -5720,8 +5720,8 @@
       "source_location": "L223",
       "_origin": "ast",
       "id": "apps_columbus_src_utils_artifact_registry_artifact_registry_orderedreleases",
-      "community": 88,
-      "community_name": "HostContext.tsx",
+      "community": 170,
+      "community_name": "schema.driver.ts",
       "norm_label": "orderedreleases()"
     },
     {
@@ -5731,8 +5731,8 @@
       "source_location": "L234",
       "_origin": "ast",
       "id": "apps_columbus_src_utils_artifact_registry_artifact_registry_orderedpreviews",
-      "community": 88,
-      "community_name": "HostContext.tsx",
+      "community": 170,
+      "community_name": "schema.driver.ts",
       "norm_label": "orderedpreviews()"
     },
     {
@@ -5970,7 +5970,7 @@
       "label": "versionBuildIdLabel()",
       "file_type": "code",
       "source_file": "apps/columbus/src/utils/artifact-version-utils/artifact-version-utils.ts",
-      "source_location": "L121",
+      "source_location": "L115",
       "_origin": "ast",
       "id": "apps_columbus_src_utils_artifact_version_utils_artifact_version_utils_versionbuildidlabel",
       "community": 243,
@@ -5981,7 +5981,7 @@
       "label": "shortBuildId()",
       "file_type": "code",
       "source_file": "apps/columbus/src/utils/artifact-version-utils/artifact-version-utils.ts",
-      "source_location": "L127",
+      "source_location": "L121",
       "_origin": "ast",
       "id": "apps_columbus_src_utils_artifact_version_utils_artifact_version_utils_shortbuildid",
       "community": 243,
@@ -5992,7 +5992,7 @@
       "label": "isVisibleVersionLabelPart()",
       "file_type": "code",
       "source_file": "apps/columbus/src/utils/artifact-version-utils/artifact-version-utils.ts",
-      "source_location": "L131",
+      "source_location": "L125",
       "_origin": "ast",
       "id": "apps_columbus_src_utils_artifact_version_utils_artifact_version_utils_isvisibleversionlabelpart",
       "community": 243,
@@ -6003,7 +6003,7 @@
       "label": "baseUrlFromRemoteEntry()",
       "file_type": "code",
       "source_file": "apps/columbus/src/utils/artifact-version-utils/artifact-version-utils.ts",
-      "source_location": "L135",
+      "source_location": "L129",
       "_origin": "ast",
       "id": "apps_columbus_src_utils_artifact_version_utils_artifact_version_utils_baseurlfromremoteentry",
       "community": 243,
@@ -6014,7 +6014,7 @@
       "label": "normalizeBaseUrl()",
       "file_type": "code",
       "source_file": "apps/columbus/src/utils/artifact-version-utils/artifact-version-utils.ts",
-      "source_location": "L139",
+      "source_location": "L133",
       "_origin": "ast",
       "id": "apps_columbus_src_utils_artifact_version_utils_artifact_version_utils_normalizebaseurl",
       "community": 243,
@@ -6025,7 +6025,7 @@
       "label": "validatedBaseUrl()",
       "file_type": "code",
       "source_file": "apps/columbus/src/utils/artifact-version-utils/artifact-version-utils.ts",
-      "source_location": "L146",
+      "source_location": "L140",
       "_origin": "ast",
       "id": "apps_columbus_src_utils_artifact_version_utils_artifact_version_utils_validatedbaseurl",
       "community": 243,
@@ -6036,7 +6036,7 @@
       "label": "isLoopbackHost()",
       "file_type": "code",
       "source_file": "apps/columbus/src/utils/artifact-version-utils/artifact-version-utils.ts",
-      "source_location": "L171",
+      "source_location": "L165",
       "_origin": "ast",
       "id": "apps_columbus_src_utils_artifact_version_utils_artifact_version_utils_isloopbackhost",
       "community": 243,
@@ -6047,7 +6047,7 @@
       "label": "isArtifactVersionSupportedByHost()",
       "file_type": "code",
       "source_file": "apps/columbus/src/utils/artifact-version-utils/artifact-version-utils.ts",
-      "source_location": "L177",
+      "source_location": "L171",
       "_origin": "ast",
       "id": "apps_columbus_src_utils_artifact_version_utils_artifact_version_utils_isartifactversionsupportedbyhost",
       "community": 243,
@@ -6061,8 +6061,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "apps_columbus_src_utils_concurrency_concurrency_specs",
-      "community": 88,
-      "community_name": "HostContext.tsx",
+      "community": 170,
+      "community_name": "schema.driver.ts",
       "norm_label": "concurrency.specs.ts"
     },
     {
@@ -6072,8 +6072,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "apps_columbus_src_utils_concurrency_concurrency",
-      "community": 88,
-      "community_name": "HostContext.tsx",
+      "community": 170,
+      "community_name": "schema.driver.ts",
       "norm_label": "concurrency.ts"
     },
     {
@@ -6083,8 +6083,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "apps_columbus_src_utils_concurrency_concurrency_mapwithconcurrency",
-      "community": 88,
-      "community_name": "HostContext.tsx",
+      "community": 170,
+      "community_name": "schema.driver.ts",
       "norm_label": "mapwithconcurrency()"
     },
     {
@@ -6182,8 +6182,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "apps_columbus_src_utils_development_offers_development_offers_driver",
-      "community": 1,
-      "community_name": "react-generator.ts",
+      "community": 88,
+      "community_name": "HostContext.tsx",
       "norm_label": "development-offers.driver.ts"
     },
     {
@@ -6193,8 +6193,8 @@
       "source_location": "L9",
       "_origin": "ast",
       "id": "apps_columbus_src_utils_development_offers_development_offers_driver_developmentsessiondocument",
-      "community": 1,
-      "community_name": "react-generator.ts",
+      "community": 88,
+      "community_name": "HostContext.tsx",
       "norm_label": "developmentsessiondocument"
     },
     {
@@ -6204,8 +6204,8 @@
       "source_location": "L13",
       "_origin": "ast",
       "id": "apps_columbus_src_utils_development_offers_development_offers_driver_developmentsessionresponse",
-      "community": 1,
-      "community_name": "react-generator.ts",
+      "community": 88,
+      "community_name": "HostContext.tsx",
       "norm_label": "developmentsessionresponse"
     },
     {
@@ -6215,8 +6215,8 @@
       "source_location": "L16",
       "_origin": "ast",
       "id": "apps_columbus_src_utils_development_offers_development_offers_driver_developmentoffersdriver",
-      "community": 1,
-      "community_name": "react-generator.ts",
+      "community": 88,
+      "community_name": "HostContext.tsx",
       "norm_label": "developmentoffersdriver"
     },
     {
@@ -6226,8 +6226,8 @@
       "source_location": "L20",
       "_origin": "ast",
       "id": "apps_columbus_src_utils_development_offers_development_offers_driver_developmentoffersdriver_constructor",
-      "community": 1,
-      "community_name": "react-generator.ts",
+      "community": 88,
+      "community_name": "HostContext.tsx",
       "norm_label": ".constructor()"
     },
     {
@@ -6314,8 +6314,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "apps_columbus_src_utils_host_catalog_host_catalog_driver",
-      "community": 88,
-      "community_name": "HostContext.tsx",
+      "community": 170,
+      "community_name": "schema.driver.ts",
       "norm_label": "host-catalog.driver.ts"
     },
     {
@@ -6325,8 +6325,8 @@
       "source_location": "L6",
       "_origin": "ast",
       "id": "apps_columbus_src_utils_host_catalog_host_catalog_driver_fetchwithtimeout",
-      "community": 88,
-      "community_name": "HostContext.tsx",
+      "community": 170,
+      "community_name": "schema.driver.ts",
       "norm_label": "fetchwithtimeout"
     },
     {
@@ -6336,8 +6336,8 @@
       "source_location": "L18",
       "_origin": "ast",
       "id": "apps_columbus_src_utils_host_catalog_host_catalog_driver_hostcatalogdriver",
-      "community": 88,
-      "community_name": "HostContext.tsx",
+      "community": 170,
+      "community_name": "schema.driver.ts",
       "norm_label": "hostcatalogdriver"
     },
     {
@@ -6347,8 +6347,8 @@
       "source_location": "L26",
       "_origin": "ast",
       "id": "apps_columbus_src_utils_host_catalog_host_catalog_driver_hostcatalogdriver_constructor",
-      "community": 88,
-      "community_name": "HostContext.tsx",
+      "community": 170,
+      "community_name": "schema.driver.ts",
       "norm_label": ".constructor()"
     },
     {
@@ -6358,8 +6358,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "apps_columbus_src_utils_host_catalog_host_catalog_specs",
-      "community": 88,
-      "community_name": "HostContext.tsx",
+      "community": 170,
+      "community_name": "schema.driver.ts",
       "norm_label": "host-catalog.specs.ts"
     },
     {
@@ -6369,8 +6369,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "apps_columbus_src_utils_host_catalog_host_catalog",
-      "community": 88,
-      "community_name": "HostContext.tsx",
+      "community": 170,
+      "community_name": "schema.driver.ts",
       "norm_label": "host-catalog.ts"
     },
     {
@@ -6391,8 +6391,8 @@
       "source_location": "L34",
       "_origin": "ast",
       "id": "apps_columbus_src_utils_host_catalog_host_catalog_readcatalog",
-      "community": 88,
-      "community_name": "HostContext.tsx",
+      "community": 170,
+      "community_name": "schema.driver.ts",
       "norm_label": "readcatalog()"
     },
     {
@@ -6402,8 +6402,8 @@
       "source_location": "L44",
       "_origin": "ast",
       "id": "apps_columbus_src_utils_host_catalog_host_catalog_readsnapshotcatalog",
-      "community": 88,
-      "community_name": "HostContext.tsx",
+      "community": 170,
+      "community_name": "schema.driver.ts",
       "norm_label": "readsnapshotcatalog()"
     },
     {
@@ -6413,8 +6413,8 @@
       "source_location": "L71",
       "_origin": "ast",
       "id": "apps_columbus_src_utils_host_catalog_host_catalog_readdevelopmentsessioncatalog",
-      "community": 88,
-      "community_name": "HostContext.tsx",
+      "community": 170,
+      "community_name": "schema.driver.ts",
       "norm_label": "readdevelopmentsessioncatalog()"
     },
     {
@@ -6424,8 +6424,8 @@
       "source_location": "L92",
       "_origin": "ast",
       "id": "apps_columbus_src_utils_host_catalog_host_catalog_readdeployedcatalog",
-      "community": 88,
-      "community_name": "HostContext.tsx",
+      "community": 170,
+      "community_name": "schema.driver.ts",
       "norm_label": "readdeployedcatalog()"
     },
     {
@@ -6435,8 +6435,8 @@
       "source_location": "L138",
       "_origin": "ast",
       "id": "apps_columbus_src_utils_host_catalog_host_catalog_ishostdeployment",
-      "community": 88,
-      "community_name": "HostContext.tsx",
+      "community": 170,
+      "community_name": "schema.driver.ts",
       "norm_label": "ishostdeployment()"
     },
     {
@@ -6446,8 +6446,8 @@
       "source_location": "L150",
       "_origin": "ast",
       "id": "apps_columbus_src_utils_host_catalog_host_catalog_ishostcatalog",
-      "community": 88,
-      "community_name": "HostContext.tsx",
+      "community": 170,
+      "community_name": "schema.driver.ts",
       "norm_label": "ishostcatalog()"
     },
     {
@@ -6919,8 +6919,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "apps_columbus_src_utils_inspect_atlas_host_inspect_atlas_host_driver",
-      "community": 88,
-      "community_name": "HostContext.tsx",
+      "community": 170,
+      "community_name": "schema.driver.ts",
       "norm_label": "inspect-atlas-host.driver.ts"
     },
     {
@@ -6930,8 +6930,8 @@
       "source_location": "L18",
       "_origin": "ast",
       "id": "apps_columbus_src_utils_inspect_atlas_host_inspect_atlas_host_driver_registryrootfor",
-      "community": 88,
-      "community_name": "HostContext.tsx",
+      "community": 170,
+      "community_name": "schema.driver.ts",
       "norm_label": "registryrootfor"
     },
     {
@@ -6941,8 +6941,8 @@
       "source_location": "L20",
       "_origin": "ast",
       "id": "apps_columbus_src_utils_inspect_atlas_host_inspect_atlas_host_driver_readruntimeconfig",
-      "community": 88,
-      "community_name": "HostContext.tsx",
+      "community": 170,
+      "community_name": "schema.driver.ts",
       "norm_label": "readruntimeconfig"
     },
     {
@@ -6952,8 +6952,8 @@
       "source_location": "L21",
       "_origin": "ast",
       "id": "apps_columbus_src_utils_inspect_atlas_host_inspect_atlas_host_driver_readcatalog",
-      "community": 88,
-      "community_name": "HostContext.tsx",
+      "community": 170,
+      "community_name": "schema.driver.ts",
       "norm_label": "readcatalog"
     },
     {
@@ -6963,8 +6963,8 @@
       "source_location": "L22",
       "_origin": "ast",
       "id": "apps_columbus_src_utils_inspect_atlas_host_inspect_atlas_host_driver_readstoredoverrides",
-      "community": 88,
-      "community_name": "HostContext.tsx",
+      "community": 170,
+      "community_name": "schema.driver.ts",
       "norm_label": "readstoredoverrides"
     },
     {
@@ -6974,8 +6974,8 @@
       "source_location": "L24",
       "_origin": "ast",
       "id": "apps_columbus_src_utils_inspect_atlas_host_inspect_atlas_host_driver_readruntimeerrors",
-      "community": 88,
-      "community_name": "HostContext.tsx",
+      "community": 170,
+      "community_name": "schema.driver.ts",
       "norm_label": "readruntimeerrors"
     },
     {
@@ -6985,8 +6985,8 @@
       "source_location": "L26",
       "_origin": "ast",
       "id": "apps_columbus_src_utils_inspect_atlas_host_inspect_atlas_host_driver_readvisibleappids",
-      "community": 88,
-      "community_name": "HostContext.tsx",
+      "community": 170,
+      "community_name": "schema.driver.ts",
       "norm_label": "readvisibleappids"
     },
     {
@@ -6996,8 +6996,8 @@
       "source_location": "L28",
       "_origin": "ast",
       "id": "apps_columbus_src_utils_inspect_atlas_host_inspect_atlas_host_driver_readdismissedofferids",
-      "community": 88,
-      "community_name": "HostContext.tsx",
+      "community": 170,
+      "community_name": "schema.driver.ts",
       "norm_label": "readdismissedofferids"
     },
     {
@@ -7007,8 +7007,8 @@
       "source_location": "L30",
       "_origin": "ast",
       "id": "apps_columbus_src_utils_inspect_atlas_host_inspect_atlas_host_driver_readdevelopmentoffers",
-      "community": 88,
-      "community_name": "HostContext.tsx",
+      "community": 170,
+      "community_name": "schema.driver.ts",
       "norm_label": "readdevelopmentoffers"
     },
     {
@@ -7018,8 +7018,8 @@
       "source_location": "L52",
       "_origin": "ast",
       "id": "apps_columbus_src_utils_inspect_atlas_host_inspect_atlas_host_driver_inspectatlashostdriver",
-      "community": 88,
-      "community_name": "HostContext.tsx",
+      "community": 170,
+      "community_name": "schema.driver.ts",
       "norm_label": "inspectatlashostdriver"
     },
     {
@@ -7029,8 +7029,8 @@
       "source_location": "L58",
       "_origin": "ast",
       "id": "apps_columbus_src_utils_inspect_atlas_host_inspect_atlas_host_driver_inspectatlashostdriver_constructor",
-      "community": 88,
-      "community_name": "HostContext.tsx",
+      "community": 170,
+      "community_name": "schema.driver.ts",
       "norm_label": ".constructor()"
     },
     {
@@ -7040,8 +7040,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "apps_columbus_src_utils_inspect_atlas_host_inspect_atlas_host_specs",
-      "community": 88,
-      "community_name": "HostContext.tsx",
+      "community": 170,
+      "community_name": "schema.driver.ts",
       "norm_label": "inspect-atlas-host.specs.ts"
     },
     {
@@ -7359,8 +7359,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "apps_columbus_src_utils_manifest_fetch_manifest_fetch_driver",
-      "community": 88,
-      "community_name": "HostContext.tsx",
+      "community": 170,
+      "community_name": "schema.driver.ts",
       "norm_label": "manifest-fetch.driver.ts"
     },
     {
@@ -7370,8 +7370,8 @@
       "source_location": "L3",
       "_origin": "ast",
       "id": "apps_columbus_src_utils_manifest_fetch_manifest_fetch_driver_manifestfetchdriver",
-      "community": 88,
-      "community_name": "HostContext.tsx",
+      "community": 170,
+      "community_name": "schema.driver.ts",
       "norm_label": "manifestfetchdriver"
     },
     {
@@ -7381,8 +7381,8 @@
       "source_location": "L6",
       "_origin": "ast",
       "id": "apps_columbus_src_utils_manifest_fetch_manifest_fetch_driver_manifestfetchdriver_constructor",
-      "community": 88,
-      "community_name": "HostContext.tsx",
+      "community": 170,
+      "community_name": "schema.driver.ts",
       "norm_label": ".constructor()"
     },
     {
@@ -7392,8 +7392,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "apps_columbus_src_utils_manifest_fetch_manifest_fetch_specs",
-      "community": 88,
-      "community_name": "HostContext.tsx",
+      "community": 170,
+      "community_name": "schema.driver.ts",
       "norm_label": "manifest-fetch.specs.ts"
     },
     {
@@ -7403,8 +7403,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "apps_columbus_src_utils_manifest_fetch_manifest_fetch",
-      "community": 88,
-      "community_name": "HostContext.tsx",
+      "community": 170,
+      "community_name": "schema.driver.ts",
       "norm_label": "manifest-fetch.ts"
     },
     {
@@ -7414,8 +7414,8 @@
       "source_location": "L13",
       "_origin": "ast",
       "id": "apps_columbus_src_utils_manifest_fetch_manifest_fetch_manifestreference",
-      "community": 88,
-      "community_name": "HostContext.tsx",
+      "community": 170,
+      "community_name": "schema.driver.ts",
       "norm_label": "manifestreference"
     },
     {
@@ -7425,8 +7425,8 @@
       "source_location": "L23",
       "_origin": "ast",
       "id": "apps_columbus_src_utils_manifest_fetch_manifest_fetch_fetchwithtimeout",
-      "community": 88,
-      "community_name": "HostContext.tsx",
+      "community": 170,
+      "community_name": "schema.driver.ts",
       "norm_label": "fetchwithtimeout()"
     },
     {
@@ -7436,8 +7436,8 @@
       "source_location": "L37",
       "_origin": "ast",
       "id": "apps_columbus_src_utils_manifest_fetch_manifest_fetch_fetchverifiedmanifest",
-      "community": 88,
-      "community_name": "HostContext.tsx",
+      "community": 170,
+      "community_name": "schema.driver.ts",
       "norm_label": "fetchverifiedmanifest()"
     },
     {
@@ -7447,8 +7447,8 @@
       "source_location": "L53",
       "_origin": "ast",
       "id": "apps_columbus_src_utils_manifest_fetch_manifest_fetch_assertmatchesdescriptor",
-      "community": 88,
-      "community_name": "HostContext.tsx",
+      "community": 170,
+      "community_name": "schema.driver.ts",
       "norm_label": "assertmatchesdescriptor()"
     },
     {
@@ -7788,8 +7788,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "apps_columbus_src_utils_override_document_override_document_specs",
-      "community": 1,
-      "community_name": "react-generator.ts",
+      "community": 88,
+      "community_name": "HostContext.tsx",
       "norm_label": "override-document.specs.ts"
     },
     {
@@ -7799,8 +7799,8 @@
       "source_location": "L12",
       "_origin": "ast",
       "id": "apps_columbus_src_utils_override_document_override_document_specs_reason_by_channel",
-      "community": 1,
-      "community_name": "react-generator.ts",
+      "community": 88,
+      "community_name": "HostContext.tsx",
       "norm_label": "reason_by_channel"
     },
     {
@@ -7810,8 +7810,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "apps_columbus_src_utils_override_document_override_document",
-      "community": 1,
-      "community_name": "react-generator.ts",
+      "community": 88,
+      "community_name": "HostContext.tsx",
       "norm_label": "override-document.ts"
     },
     {
@@ -7821,8 +7821,8 @@
       "source_location": "L9",
       "_origin": "ast",
       "id": "apps_columbus_src_utils_override_document_override_document_createoverridedocumentoptions",
-      "community": 1,
-      "community_name": "react-generator.ts",
+      "community": 88,
+      "community_name": "HostContext.tsx",
       "norm_label": "createoverridedocumentoptions"
     },
     {
@@ -7832,8 +7832,8 @@
       "source_location": "L14",
       "_origin": "ast",
       "id": "apps_columbus_src_utils_override_document_override_document_createoverridedocument",
-      "community": 1,
-      "community_name": "react-generator.ts",
+      "community": 88,
+      "community_name": "HostContext.tsx",
       "norm_label": "createoverridedocument()"
     },
     {
@@ -7865,8 +7865,8 @@
       "source_location": "L59",
       "_origin": "ast",
       "id": "apps_columbus_src_utils_override_document_override_document_isstoredoverride",
-      "community": 1,
-      "community_name": "react-generator.ts",
+      "community": 88,
+      "community_name": "HostContext.tsx",
       "norm_label": "isstoredoverride()"
     },
     {
@@ -7876,8 +7876,8 @@
       "source_location": "L71",
       "_origin": "ast",
       "id": "apps_columbus_src_utils_override_document_override_document_overridereason",
-      "community": 1,
-      "community_name": "react-generator.ts",
+      "community": 88,
+      "community_name": "HostContext.tsx",
       "norm_label": "overridereason()"
     },
     {
@@ -7887,8 +7887,8 @@
       "source_location": "L79",
       "_origin": "ast",
       "id": "apps_columbus_src_utils_override_document_override_document_isstoredmanifest",
-      "community": 1,
-      "community_name": "react-generator.ts",
+      "community": 88,
+      "community_name": "HostContext.tsx",
       "norm_label": "isstoredmanifest()"
     },
     {
@@ -8107,8 +8107,8 @@
       "source_location": "L11",
       "_origin": "ast",
       "id": "apps_columbus_src_utils_page_runtime_state_page_runtime_state_storedoverrides",
-      "community": 1,
-      "community_name": "react-generator.ts",
+      "community": 88,
+      "community_name": "HostContext.tsx",
       "norm_label": "storedoverrides"
     },
     {
@@ -15950,8 +15950,8 @@
       "source_location": "L13",
       "_origin": "ast",
       "id": "examples_hosts_demo_angular_host_package_dependencies_angular_animations",
-      "community": 402,
-      "community_name": "@angular/common",
+      "community": 103,
+      "community_name": "dependencies",
       "norm_label": "@angular/animations"
     },
     {
@@ -15961,8 +15961,8 @@
       "source_location": "L13",
       "_origin": "ast",
       "id": "examples_hosts_demo_angular_host_package_json_angular_animations",
-      "community": 402,
-      "community_name": "@angular/common",
+      "community": 103,
+      "community_name": "dependencies",
       "norm_label": "@angular/animations"
     },
     {
@@ -16016,8 +16016,8 @@
       "source_location": "L16",
       "_origin": "ast",
       "id": "examples_hosts_demo_angular_host_package_dependencies_angular_core",
-      "community": 103,
-      "community_name": "dependencies",
+      "community": 359,
+      "community_name": "scope-app-path-to-host.driver.ts",
       "norm_label": "@angular/core"
     },
     {
@@ -16027,8 +16027,8 @@
       "source_location": "L16",
       "_origin": "ast",
       "id": "examples_hosts_demo_angular_host_package_json_angular_core",
-      "community": 103,
-      "community_name": "dependencies",
+      "community": 359,
+      "community_name": "scope-app-path-to-host.driver.ts",
       "norm_label": "@angular/core"
     },
     {
@@ -19899,8 +19899,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "packages_bootstrap_src_browser_fetch_json_fetch_json_driver",
-      "community": 181,
-      "community_name": "repository",
+      "community": 353,
+      "community_name": "http.driver.ts",
       "norm_label": "fetch-json.driver.ts"
     },
     {
@@ -19910,8 +19910,8 @@
       "source_location": "L5",
       "_origin": "ast",
       "id": "packages_bootstrap_src_browser_fetch_json_fetch_json_driver_fetchjsondriver",
-      "community": 181,
-      "community_name": "repository",
+      "community": 353,
+      "community_name": "http.driver.ts",
       "norm_label": "fetchjsondriver"
     },
     {
@@ -19921,8 +19921,8 @@
       "source_location": "L16",
       "_origin": "ast",
       "id": "packages_bootstrap_src_browser_fetch_json_fetch_json_driver_fetchjsondriver_constructor",
-      "community": 181,
-      "community_name": "repository",
+      "community": 353,
+      "community_name": "http.driver.ts",
       "norm_label": ".constructor()"
     },
     {
@@ -19932,8 +19932,8 @@
       "source_location": "L81",
       "_origin": "ast",
       "id": "packages_bootstrap_src_browser_fetch_json_fetch_json_driver_fetchjsondriver_restore",
-      "community": 181,
-      "community_name": "repository",
+      "community": 353,
+      "community_name": "http.driver.ts",
       "norm_label": ".restore()"
     },
     {
@@ -19943,8 +19943,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "packages_bootstrap_src_browser_fetch_json_fetch_json_specs",
-      "community": 181,
-      "community_name": "repository",
+      "community": 353,
+      "community_name": "http.driver.ts",
       "norm_label": "fetch-json.specs.ts"
     },
     {
@@ -19954,8 +19954,8 @@
       "source_location": "L4",
       "_origin": "ast",
       "id": "packages_bootstrap_src_browser_fetch_json_fetch_json_specs_request_urls",
-      "community": 181,
-      "community_name": "repository",
+      "community": 353,
+      "community_name": "http.driver.ts",
       "norm_label": "request_urls"
     },
     {
@@ -19965,8 +19965,8 @@
       "source_location": "L12",
       "_origin": "ast",
       "id": "packages_bootstrap_src_browser_fetch_json_fetch_json_specs_retryable_statuses",
-      "community": 181,
-      "community_name": "repository",
+      "community": 353,
+      "community_name": "http.driver.ts",
       "norm_label": "retryable_statuses"
     },
     {
@@ -19976,8 +19976,8 @@
       "source_location": "L13",
       "_origin": "ast",
       "id": "packages_bootstrap_src_browser_fetch_json_fetch_json_specs_final_statuses",
-      "community": 181,
-      "community_name": "repository",
+      "community": 353,
+      "community_name": "http.driver.ts",
       "norm_label": "final_statuses"
     },
     {
@@ -20405,8 +20405,8 @@
       "source_location": "L21",
       "_origin": "ast",
       "id": "packages_bootstrap_src_browser_host_loader_host_loader_types_hostloaderdependencies",
-      "community": 177,
-      "community_name": "widget-adapters.specs.ts",
+      "community": 99,
+      "community_name": "event-bus.ts",
       "norm_label": "hostloaderdependencies"
     },
     {
@@ -20427,8 +20427,8 @@
       "source_location": "L37",
       "_origin": "ast",
       "id": "packages_bootstrap_src_browser_host_loader_host_loader_types_prefetchedhostremoteentry",
-      "community": 177,
-      "community_name": "widget-adapters.specs.ts",
+      "community": 5,
+      "community_name": "build.driver.ts",
       "norm_label": "prefetchedhostremoteentry"
     },
     {
@@ -20559,8 +20559,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "packages_bootstrap_src_browser_host_loader_index",
-      "community": 177,
-      "community_name": "widget-adapters.specs.ts",
+      "community": 5,
+      "community_name": "build.driver.ts",
       "norm_label": "index.ts"
     },
     {
@@ -24739,8 +24739,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "packages_cli_src_cli_workspace_commands_workspace_commands",
-      "community": 128,
-      "community_name": "createFormatGeneratedCommand",
+      "community": 89,
+      "community_name": "deployment.specs.ts",
       "norm_label": "workspace-commands.ts"
     },
     {
@@ -24761,8 +24761,8 @@
       "source_location": "L30",
       "_origin": "ast",
       "id": "packages_cli_src_cli_workspace_commands_workspace_commands_runworkspacecommand",
-      "community": 128,
-      "community_name": "createFormatGeneratedCommand",
+      "community": 89,
+      "community_name": "deployment.specs.ts",
       "norm_label": "runworkspacecommand()"
     },
     {
@@ -24772,8 +24772,8 @@
       "source_location": "L65",
       "_origin": "ast",
       "id": "packages_cli_src_cli_workspace_commands_workspace_commands_bootstrap",
-      "community": 128,
-      "community_name": "createFormatGeneratedCommand",
+      "community": 89,
+      "community_name": "deployment.specs.ts",
       "norm_label": "bootstrap()"
     },
     {
@@ -24783,8 +24783,8 @@
       "source_location": "L85",
       "_origin": "ast",
       "id": "packages_cli_src_cli_workspace_commands_workspace_commands_generate",
-      "community": 128,
-      "community_name": "createFormatGeneratedCommand",
+      "community": 89,
+      "community_name": "deployment.specs.ts",
       "norm_label": "generate()"
     },
     {
@@ -24794,8 +24794,8 @@
       "source_location": "L130",
       "_origin": "ast",
       "id": "packages_cli_src_cli_workspace_commands_workspace_commands_publish",
-      "community": 128,
-      "community_name": "createFormatGeneratedCommand",
+      "community": 89,
+      "community_name": "deployment.specs.ts",
       "norm_label": "publish()"
     },
     {
@@ -24805,8 +24805,8 @@
       "source_location": "L160",
       "_origin": "ast",
       "id": "packages_cli_src_cli_workspace_commands_workspace_commands_develop",
-      "community": 128,
-      "community_name": "createFormatGeneratedCommand",
+      "community": 89,
+      "community_name": "deployment.specs.ts",
       "norm_label": "develop()"
     },
     {
@@ -24816,8 +24816,8 @@
       "source_location": "L175",
       "_origin": "ast",
       "id": "packages_cli_src_cli_workspace_commands_workspace_commands_compileconfig",
-      "community": 128,
-      "community_name": "createFormatGeneratedCommand",
+      "community": 89,
+      "community_name": "deployment.specs.ts",
       "norm_label": "compileconfig()"
     },
     {
@@ -24827,8 +24827,8 @@
       "source_location": "L186",
       "_origin": "ast",
       "id": "packages_cli_src_cli_workspace_commands_workspace_commands_resolveprojectargument",
-      "community": 128,
-      "community_name": "createFormatGeneratedCommand",
+      "community": 89,
+      "community_name": "deployment.specs.ts",
       "norm_label": "resolveprojectargument()"
     },
     {
@@ -25256,8 +25256,8 @@
       "source_location": "L271",
       "_origin": "ast",
       "id": "packages_cli_src_deployment_service_deploy_service_driver_memorystorage",
-      "community": 30,
-      "community_name": "publish.service.ts",
+      "community": 150,
+      "community_name": "peerDependenciesMeta",
       "norm_label": "memorystorage"
     },
     {
@@ -25267,8 +25267,8 @@
       "source_location": "L275",
       "_origin": "ast",
       "id": "packages_cli_src_deployment_service_deploy_service_driver_memorystorage_read",
-      "community": 30,
-      "community_name": "publish.service.ts",
+      "community": 150,
+      "community_name": "peerDependenciesMeta",
       "norm_label": ".read()"
     },
     {
@@ -25278,8 +25278,8 @@
       "source_location": "L278",
       "_origin": "ast",
       "id": "packages_cli_src_deployment_service_deploy_service_driver_memorystorage_readstream",
-      "community": 30,
-      "community_name": "publish.service.ts",
+      "community": 150,
+      "community_name": "peerDependenciesMeta",
       "norm_label": ".readstream()"
     },
     {
@@ -25289,8 +25289,8 @@
       "source_location": "L288",
       "_origin": "ast",
       "id": "packages_cli_src_deployment_service_deploy_service_driver_memorystorage_inspect",
-      "community": 30,
-      "community_name": "publish.service.ts",
+      "community": 150,
+      "community_name": "peerDependenciesMeta",
       "norm_label": ".inspect()"
     },
     {
@@ -25300,8 +25300,8 @@
       "source_location": "L301",
       "_origin": "ast",
       "id": "packages_cli_src_deployment_service_deploy_service_driver_memorystorage_list",
-      "community": 30,
-      "community_name": "publish.service.ts",
+      "community": 150,
+      "community_name": "peerDependenciesMeta",
       "norm_label": ".list()"
     },
     {
@@ -25311,8 +25311,8 @@
       "source_location": "L306",
       "_origin": "ast",
       "id": "packages_cli_src_deployment_service_deploy_service_driver_memorystorage_create",
-      "community": 30,
-      "community_name": "publish.service.ts",
+      "community": 150,
+      "community_name": "peerDependenciesMeta",
       "norm_label": ".create()"
     },
     {
@@ -25322,8 +25322,8 @@
       "source_location": "L310",
       "_origin": "ast",
       "id": "packages_cli_src_deployment_service_deploy_service_driver_memorystorage_replace",
-      "community": 30,
-      "community_name": "publish.service.ts",
+      "community": 150,
+      "community_name": "peerDependenciesMeta",
       "norm_label": ".replace()"
     },
     {
@@ -25333,8 +25333,8 @@
       "source_location": "L319",
       "_origin": "ast",
       "id": "packages_cli_src_deployment_service_deploy_service_driver_memorystorage_remove",
-      "community": 30,
-      "community_name": "publish.service.ts",
+      "community": 150,
+      "community_name": "peerDependenciesMeta",
       "norm_label": ".remove()"
     },
     {
@@ -25344,8 +25344,8 @@
       "source_location": "L322",
       "_origin": "ast",
       "id": "packages_cli_src_deployment_service_deploy_service_driver_memorystorage_acquirelock",
-      "community": 30,
-      "community_name": "publish.service.ts",
+      "community": 150,
+      "community_name": "peerDependenciesMeta",
       "norm_label": ".acquirelock()"
     },
     {
@@ -25355,8 +25355,8 @@
       "source_location": "L328",
       "_origin": "ast",
       "id": "packages_cli_src_deployment_service_deploy_service_driver_memorystorage_seed",
-      "community": 30,
-      "community_name": "publish.service.ts",
+      "community": 150,
+      "community_name": "peerDependenciesMeta",
       "norm_label": ".seed()"
     },
     {
@@ -25366,8 +25366,8 @@
       "source_location": "L331",
       "_origin": "ast",
       "id": "packages_cli_src_deployment_service_deploy_service_driver_memorystorage_seedjson",
-      "community": 30,
-      "community_name": "publish.service.ts",
+      "community": 150,
+      "community_name": "peerDependenciesMeta",
       "norm_label": ".seedjson()"
     },
     {
@@ -25377,8 +25377,8 @@
       "source_location": "L334",
       "_origin": "ast",
       "id": "packages_cli_src_deployment_service_deploy_service_driver_memorystorage_json",
-      "community": 30,
-      "community_name": "publish.service.ts",
+      "community": 150,
+      "community_name": "peerDependenciesMeta",
       "norm_label": ".json()"
     },
     {
@@ -25388,8 +25388,8 @@
       "source_location": "L339",
       "_origin": "ast",
       "id": "packages_cli_src_deployment_service_deploy_service_driver_memorystorage_paths",
-      "community": 30,
-      "community_name": "publish.service.ts",
+      "community": 150,
+      "community_name": "peerDependenciesMeta",
       "norm_label": ".paths()"
     },
     {
@@ -25399,8 +25399,8 @@
       "source_location": "L342",
       "_origin": "ast",
       "id": "packages_cli_src_deployment_service_deploy_service_driver_memorystorage_clear",
-      "community": 30,
-      "community_name": "publish.service.ts",
+      "community": 150,
+      "community_name": "peerDependenciesMeta",
       "norm_label": ".clear()"
     },
     {
@@ -25410,8 +25410,8 @@
       "source_location": "L347",
       "_origin": "ast",
       "id": "packages_cli_src_deployment_service_deploy_service_driver_collect",
-      "community": 30,
-      "community_name": "publish.service.ts",
+      "community": 150,
+      "community_name": "peerDependenciesMeta",
       "norm_label": "collect()"
     },
     {
@@ -25421,8 +25421,8 @@
       "source_location": "L353",
       "_origin": "ast",
       "id": "packages_cli_src_deployment_service_deploy_service_driver_encodejsonbytes",
-      "community": 30,
-      "community_name": "publish.service.ts",
+      "community": 150,
+      "community_name": "peerDependenciesMeta",
       "norm_label": "encodejsonbytes()"
     },
     {
@@ -26620,8 +26620,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "packages_cli_src_development_http_http_driver",
-      "community": 353,
-      "community_name": "http.driver.ts",
+      "community": 383,
+      "community_name": "route-pattern.driver.ts",
       "norm_label": "http.driver.ts"
     },
     {
@@ -26631,8 +26631,8 @@
       "source_location": "L6",
       "_origin": "ast",
       "id": "packages_cli_src_development_http_http_driver_info",
-      "community": 353,
-      "community_name": "http.driver.ts",
+      "community": 383,
+      "community_name": "route-pattern.driver.ts",
       "norm_label": "info"
     },
     {
@@ -26642,8 +26642,8 @@
       "source_location": "L26",
       "_origin": "ast",
       "id": "packages_cli_src_development_http_http_driver_httpdriver",
-      "community": 353,
-      "community_name": "http.driver.ts",
+      "community": 383,
+      "community_name": "route-pattern.driver.ts",
       "norm_label": "httpdriver"
     },
     {
@@ -26653,8 +26653,8 @@
       "source_location": "L31",
       "_origin": "ast",
       "id": "packages_cli_src_development_http_http_driver_httpdriver_responder",
-      "community": 353,
-      "community_name": "http.driver.ts",
+      "community": 383,
+      "community_name": "route-pattern.driver.ts",
       "norm_label": ".responder()"
     },
     {
@@ -26664,8 +26664,8 @@
       "source_location": "L34",
       "_origin": "ast",
       "id": "packages_cli_src_development_http_http_driver_httpdriver_constructor",
-      "community": 353,
-      "community_name": "http.driver.ts",
+      "community": 383,
+      "community_name": "route-pattern.driver.ts",
       "norm_label": ".constructor()"
     },
     {
@@ -26675,8 +26675,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "packages_cli_src_development_http_http_specs",
-      "community": 353,
-      "community_name": "http.driver.ts",
+      "community": 383,
+      "community_name": "route-pattern.driver.ts",
       "norm_label": "http.specs.ts"
     },
     {
@@ -26829,8 +26829,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "packages_cli_src_development_linked_dependencies_linked_dependencies_mode_driver",
-      "community": 228,
-      "community_name": "EmptyHostDataState.tsx",
+      "community": 224,
+      "community_name": "help.ts",
       "norm_label": "linked-dependencies-mode.driver.ts"
     },
     {
@@ -26840,8 +26840,8 @@
       "source_location": "L3",
       "_origin": "ast",
       "id": "packages_cli_src_development_linked_dependencies_linked_dependencies_mode_driver_linkeddependenciesmodedriver",
-      "community": 228,
-      "community_name": "EmptyHostDataState.tsx",
+      "community": 224,
+      "community_name": "help.ts",
       "norm_label": "linkeddependenciesmodedriver"
     },
     {
@@ -26851,8 +26851,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "packages_cli_src_development_linked_dependencies_linked_dependencies_mode_specs",
-      "community": 228,
-      "community_name": "EmptyHostDataState.tsx",
+      "community": 224,
+      "community_name": "help.ts",
       "norm_label": "linked-dependencies-mode.specs.ts"
     },
     {
@@ -26862,8 +26862,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "packages_cli_src_development_linked_dependencies_linked_dependencies_mode",
-      "community": 228,
-      "community_name": "EmptyHostDataState.tsx",
+      "community": 224,
+      "community_name": "help.ts",
       "norm_label": "linked-dependencies-mode.ts"
     },
     {
@@ -26884,8 +26884,8 @@
       "source_location": "L10",
       "_origin": "ast",
       "id": "packages_cli_src_development_linked_dependencies_linked_dependencies_mode_angularworkspacejson",
-      "community": 228,
-      "community_name": "EmptyHostDataState.tsx",
+      "community": 224,
+      "community_name": "help.ts",
       "norm_label": "angularworkspacejson"
     },
     {
@@ -26895,8 +26895,8 @@
       "source_location": "L21",
       "_origin": "ast",
       "id": "packages_cli_src_development_linked_dependencies_linked_dependencies_mode_nxprojectjson",
-      "community": 228,
-      "community_name": "EmptyHostDataState.tsx",
+      "community": 224,
+      "community_name": "help.ts",
       "norm_label": "nxprojectjson"
     },
     {
@@ -26906,8 +26906,8 @@
       "source_location": "L25",
       "_origin": "ast",
       "id": "packages_cli_src_development_linked_dependencies_linked_dependencies_mode_builderpackagejson",
-      "community": 228,
-      "community_name": "EmptyHostDataState.tsx",
+      "community": 224,
+      "community_name": "help.ts",
       "norm_label": "builderpackagejson"
     },
     {
@@ -26917,8 +26917,8 @@
       "source_location": "L29",
       "_origin": "ast",
       "id": "packages_cli_src_development_linked_dependencies_linked_dependencies_mode_buildersjson",
-      "community": 228,
-      "community_name": "EmptyHostDataState.tsx",
+      "community": 224,
+      "community_name": "help.ts",
       "norm_label": "buildersjson"
     },
     {
@@ -26928,8 +26928,8 @@
       "source_location": "L33",
       "_origin": "ast",
       "id": "packages_cli_src_development_linked_dependencies_linked_dependencies_mode_builderschemajson",
-      "community": 228,
-      "community_name": "EmptyHostDataState.tsx",
+      "community": 224,
+      "community_name": "help.ts",
       "norm_label": "builderschemajson"
     },
     {
@@ -26939,8 +26939,8 @@
       "source_location": "L37",
       "_origin": "ast",
       "id": "packages_cli_src_development_linked_dependencies_linked_dependencies_mode_resolvelinkeddependenciesmode",
-      "community": 228,
-      "community_name": "EmptyHostDataState.tsx",
+      "community": 224,
+      "community_name": "help.ts",
       "norm_label": "resolvelinkeddependenciesmode()"
     },
     {
@@ -26950,8 +26950,8 @@
       "source_location": "L65",
       "_origin": "ast",
       "id": "packages_cli_src_development_linked_dependencies_linked_dependencies_mode_readservebuilder",
-      "community": 228,
-      "community_name": "EmptyHostDataState.tsx",
+      "community": 224,
+      "community_name": "help.ts",
       "norm_label": "readservebuilder()"
     },
     {
@@ -26961,8 +26961,8 @@
       "source_location": "L84",
       "_origin": "ast",
       "id": "packages_cli_src_development_linked_dependencies_linked_dependencies_mode_readbuilderschema",
-      "community": 228,
-      "community_name": "EmptyHostDataState.tsx",
+      "community": 224,
+      "community_name": "help.ts",
       "norm_label": "readbuilderschema()"
     },
     {
@@ -28534,8 +28534,8 @@
       "source_location": "L102",
       "_origin": "ast",
       "id": "packages_cli_src_development_types_devsessionstore",
-      "community": 440,
-      "community_name": "session.ts",
+      "community": 261,
+      "community_name": "TerminalPrompter",
       "norm_label": "devsessionstore"
     },
     {
@@ -28545,8 +28545,8 @@
       "source_location": "L103",
       "_origin": "ast",
       "id": "packages_cli_src_development_types_devsessionstore_register",
-      "community": 440,
-      "community_name": "session.ts",
+      "community": 261,
+      "community_name": "TerminalPrompter",
       "norm_label": ".register()"
     },
     {
@@ -28556,8 +28556,8 @@
       "source_location": "L104",
       "_origin": "ast",
       "id": "packages_cli_src_development_types_devsessionstore_unregister",
-      "community": 440,
-      "community_name": "session.ts",
+      "community": 261,
+      "community_name": "TerminalPrompter",
       "norm_label": ".unregister()"
     },
     {
@@ -28567,8 +28567,8 @@
       "source_location": "L105",
       "_origin": "ast",
       "id": "packages_cli_src_development_types_devsessionstore_unregisterhost",
-      "community": 440,
-      "community_name": "session.ts",
+      "community": 261,
+      "community_name": "TerminalPrompter",
       "norm_label": ".unregisterhost()"
     },
     {
@@ -28578,8 +28578,8 @@
       "source_location": "L106",
       "_origin": "ast",
       "id": "packages_cli_src_development_types_devsessionstore_markready",
-      "community": 440,
-      "community_name": "session.ts",
+      "community": 261,
+      "community_name": "TerminalPrompter",
       "norm_label": ".markready()"
     },
     {
@@ -28589,8 +28589,8 @@
       "source_location": "L107",
       "_origin": "ast",
       "id": "packages_cli_src_development_types_devsessionstore_markhostready",
-      "community": 440,
-      "community_name": "session.ts",
+      "community": 261,
+      "community_name": "TerminalPrompter",
       "norm_label": ".markhostready()"
     },
     {
@@ -28600,8 +28600,8 @@
       "source_location": "L108",
       "_origin": "ast",
       "id": "packages_cli_src_development_types_devsessionstore_markdocumentready",
-      "community": 440,
-      "community_name": "session.ts",
+      "community": 261,
+      "community_name": "TerminalPrompter",
       "norm_label": ".markdocumentready()"
     },
     {
@@ -28622,8 +28622,8 @@
       "source_location": "L110",
       "_origin": "ast",
       "id": "packages_cli_src_development_types_devsessionstore_devsession",
-      "community": 440,
-      "community_name": "session.ts",
+      "community": 261,
+      "community_name": "TerminalPrompter",
       "norm_label": ".devsession()"
     },
     {
@@ -28633,8 +28633,8 @@
       "source_location": "L114",
       "_origin": "ast",
       "id": "packages_cli_src_development_types_devsessionstore_hasreadysession",
-      "community": 440,
-      "community_name": "session.ts",
+      "community": 261,
+      "community_name": "TerminalPrompter",
       "norm_label": ".hasreadysession()"
     },
     {
@@ -28644,8 +28644,8 @@
       "source_location": "L115",
       "_origin": "ast",
       "id": "packages_cli_src_development_types_devsessionstore_previewallowed",
-      "community": 440,
-      "community_name": "session.ts",
+      "community": 261,
+      "community_name": "TerminalPrompter",
       "norm_label": ".previewallowed()"
     },
     {
@@ -28655,8 +28655,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "packages_cli_src_generation_angular_angular_targets",
-      "community": 86,
-      "community_name": "react.ts",
+      "community": 30,
+      "community_name": "publish.service.ts",
       "norm_label": "angular-targets.ts"
     },
     {
@@ -28666,8 +28666,8 @@
       "source_location": "L8",
       "_origin": "ast",
       "id": "packages_cli_src_generation_angular_angular_targets_angularrunnerkey",
-      "community": 86,
-      "community_name": "react.ts",
+      "community": 30,
+      "community_name": "publish.service.ts",
       "norm_label": "angularrunnerkey"
     },
     {
@@ -28677,8 +28677,8 @@
       "source_location": "L13",
       "_origin": "ast",
       "id": "packages_cli_src_generation_angular_angular_targets_native_federation_builders",
-      "community": 86,
-      "community_name": "react.ts",
+      "community": 30,
+      "community_name": "publish.service.ts",
       "norm_label": "native_federation_builders"
     },
     {
@@ -28688,8 +28688,8 @@
       "source_location": "L20",
       "_origin": "ast",
       "id": "packages_cli_src_generation_angular_angular_targets_ensureangularnativefederationtargets",
-      "community": 86,
-      "community_name": "react.ts",
+      "community": 30,
+      "community_name": "publish.service.ts",
       "norm_label": "ensureangularnativefederationtargets()"
     },
     {
@@ -28699,8 +28699,8 @@
       "source_location": "L89",
       "_origin": "ast",
       "id": "packages_cli_src_generation_angular_angular_targets_configureangulardevelopmenttargets",
-      "community": 86,
-      "community_name": "react.ts",
+      "community": 30,
+      "community_name": "publish.service.ts",
       "norm_label": "configureangulardevelopmenttargets()"
     },
     {
@@ -28710,8 +28710,8 @@
       "source_location": "L113",
       "_origin": "ast",
       "id": "packages_cli_src_generation_angular_angular_targets_setangulardevserverport",
-      "community": 86,
-      "community_name": "react.ts",
+      "community": 30,
+      "community_name": "publish.service.ts",
       "norm_label": "setangulardevserverport()"
     },
     {
@@ -28721,8 +28721,8 @@
       "source_location": "L126",
       "_origin": "ast",
       "id": "packages_cli_src_generation_angular_angular_targets_enableangularbuildnotifications",
-      "community": 86,
-      "community_name": "react.ts",
+      "community": 30,
+      "community_name": "publish.service.ts",
       "norm_label": "enableangularbuildnotifications()"
     },
     {
@@ -28732,8 +28732,8 @@
       "source_location": "L134",
       "_origin": "ast",
       "id": "packages_cli_src_generation_angular_angular_targets_configureangularbuildnotifications",
-      "community": 86,
-      "community_name": "react.ts",
+      "community": 30,
+      "community_name": "publish.service.ts",
       "norm_label": "configureangularbuildnotifications()"
     },
     {
@@ -28743,8 +28743,8 @@
       "source_location": "L154",
       "_origin": "ast",
       "id": "packages_cli_src_generation_angular_angular_targets_ensureangularfederationpolyfills",
-      "community": 86,
-      "community_name": "react.ts",
+      "community": 30,
+      "community_name": "publish.service.ts",
       "norm_label": "ensureangularfederationpolyfills()"
     },
     {
@@ -28754,8 +28754,8 @@
       "source_location": "L164",
       "_origin": "ast",
       "id": "packages_cli_src_generation_angular_angular_targets_adduniquepolyfill",
-      "community": 86,
-      "community_name": "react.ts",
+      "community": 30,
+      "community_name": "publish.service.ts",
       "norm_label": "adduniquepolyfill()"
     },
     {
@@ -28765,8 +28765,8 @@
       "source_location": "L185",
       "_origin": "ast",
       "id": "packages_cli_src_generation_angular_angular_targets_retargetangularservebuild",
-      "community": 86,
-      "community_name": "react.ts",
+      "community": 30,
+      "community_name": "publish.service.ts",
       "norm_label": "retargetangularservebuild()"
     },
     {
@@ -28776,8 +28776,8 @@
       "source_location": "L208",
       "_origin": "ast",
       "id": "packages_cli_src_generation_angular_angular_targets_retargetangularbuildreference",
-      "community": 86,
-      "community_name": "react.ts",
+      "community": 30,
+      "community_name": "publish.service.ts",
       "norm_label": "retargetangularbuildreference()"
     },
     {
@@ -28787,8 +28787,8 @@
       "source_location": "L223",
       "_origin": "ast",
       "id": "packages_cli_src_generation_angular_angular_targets_retargetangularbuildtarget",
-      "community": 86,
-      "community_name": "react.ts",
+      "community": 30,
+      "community_name": "publish.service.ts",
       "norm_label": "retargetangularbuildtarget()"
     },
     {
@@ -28798,8 +28798,8 @@
       "source_location": "L237",
       "_origin": "ast",
       "id": "packages_cli_src_generation_angular_angular_targets_isnativefederationtarget",
-      "community": 86,
-      "community_name": "react.ts",
+      "community": 30,
+      "community_name": "publish.service.ts",
       "norm_label": "isnativefederationtarget()"
     },
     {
@@ -28809,8 +28809,8 @@
       "source_location": "L247",
       "_origin": "ast",
       "id": "packages_cli_src_generation_angular_angular_targets_findnativefederationbuilder",
-      "community": 86,
-      "community_name": "react.ts",
+      "community": 30,
+      "community_name": "publish.service.ts",
       "norm_label": "findnativefederationbuilder()"
     },
     {
@@ -28820,8 +28820,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "packages_cli_src_generation_angular_angular_workspace",
-      "community": 86,
-      "community_name": "react.ts",
+      "community": 30,
+      "community_name": "publish.service.ts",
       "norm_label": "angular-workspace.ts"
     },
     {
@@ -28831,8 +28831,8 @@
       "source_location": "L14",
       "_origin": "ast",
       "id": "packages_cli_src_generation_angular_angular_workspace_ensureangularworkspacefederationconfig",
-      "community": 86,
-      "community_name": "react.ts",
+      "community": 30,
+      "community_name": "publish.service.ts",
       "norm_label": "ensureangularworkspacefederationconfig()"
     },
     {
@@ -28842,8 +28842,8 @@
       "source_location": "L48",
       "_origin": "ast",
       "id": "packages_cli_src_generation_angular_angular_workspace_ensureangularbuildnotifications",
-      "community": 86,
-      "community_name": "react.ts",
+      "community": 30,
+      "community_name": "publish.service.ts",
       "norm_label": "ensureangularbuildnotifications()"
     },
     {
@@ -28853,8 +28853,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "packages_cli_src_generation_angular_angular_driver",
-      "community": 86,
-      "community_name": "react.ts",
+      "community": 30,
+      "community_name": "publish.service.ts",
       "norm_label": "angular.driver.ts"
     },
     {
@@ -28864,8 +28864,8 @@
       "source_location": "L10",
       "_origin": "ast",
       "id": "packages_cli_src_generation_angular_angular_driver_angulargenerationdriver",
-      "community": 86,
-      "community_name": "react.ts",
+      "community": 30,
+      "community_name": "publish.service.ts",
       "norm_label": "angulargenerationdriver"
     },
     {
@@ -28875,8 +28875,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "packages_cli_src_generation_angular_angular_specs",
-      "community": 86,
-      "community_name": "react.ts",
+      "community": 30,
+      "community_name": "publish.service.ts",
       "norm_label": "angular.specs.ts"
     },
     {
@@ -28886,8 +28886,8 @@
       "source_location": "L3",
       "_origin": "ast",
       "id": "packages_cli_src_generation_angular_angular_specs_build_notifications",
-      "community": 86,
-      "community_name": "react.ts",
+      "community": 30,
+      "community_name": "publish.service.ts",
       "norm_label": "build_notifications"
     },
     {
@@ -29337,8 +29337,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "packages_cli_src_generation_index",
-      "community": 86,
-      "community_name": "react.ts",
+      "community": 30,
+      "community_name": "publish.service.ts",
       "norm_label": "index.ts"
     },
     {
@@ -29370,8 +29370,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "packages_cli_src_generation_nx_delegated_federation_config",
-      "community": 252,
-      "community_name": "nx-project.ts",
+      "community": 228,
+      "community_name": "EmptyHostDataState.tsx",
       "norm_label": "delegated-federation-config.ts"
     },
     {
@@ -29381,8 +29381,8 @@
       "source_location": "L6",
       "_origin": "ast",
       "id": "packages_cli_src_generation_nx_delegated_federation_config_aligndelegatedangularfederationconfig",
-      "community": 252,
-      "community_name": "nx-project.ts",
+      "community": 228,
+      "community_name": "EmptyHostDataState.tsx",
       "norm_label": "aligndelegatedangularfederationconfig()"
     },
     {
@@ -29392,8 +29392,8 @@
       "source_location": "L42",
       "_origin": "ast",
       "id": "packages_cli_src_generation_nx_delegated_federation_config_escaperegexp",
-      "community": 252,
-      "community_name": "nx-project.ts",
+      "community": 228,
+      "community_name": "EmptyHostDataState.tsx",
       "norm_label": "escaperegexp()"
     },
     {
@@ -29447,8 +29447,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "packages_cli_src_generation_nx_nx_project",
-      "community": 252,
-      "community_name": "nx-project.ts",
+      "community": 228,
+      "community_name": "EmptyHostDataState.tsx",
       "norm_label": "nx-project.ts"
     },
     {
@@ -29458,8 +29458,8 @@
       "source_location": "L4",
       "_origin": "ast",
       "id": "packages_cli_src_generation_nx_nx_project_nx_path_option_keys",
-      "community": 252,
-      "community_name": "nx-project.ts",
+      "community": 228,
+      "community_name": "EmptyHostDataState.tsx",
       "norm_label": "nx_path_option_keys"
     },
     {
@@ -29469,8 +29469,8 @@
       "source_location": "L13",
       "_origin": "ast",
       "id": "packages_cli_src_generation_nx_nx_project_normalizeprojectroot",
-      "community": 252,
-      "community_name": "nx-project.ts",
+      "community": 228,
+      "community_name": "EmptyHostDataState.tsx",
       "norm_label": "normalizeprojectroot()"
     },
     {
@@ -29480,8 +29480,8 @@
       "source_location": "L23",
       "_origin": "ast",
       "id": "packages_cli_src_generation_nx_nx_project_assertnxprojectrootmatches",
-      "community": 252,
-      "community_name": "nx-project.ts",
+      "community": 228,
+      "community_name": "EmptyHostDataState.tsx",
       "norm_label": "assertnxprojectrootmatches()"
     },
     {
@@ -29491,8 +29491,8 @@
       "source_location": "L50",
       "_origin": "ast",
       "id": "packages_cli_src_generation_nx_nx_project_formatstalenxprojectrootmessage",
-      "community": 252,
-      "community_name": "nx-project.ts",
+      "community": 228,
+      "community_name": "EmptyHostDataState.tsx",
       "norm_label": "formatstalenxprojectrootmessage()"
     },
     {
@@ -29502,8 +29502,8 @@
       "source_location": "L67",
       "_origin": "ast",
       "id": "packages_cli_src_generation_nx_nx_project_collectstalenxprojectpaths",
-      "community": 252,
-      "community_name": "nx-project.ts",
+      "community": 228,
+      "community_name": "EmptyHostDataState.tsx",
       "norm_label": "collectstalenxprojectpaths()"
     },
     {
@@ -29513,8 +29513,8 @@
       "source_location": "L83",
       "_origin": "ast",
       "id": "packages_cli_src_generation_nx_nx_project_collectnxpathvalues",
-      "community": 252,
-      "community_name": "nx-project.ts",
+      "community": 228,
+      "community_name": "EmptyHostDataState.tsx",
       "norm_label": "collectnxpathvalues()"
     },
     {
@@ -29524,8 +29524,8 @@
       "source_location": "L100",
       "_origin": "ast",
       "id": "packages_cli_src_generation_nx_nx_project_collectnxpathoptions",
-      "community": 252,
-      "community_name": "nx-project.ts",
+      "community": 228,
+      "community_name": "EmptyHostDataState.tsx",
       "norm_label": "collectnxpathoptions()"
     },
     {
@@ -30503,8 +30503,8 @@
       "source_location": "L65",
       "_origin": "ast",
       "id": "packages_cli_src_generation_project_scaffold_project_scaffold_aligndelegatedproject",
-      "community": 252,
-      "community_name": "nx-project.ts",
+      "community": 228,
+      "community_name": "EmptyHostDataState.tsx",
       "norm_label": "aligndelegatedproject()"
     },
     {
@@ -30657,8 +30657,8 @@
       "source_location": "L125",
       "_origin": "ast",
       "id": "packages_cli_src_generation_service_generate_service_atlasgenerateservice_installdependencies",
-      "community": 128,
-      "community_name": "createFormatGeneratedCommand",
+      "community": 89,
+      "community_name": "deployment.specs.ts",
       "norm_label": ".installdependencies()"
     },
     {
@@ -30954,8 +30954,8 @@
       "source_location": "L7",
       "_origin": "ast",
       "id": "packages_cli_src_help_content_command_help",
-      "community": 224,
-      "community_name": "help.ts",
+      "community": 209,
+      "community_name": "ArtifactsListTableToolbar.tsx",
       "norm_label": "command_help"
     },
     {
@@ -31064,8 +31064,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "packages_cli_src_help_content_root",
-      "community": 224,
-      "community_name": "help.ts",
+      "community": 209,
+      "community_name": "ArtifactsListTableToolbar.tsx",
       "norm_label": "root.ts"
     },
     {
@@ -31075,8 +31075,8 @@
       "source_location": "L3",
       "_origin": "ast",
       "id": "packages_cli_src_help_content_root_root_commands",
-      "community": 224,
-      "community_name": "help.ts",
+      "community": 209,
+      "community_name": "ArtifactsListTableToolbar.tsx",
       "norm_label": "root_commands"
     },
     {
@@ -31086,8 +31086,8 @@
       "source_location": "L48",
       "_origin": "ast",
       "id": "packages_cli_src_help_content_root_root_examples",
-      "community": 224,
-      "community_name": "help.ts",
+      "community": 209,
+      "community_name": "ArtifactsListTableToolbar.tsx",
       "norm_label": "root_examples"
     },
     {
@@ -31108,8 +31108,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "packages_cli_src_help_content_types_helpentry",
-      "community": 224,
-      "community_name": "help.ts",
+      "community": 209,
+      "community_name": "ArtifactsListTableToolbar.tsx",
       "norm_label": "helpentry"
     },
     {
@@ -31185,8 +31185,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "packages_cli_src_help_help",
-      "community": 224,
-      "community_name": "help.ts",
+      "community": 209,
+      "community_name": "ArtifactsListTableToolbar.tsx",
       "norm_label": "help.ts"
     },
     {
@@ -31207,8 +31207,8 @@
       "source_location": "L7",
       "_origin": "ast",
       "id": "packages_cli_src_help_help_generator_types",
-      "community": 224,
-      "community_name": "help.ts",
+      "community": 209,
+      "community_name": "ArtifactsListTableToolbar.tsx",
       "norm_label": "generator_types"
     },
     {
@@ -31240,8 +31240,8 @@
       "source_location": "L34",
       "_origin": "ast",
       "id": "packages_cli_src_help_help_normalizetopic",
-      "community": 224,
-      "community_name": "help.ts",
+      "community": 209,
+      "community_name": "ArtifactsListTableToolbar.tsx",
       "norm_label": "normalizetopic()"
     },
     {
@@ -31262,8 +31262,8 @@
       "source_location": "L55",
       "_origin": "ast",
       "id": "packages_cli_src_help_help_formatroothelp",
-      "community": 224,
-      "community_name": "help.ts",
+      "community": 209,
+      "community_name": "ArtifactsListTableToolbar.tsx",
       "norm_label": "formatroothelp()"
     },
     {
@@ -31273,8 +31273,8 @@
       "source_location": "L85",
       "_origin": "ast",
       "id": "packages_cli_src_help_help_formatcommandhelp",
-      "community": 224,
-      "community_name": "help.ts",
+      "community": 209,
+      "community_name": "ArtifactsListTableToolbar.tsx",
       "norm_label": "formatcommandhelp()"
     },
     {
@@ -31284,8 +31284,8 @@
       "source_location": "L96",
       "_origin": "ast",
       "id": "packages_cli_src_help_help_appendhelpsection",
-      "community": 224,
-      "community_name": "help.ts",
+      "community": 209,
+      "community_name": "ArtifactsListTableToolbar.tsx",
       "norm_label": "appendhelpsection()"
     },
     {
@@ -31295,8 +31295,8 @@
       "source_location": "L105",
       "_origin": "ast",
       "id": "packages_cli_src_help_help_formatentries",
-      "community": 224,
-      "community_name": "help.ts",
+      "community": 209,
+      "community_name": "ArtifactsListTableToolbar.tsx",
       "norm_label": "formatentries()"
     },
     {
@@ -31306,8 +31306,8 @@
       "source_location": "L114",
       "_origin": "ast",
       "id": "packages_cli_src_help_help_formatexamples",
-      "community": 224,
-      "community_name": "help.ts",
+      "community": 209,
+      "community_name": "ArtifactsListTableToolbar.tsx",
       "norm_label": "formatexamples()"
     },
     {
@@ -35277,8 +35277,8 @@
       "source_location": "L272",
       "_origin": "ast",
       "id": "packages_cli_src_publication_service_publish_service_driver_publishservicedriver_invalidate",
-      "community": 63,
-      "community_name": "deploy.service.driver.ts",
+      "community": 181,
+      "community_name": "repository",
       "norm_label": ".invalidate()"
     },
     {
@@ -35343,8 +35343,8 @@
       "source_location": "L356",
       "_origin": "ast",
       "id": "packages_cli_src_publication_service_publish_service_driver_memorypublicationstorage",
-      "community": 63,
-      "community_name": "deploy.service.driver.ts",
+      "community": 181,
+      "community_name": "repository",
       "norm_label": "memorypublicationstorage"
     },
     {
@@ -35354,8 +35354,8 @@
       "source_location": "L363",
       "_origin": "ast",
       "id": "packages_cli_src_publication_service_publish_service_driver_memorypublicationstorage_enableversionedreadsandverifiedwrites",
-      "community": 63,
-      "community_name": "deploy.service.driver.ts",
+      "community": 181,
+      "community_name": "repository",
       "norm_label": ".enableversionedreadsandverifiedwrites()"
     },
     {
@@ -35365,8 +35365,8 @@
       "source_location": "L365",
       "_origin": "ast",
       "id": "packages_cli_src_publication_service_publish_service_driver_memorypublicationstorage_readwithversion",
-      "community": 63,
-      "community_name": "deploy.service.driver.ts",
+      "community": 181,
+      "community_name": "repository",
       "norm_label": ".readwithversion()"
     },
     {
@@ -35376,8 +35376,8 @@
       "source_location": "L373",
       "_origin": "ast",
       "id": "packages_cli_src_publication_service_publish_service_driver_memorypublicationstorage_recordregistryrequest",
-      "community": 63,
-      "community_name": "deploy.service.driver.ts",
+      "community": 181,
+      "community_name": "repository",
       "norm_label": ".recordregistryrequest()"
     },
     {
@@ -35387,8 +35387,8 @@
       "source_location": "L377",
       "_origin": "ast",
       "id": "packages_cli_src_publication_service_publish_service_driver_memorypublicationstorage_read",
-      "community": 63,
-      "community_name": "deploy.service.driver.ts",
+      "community": 181,
+      "community_name": "repository",
       "norm_label": ".read()"
     },
     {
@@ -35398,8 +35398,8 @@
       "source_location": "L382",
       "_origin": "ast",
       "id": "packages_cli_src_publication_service_publish_service_driver_memorypublicationstorage_readstream",
-      "community": 63,
-      "community_name": "deploy.service.driver.ts",
+      "community": 181,
+      "community_name": "repository",
       "norm_label": ".readstream()"
     },
     {
@@ -35409,8 +35409,8 @@
       "source_location": "L392",
       "_origin": "ast",
       "id": "packages_cli_src_publication_service_publish_service_driver_memorypublicationstorage_inspect",
-      "community": 63,
-      "community_name": "deploy.service.driver.ts",
+      "community": 181,
+      "community_name": "repository",
       "norm_label": ".inspect()"
     },
     {
@@ -35420,8 +35420,8 @@
       "source_location": "L406",
       "_origin": "ast",
       "id": "packages_cli_src_publication_service_publish_service_driver_memorypublicationstorage_list",
-      "community": 63,
-      "community_name": "deploy.service.driver.ts",
+      "community": 181,
+      "community_name": "repository",
       "norm_label": ".list()"
     },
     {
@@ -35431,8 +35431,8 @@
       "source_location": "L418",
       "_origin": "ast",
       "id": "packages_cli_src_publication_service_publish_service_driver_memorypublicationstorage_create",
-      "community": 63,
-      "community_name": "deploy.service.driver.ts",
+      "community": 181,
+      "community_name": "repository",
       "norm_label": ".create()"
     },
     {
@@ -35442,8 +35442,8 @@
       "source_location": "L431",
       "_origin": "ast",
       "id": "packages_cli_src_publication_service_publish_service_driver_memorypublicationstorage_replace",
-      "community": 63,
-      "community_name": "deploy.service.driver.ts",
+      "community": 181,
+      "community_name": "repository",
       "norm_label": ".replace()"
     },
     {
@@ -35453,8 +35453,8 @@
       "source_location": "L450",
       "_origin": "ast",
       "id": "packages_cli_src_publication_service_publish_service_driver_memorypublicationstorage_remove",
-      "community": 63,
-      "community_name": "deploy.service.driver.ts",
+      "community": 181,
+      "community_name": "repository",
       "norm_label": ".remove()"
     },
     {
@@ -35464,8 +35464,8 @@
       "source_location": "L454",
       "_origin": "ast",
       "id": "packages_cli_src_publication_service_publish_service_driver_memorypublicationstorage_acquirelock",
-      "community": 63,
-      "community_name": "deploy.service.driver.ts",
+      "community": 181,
+      "community_name": "repository",
       "norm_label": ".acquirelock()"
     },
     {
@@ -35475,8 +35475,8 @@
       "source_location": "L461",
       "_origin": "ast",
       "id": "packages_cli_src_publication_service_publish_service_driver_memorypublicationstorage_required",
-      "community": 63,
-      "community_name": "deploy.service.driver.ts",
+      "community": 181,
+      "community_name": "repository",
       "norm_label": ".required()"
     },
     {
@@ -35486,8 +35486,8 @@
       "source_location": "L467",
       "_origin": "ast",
       "id": "packages_cli_src_publication_service_publish_service_driver_memorypublicationstorage_paths",
-      "community": 63,
-      "community_name": "deploy.service.driver.ts",
+      "community": 181,
+      "community_name": "repository",
       "norm_label": ".paths()"
     },
     {
@@ -35497,8 +35497,8 @@
       "source_location": "L471",
       "_origin": "ast",
       "id": "packages_cli_src_publication_service_publish_service_driver_memorypublicationstorage_has",
-      "community": 63,
-      "community_name": "deploy.service.driver.ts",
+      "community": 181,
+      "community_name": "repository",
       "norm_label": ".has()"
     },
     {
@@ -35508,8 +35508,8 @@
       "source_location": "L475",
       "_origin": "ast",
       "id": "packages_cli_src_publication_service_publish_service_driver_memorypublicationstorage_seed",
-      "community": 63,
-      "community_name": "deploy.service.driver.ts",
+      "community": 181,
+      "community_name": "repository",
       "norm_label": ".seed()"
     },
     {
@@ -35519,8 +35519,8 @@
       "source_location": "L488",
       "_origin": "ast",
       "id": "packages_cli_src_publication_service_publish_service_driver_collect",
-      "community": 63,
-      "community_name": "deploy.service.driver.ts",
+      "community": 181,
+      "community_name": "repository",
       "norm_label": "collect()"
     },
     {
@@ -37279,8 +37279,8 @@
       "source_location": "L39",
       "_origin": "ast",
       "id": "packages_cli_src_shared_fs_fs_testkit_temporarydirectory_path",
-      "community": 63,
-      "community_name": "deploy.service.driver.ts",
+      "community": 181,
+      "community_name": "repository",
       "norm_label": ".path()"
     },
     {
@@ -37543,8 +37543,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "packages_cli_src_shared_process_process_driver",
-      "community": 150,
-      "community_name": "peerDependenciesMeta",
+      "community": 128,
+      "community_name": "createFormatGeneratedCommand",
       "norm_label": "process.driver.ts"
     },
     {
@@ -37554,8 +37554,8 @@
       "source_location": "L6",
       "_origin": "ast",
       "id": "packages_cli_src_shared_process_process_driver_cliprocessdriver",
-      "community": 150,
-      "community_name": "peerDependenciesMeta",
+      "community": 128,
+      "community_name": "createFormatGeneratedCommand",
       "norm_label": "cliprocessdriver"
     },
     {
@@ -37565,8 +37565,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "packages_cli_src_shared_process_process_specs",
-      "community": 150,
-      "community_name": "peerDependenciesMeta",
+      "community": 128,
+      "community_name": "createFormatGeneratedCommand",
       "norm_label": "process.specs.ts"
     },
     {
@@ -37576,8 +37576,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "packages_cli_src_shared_process_process",
-      "community": 150,
-      "community_name": "peerDependenciesMeta",
+      "community": 128,
+      "community_name": "createFormatGeneratedCommand",
       "norm_label": "process.ts"
     },
     {
@@ -37587,8 +37587,8 @@
       "source_location": "L9",
       "_origin": "ast",
       "id": "packages_cli_src_shared_process_process_require",
-      "community": 150,
-      "community_name": "peerDependenciesMeta",
+      "community": 128,
+      "community_name": "createFormatGeneratedCommand",
       "norm_label": "require"
     },
     {
@@ -37609,8 +37609,8 @@
       "source_location": "L12",
       "_origin": "ast",
       "id": "packages_cli_src_shared_process_process_processoutput",
-      "community": 150,
-      "community_name": "peerDependenciesMeta",
+      "community": 128,
+      "community_name": "createFormatGeneratedCommand",
       "norm_label": "processoutput"
     },
     {
@@ -37620,8 +37620,8 @@
       "source_location": "L13",
       "_origin": "ast",
       "id": "packages_cli_src_shared_process_process_processoutputclosed",
-      "community": 150,
-      "community_name": "peerDependenciesMeta",
+      "community": 128,
+      "community_name": "createFormatGeneratedCommand",
       "norm_label": "processoutputclosed"
     },
     {
@@ -37642,8 +37642,8 @@
       "source_location": "L22",
       "_origin": "ast",
       "id": "packages_cli_src_shared_process_process_processoutputdestinations",
-      "community": 150,
-      "community_name": "peerDependenciesMeta",
+      "community": 128,
+      "community_name": "createFormatGeneratedCommand",
       "norm_label": "processoutputdestinations"
     },
     {
@@ -37675,8 +37675,8 @@
       "source_location": "L60",
       "_origin": "ast",
       "id": "packages_cli_src_shared_process_process_readcapturedprocessoutput",
-      "community": 150,
-      "community_name": "peerDependenciesMeta",
+      "community": 128,
+      "community_name": "createFormatGeneratedCommand",
       "norm_label": "readcapturedprocessoutput()"
     },
     {
@@ -37697,8 +37697,8 @@
       "source_location": "L70",
       "_origin": "ast",
       "id": "packages_cli_src_shared_process_process_captureprocessoutput",
-      "community": 150,
-      "community_name": "peerDependenciesMeta",
+      "community": 128,
+      "community_name": "createFormatGeneratedCommand",
       "norm_label": "captureprocessoutput()"
     },
     {
@@ -37708,8 +37708,8 @@
       "source_location": "L86",
       "_origin": "ast",
       "id": "packages_cli_src_shared_process_process_forwardandcaptureoutput",
-      "community": 150,
-      "community_name": "peerDependenciesMeta",
+      "community": 128,
+      "community_name": "createFormatGeneratedCommand",
       "norm_label": "forwardandcaptureoutput()"
     },
     {
@@ -37851,8 +37851,8 @@
       "source_location": "L11",
       "_origin": "ast",
       "id": "packages_cli_src_shared_records_records_recordorempty",
-      "community": 86,
-      "community_name": "react.ts",
+      "community": 30,
+      "community_name": "publish.service.ts",
       "norm_label": "recordorempty()"
     },
     {
@@ -38071,8 +38071,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "packages_cli_src_shared_ui_ui_driver",
-      "community": 261,
-      "community_name": "TerminalPrompter",
+      "community": 252,
+      "community_name": "nx-project.ts",
       "norm_label": "ui.driver.ts"
     },
     {
@@ -38082,8 +38082,8 @@
       "source_location": "L6",
       "_origin": "ast",
       "id": "packages_cli_src_shared_ui_ui_driver_uiscenario",
-      "community": 261,
-      "community_name": "TerminalPrompter",
+      "community": 252,
+      "community_name": "nx-project.ts",
       "norm_label": "uiscenario"
     },
     {
@@ -38093,8 +38093,8 @@
       "source_location": "L18",
       "_origin": "ast",
       "id": "packages_cli_src_shared_ui_ui_driver_uidriver",
-      "community": 261,
-      "community_name": "TerminalPrompter",
+      "community": 252,
+      "community_name": "nx-project.ts",
       "norm_label": "uidriver"
     },
     {
@@ -38104,8 +38104,8 @@
       "source_location": "L171",
       "_origin": "ast",
       "id": "packages_cli_src_shared_ui_ui_driver_uidriver_restoreterminaldescriptors",
-      "community": 261,
-      "community_name": "TerminalPrompter",
+      "community": 252,
+      "community_name": "nx-project.ts",
       "norm_label": ".restoreterminaldescriptors()"
     },
     {
@@ -38115,8 +38115,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "packages_cli_src_shared_ui_ui_specs",
-      "community": 261,
-      "community_name": "TerminalPrompter",
+      "community": 252,
+      "community_name": "nx-project.ts",
       "norm_label": "ui.specs.ts"
     },
     {
@@ -38346,8 +38346,8 @@
       "source_location": "L95",
       "_origin": "ast",
       "id": "packages_cli_src_shared_ui_ui_terminalprompter",
-      "community": 261,
-      "community_name": "TerminalPrompter",
+      "community": 252,
+      "community_name": "nx-project.ts",
       "norm_label": "terminalprompter"
     },
     {
@@ -38357,8 +38357,8 @@
       "source_location": "L99",
       "_origin": "ast",
       "id": "packages_cli_src_shared_ui_ui_terminalprompter_constructor",
-      "community": 261,
-      "community_name": "TerminalPrompter",
+      "community": 252,
+      "community_name": "nx-project.ts",
       "norm_label": ".constructor()"
     },
     {
@@ -38368,8 +38368,8 @@
       "source_location": "L105",
       "_origin": "ast",
       "id": "packages_cli_src_shared_ui_ui_terminalprompter_input",
-      "community": 261,
-      "community_name": "TerminalPrompter",
+      "community": 252,
+      "community_name": "nx-project.ts",
       "norm_label": ".input()"
     },
     {
@@ -38379,8 +38379,8 @@
       "source_location": "L124",
       "_origin": "ast",
       "id": "packages_cli_src_shared_ui_ui_terminalprompter_select",
-      "community": 261,
-      "community_name": "TerminalPrompter",
+      "community": 252,
+      "community_name": "nx-project.ts",
       "norm_label": ".select()"
     },
     {
@@ -38390,8 +38390,8 @@
       "source_location": "L137",
       "_origin": "ast",
       "id": "packages_cli_src_shared_ui_ui_terminalprompter_close",
-      "community": 261,
-      "community_name": "TerminalPrompter",
+      "community": 252,
+      "community_name": "nx-project.ts",
       "norm_label": ".close()"
     },
     {
@@ -38401,8 +38401,8 @@
       "source_location": "L141",
       "_origin": "ast",
       "id": "packages_cli_src_shared_ui_ui_terminalprompter_reader",
-      "community": 261,
-      "community_name": "TerminalPrompter",
+      "community": 252,
+      "community_name": "nx-project.ts",
       "norm_label": ".reader()"
     },
     {
@@ -39963,8 +39963,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "packages_cli_src_workspace_config_compiler_config_compiler",
-      "community": 128,
-      "community_name": "createFormatGeneratedCommand",
+      "community": 89,
+      "community_name": "deployment.specs.ts",
       "norm_label": "config-compiler.ts"
     },
     {
@@ -39974,8 +39974,8 @@
       "source_location": "L13",
       "_origin": "ast",
       "id": "packages_cli_src_workspace_config_compiler_config_compiler_compiledatlasconfigcandidates",
-      "community": 128,
-      "community_name": "createFormatGeneratedCommand",
+      "community": 89,
+      "community_name": "deployment.specs.ts",
       "norm_label": "compiledatlasconfigcandidates()"
     },
     {
@@ -39985,8 +39985,8 @@
       "source_location": "L21",
       "_origin": "ast",
       "id": "packages_cli_src_workspace_config_compiler_config_compiler_compileinputs",
-      "community": 128,
-      "community_name": "createFormatGeneratedCommand",
+      "community": 89,
+      "community_name": "deployment.specs.ts",
       "norm_label": "compileinputs"
     },
     {
@@ -39996,8 +39996,8 @@
       "source_location": "L25",
       "_origin": "ast",
       "id": "packages_cli_src_workspace_config_compiler_config_compiler_compileatlasconfig",
-      "community": 128,
-      "community_name": "createFormatGeneratedCommand",
+      "community": 89,
+      "community_name": "deployment.specs.ts",
       "norm_label": "compileatlasconfig()"
     },
     {
@@ -40007,8 +40007,8 @@
       "source_location": "L42",
       "_origin": "ast",
       "id": "packages_cli_src_workspace_config_compiler_config_compiler_compileatlasconfigfile",
-      "community": 128,
-      "community_name": "createFormatGeneratedCommand",
+      "community": 89,
+      "community_name": "deployment.specs.ts",
       "norm_label": "compileatlasconfigfile()"
     },
     {
@@ -40018,8 +40018,8 @@
       "source_location": "L105",
       "_origin": "ast",
       "id": "packages_cli_src_workspace_config_compiler_config_compiler_compileinputspath",
-      "community": 128,
-      "community_name": "createFormatGeneratedCommand",
+      "community": 89,
+      "community_name": "deployment.specs.ts",
       "norm_label": "compileinputspath()"
     },
     {
@@ -40029,8 +40029,8 @@
       "source_location": "L109",
       "_origin": "ast",
       "id": "packages_cli_src_workspace_config_compiler_config_compiler_iscompiledconfigfresh",
-      "community": 128,
-      "community_name": "createFormatGeneratedCommand",
+      "community": 89,
+      "community_name": "deployment.specs.ts",
       "norm_label": "iscompiledconfigfresh()"
     },
     {
@@ -40040,8 +40040,8 @@
       "source_location": "L126",
       "_origin": "ast",
       "id": "packages_cli_src_workspace_config_compiler_config_compiler_findcompilerconfig",
-      "community": 128,
-      "community_name": "createFormatGeneratedCommand",
+      "community": 89,
+      "community_name": "deployment.specs.ts",
       "norm_label": "findcompilerconfig()"
     },
     {
@@ -40051,8 +40051,8 @@
       "source_location": "L144",
       "_origin": "ast",
       "id": "packages_cli_src_workspace_config_compiler_config_compiler_compiledatlasconfigexists",
-      "community": 128,
-      "community_name": "createFormatGeneratedCommand",
+      "community": 89,
+      "community_name": "deployment.specs.ts",
       "norm_label": "compiledatlasconfigexists()"
     },
     {
@@ -40678,8 +40678,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "packages_cli_src_workspace_service_workspace_driver",
-      "community": 150,
-      "community_name": "peerDependenciesMeta",
+      "community": 128,
+      "community_name": "createFormatGeneratedCommand",
       "norm_label": "workspace.driver.ts"
     },
     {
@@ -40689,8 +40689,8 @@
       "source_location": "L13",
       "_origin": "ast",
       "id": "packages_cli_src_workspace_service_workspace_driver_runprocess",
-      "community": 150,
-      "community_name": "peerDependenciesMeta",
+      "community": 128,
+      "community_name": "createFormatGeneratedCommand",
       "norm_label": "runprocess"
     },
     {
@@ -40700,8 +40700,8 @@
       "source_location": "L14",
       "_origin": "ast",
       "id": "packages_cli_src_workspace_service_workspace_driver_spawnprocess",
-      "community": 150,
-      "community_name": "peerDependenciesMeta",
+      "community": 128,
+      "community_name": "createFormatGeneratedCommand",
       "norm_label": "spawnprocess"
     },
     {
@@ -40711,8 +40711,8 @@
       "source_location": "L23",
       "_origin": "ast",
       "id": "packages_cli_src_workspace_service_workspace_driver_workspacedriver",
-      "community": 150,
-      "community_name": "peerDependenciesMeta",
+      "community": 128,
+      "community_name": "createFormatGeneratedCommand",
       "norm_label": "workspacedriver"
     },
     {
@@ -40722,8 +40722,8 @@
       "source_location": "L28",
       "_origin": "ast",
       "id": "packages_cli_src_workspace_service_workspace_driver_workspacedriver_constructor",
-      "community": 150,
-      "community_name": "peerDependenciesMeta",
+      "community": 128,
+      "community_name": "createFormatGeneratedCommand",
       "norm_label": ".constructor()"
     },
     {
@@ -40733,8 +40733,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "packages_cli_src_workspace_service_workspace_specs",
-      "community": 150,
-      "community_name": "peerDependenciesMeta",
+      "community": 128,
+      "community_name": "createFormatGeneratedCommand",
       "norm_label": "workspace.specs.ts"
     },
     {
@@ -40920,8 +40920,8 @@
       "source_location": "L45",
       "_origin": "ast",
       "id": "packages_cli_src_workspace_types_atlasworkspace_installdependencies",
-      "community": 128,
-      "community_name": "createFormatGeneratedCommand",
+      "community": 89,
+      "community_name": "deployment.specs.ts",
       "norm_label": ".installdependencies()"
     },
     {
@@ -41987,7 +41987,7 @@
       "source_location": "L10",
       "_origin": "ast",
       "id": "packages_generators_src_angular_federation_angular_federation_driver_angularfederationdriver",
-      "community": 355,
+      "community": 400,
       "community_name": "angular-federation.specs.ts",
       "norm_label": "angularfederationdriver"
     },
@@ -41998,7 +41998,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "packages_generators_src_angular_federation_angular_federation_specs",
-      "community": 355,
+      "community": 400,
       "community_name": "angular-federation.specs.ts",
       "norm_label": "angular-federation.specs.ts"
     },
@@ -42009,7 +42009,7 @@
       "source_location": "L4",
       "_origin": "ast",
       "id": "packages_generators_src_angular_federation_angular_federation_specs_v4_package_majors",
-      "community": 355,
+      "community": 400,
       "community_name": "angular-federation.specs.ts",
       "norm_label": "v4_package_majors"
     },
@@ -42020,7 +42020,7 @@
       "source_location": "L5",
       "_origin": "ast",
       "id": "packages_generators_src_angular_federation_angular_federation_specs_main_package_majors",
-      "community": 355,
+      "community": 400,
       "community_name": "angular-federation.specs.ts",
       "norm_label": "main_package_majors"
     },
@@ -42031,7 +42031,7 @@
       "source_location": "L6",
       "_origin": "ast",
       "id": "packages_generators_src_angular_federation_angular_federation_specs_v4_config_api_majors",
-      "community": 355,
+      "community": 400,
       "community_name": "angular-federation.specs.ts",
       "norm_label": "v4_config_api_majors"
     },
@@ -42042,7 +42042,7 @@
       "source_location": "L7",
       "_origin": "ast",
       "id": "packages_generators_src_angular_federation_angular_federation_specs_legacy_config_api_majors",
-      "community": 355,
+      "community": 400,
       "community_name": "angular-federation.specs.ts",
       "norm_label": "legacy_config_api_majors"
     },
@@ -50017,8 +50017,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "packages_runtime_src_loader_development_session_development_session_driver",
-      "community": 209,
-      "community_name": "ArtifactsListTableToolbar.tsx",
+      "community": 113,
+      "community_name": "Build An Angular Host",
       "norm_label": "development-session.driver.ts"
     },
     {
@@ -50028,8 +50028,8 @@
       "source_location": "L14",
       "_origin": "ast",
       "id": "packages_runtime_src_loader_development_session_development_session_driver_developmentsessiondriver",
-      "community": 209,
-      "community_name": "ArtifactsListTableToolbar.tsx",
+      "community": 113,
+      "community_name": "Build An Angular Host",
       "norm_label": "developmentsessiondriver"
     },
     {
@@ -50039,8 +50039,8 @@
       "source_location": "L23",
       "_origin": "ast",
       "id": "packages_runtime_src_loader_development_session_development_session_driver_developmentsessiondriver_constructor",
-      "community": 209,
-      "community_name": "ArtifactsListTableToolbar.tsx",
+      "community": 113,
+      "community_name": "Build An Angular Host",
       "norm_label": ".constructor()"
     },
     {
@@ -50050,8 +50050,8 @@
       "source_location": "L57",
       "_origin": "ast",
       "id": "packages_runtime_src_loader_development_session_development_session_driver_developmentsessiondriver_dispose",
-      "community": 209,
-      "community_name": "ArtifactsListTableToolbar.tsx",
+      "community": 113,
+      "community_name": "Build An Angular Host",
       "norm_label": ".dispose()"
     },
     {
@@ -50061,8 +50061,8 @@
       "source_location": "L62",
       "_origin": "ast",
       "id": "packages_runtime_src_loader_development_session_development_session_driver_developmentsessiondriver_answersessionrequest",
-      "community": 209,
-      "community_name": "ArtifactsListTableToolbar.tsx",
+      "community": 113,
+      "community_name": "Build An Angular Host",
       "norm_label": ".answersessionrequest()"
     },
     {
@@ -50072,8 +50072,8 @@
       "source_location": "L76",
       "_origin": "ast",
       "id": "packages_runtime_src_loader_development_session_development_session_driver_issessionrequest",
-      "community": 209,
-      "community_name": "ArtifactsListTableToolbar.tsx",
+      "community": 113,
+      "community_name": "Build An Angular Host",
       "norm_label": "issessionrequest()"
     },
     {
@@ -50083,8 +50083,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "packages_runtime_src_loader_development_session_development_session_specs",
-      "community": 209,
-      "community_name": "ArtifactsListTableToolbar.tsx",
+      "community": 113,
+      "community_name": "Build An Angular Host",
       "norm_label": "development-session.specs.ts"
     },
     {
@@ -50094,8 +50094,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "packages_runtime_src_loader_development_session_development_session",
-      "community": 209,
-      "community_name": "ArtifactsListTableToolbar.tsx",
+      "community": 113,
+      "community_name": "Build An Angular Host",
       "norm_label": "development-session.ts"
     },
     {
@@ -50105,8 +50105,8 @@
       "source_location": "L11",
       "_origin": "ast",
       "id": "packages_runtime_src_loader_development_session_development_session_requestdevelopmentsession",
-      "community": 209,
-      "community_name": "ArtifactsListTableToolbar.tsx",
+      "community": 113,
+      "community_name": "Build An Angular Host",
       "norm_label": "requestdevelopmentsession()"
     },
     {
@@ -50116,8 +50116,8 @@
       "source_location": "L48",
       "_origin": "ast",
       "id": "packages_runtime_src_loader_development_session_development_session_ismatchingresponse",
-      "community": 209,
-      "community_name": "ArtifactsListTableToolbar.tsx",
+      "community": 113,
+      "community_name": "Build An Angular Host",
       "norm_label": "ismatchingresponse()"
     },
     {
@@ -54505,8 +54505,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "packages_runtime_src_shared_web_platform_testkit",
-      "community": 209,
-      "community_name": "ArtifactsListTableToolbar.tsx",
+      "community": 113,
+      "community_name": "Build An Angular Host",
       "norm_label": "web-platform.testkit.ts"
     },
     {
@@ -54516,8 +54516,8 @@
       "source_location": "L4",
       "_origin": "ast",
       "id": "packages_runtime_src_shared_web_platform_testkit_installwebplatformglobals",
-      "community": 209,
-      "community_name": "ArtifactsListTableToolbar.tsx",
+      "community": 113,
+      "community_name": "Build An Angular Host",
       "norm_label": "installwebplatformglobals()"
     },
     {
@@ -56474,8 +56474,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "packages_schema_src_catalog_validate_atlas_host_catalog_validate_atlas_host_catalog_driver",
-      "community": 170,
-      "community_name": "schema.driver.ts",
+      "community": 225,
+      "community_name": "validate-host-deployment-manifest.ts",
       "norm_label": "validate-atlas-host-catalog.driver.ts"
     },
     {
@@ -56485,8 +56485,8 @@
       "source_location": "L4",
       "_origin": "ast",
       "id": "packages_schema_src_catalog_validate_atlas_host_catalog_validate_atlas_host_catalog_driver_validateatlashostcatalogdriver",
-      "community": 170,
-      "community_name": "schema.driver.ts",
+      "community": 225,
+      "community_name": "validate-host-deployment-manifest.ts",
       "norm_label": "validateatlashostcatalogdriver"
     },
     {
@@ -56496,8 +56496,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "packages_schema_src_catalog_validate_atlas_host_catalog_validate_atlas_host_catalog_specs",
-      "community": 170,
-      "community_name": "schema.driver.ts",
+      "community": 225,
+      "community_name": "validate-host-deployment-manifest.ts",
       "norm_label": "validate-atlas-host-catalog.specs.ts"
     },
     {
@@ -56518,8 +56518,8 @@
       "source_location": "L15",
       "_origin": "ast",
       "id": "packages_schema_src_catalog_validate_atlas_host_catalog_validate_atlas_host_catalog_validateatlashostcatalog",
-      "community": 170,
-      "community_name": "schema.driver.ts",
+      "community": 225,
+      "community_name": "validate-host-deployment-manifest.ts",
       "norm_label": "validateatlashostcatalog()"
     },
     {
@@ -56793,8 +56793,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "packages_schema_src_errors_atlas_validation_error_atlas_validation_error_driver",
-      "community": 170,
-      "community_name": "schema.driver.ts",
+      "community": 225,
+      "community_name": "validate-host-deployment-manifest.ts",
       "norm_label": "atlas-validation-error.driver.ts"
     },
     {
@@ -56804,8 +56804,8 @@
       "source_location": "L4",
       "_origin": "ast",
       "id": "packages_schema_src_errors_atlas_validation_error_atlas_validation_error_driver_atlasvalidationerrordriver",
-      "community": 170,
-      "community_name": "schema.driver.ts",
+      "community": 225,
+      "community_name": "validate-host-deployment-manifest.ts",
       "norm_label": "atlasvalidationerrordriver"
     },
     {
@@ -56815,8 +56815,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "packages_schema_src_errors_atlas_validation_error_atlas_validation_error_specs",
-      "community": 170,
-      "community_name": "schema.driver.ts",
+      "community": 225,
+      "community_name": "validate-host-deployment-manifest.ts",
       "norm_label": "atlas-validation-error.specs.ts"
     },
     {
@@ -56826,8 +56826,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "packages_schema_src_errors_atlas_validation_error_atlas_validation_error",
-      "community": 170,
-      "community_name": "schema.driver.ts",
+      "community": 225,
+      "community_name": "validate-host-deployment-manifest.ts",
       "norm_label": "atlas-validation-error.ts"
     },
     {
@@ -56837,8 +56837,8 @@
       "source_location": "L5",
       "_origin": "ast",
       "id": "packages_schema_src_errors_atlas_validation_error_atlas_validation_error_atlasvalidationerror",
-      "community": 170,
-      "community_name": "schema.driver.ts",
+      "community": 225,
+      "community_name": "validate-host-deployment-manifest.ts",
       "norm_label": "atlasvalidationerror"
     },
     {
@@ -56848,8 +56848,8 @@
       "source_location": "L9",
       "_origin": "ast",
       "id": "packages_schema_src_errors_atlas_validation_error_atlas_validation_error_atlasvalidationerror_constructor",
-      "community": 170,
-      "community_name": "schema.driver.ts",
+      "community": 225,
+      "community_name": "validate-host-deployment-manifest.ts",
       "norm_label": ".constructor()"
     },
     {
@@ -56859,8 +56859,8 @@
       "source_location": "L20",
       "_origin": "ast",
       "id": "packages_schema_src_errors_atlas_validation_error_atlas_validation_error_formatatlasvalidationmessage",
-      "community": 170,
-      "community_name": "schema.driver.ts",
+      "community": 225,
+      "community_name": "validate-host-deployment-manifest.ts",
       "norm_label": "formatatlasvalidationmessage()"
     },
     {
@@ -56870,8 +56870,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "packages_schema_src_errors_atlas_validation_issue",
-      "community": 170,
-      "community_name": "schema.driver.ts",
+      "community": 225,
+      "community_name": "validate-host-deployment-manifest.ts",
       "norm_label": "atlas-validation-issue.ts"
     },
     {
@@ -56881,8 +56881,8 @@
       "source_location": "L2",
       "_origin": "ast",
       "id": "packages_schema_src_errors_atlas_validation_issue_atlasvalidationissue",
-      "community": 170,
-      "community_name": "schema.driver.ts",
+      "community": 225,
+      "community_name": "validate-host-deployment-manifest.ts",
       "norm_label": "atlasvalidationissue"
     },
     {
@@ -56969,8 +56969,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "packages_schema_src_host_manifest_validate_atlas_host_manifest_validate_atlas_host_manifest_driver",
-      "community": 170,
-      "community_name": "schema.driver.ts",
+      "community": 225,
+      "community_name": "validate-host-deployment-manifest.ts",
       "norm_label": "validate-atlas-host-manifest.driver.ts"
     },
     {
@@ -56980,8 +56980,8 @@
       "source_location": "L4",
       "_origin": "ast",
       "id": "packages_schema_src_host_manifest_validate_atlas_host_manifest_validate_atlas_host_manifest_driver_validateatlashostmanifestdriver",
-      "community": 170,
-      "community_name": "schema.driver.ts",
+      "community": 225,
+      "community_name": "validate-host-deployment-manifest.ts",
       "norm_label": "validateatlashostmanifestdriver"
     },
     {
@@ -57057,8 +57057,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "packages_schema_src_manifest_assert_atlas_manifest_assert_atlas_manifest_driver",
-      "community": 170,
-      "community_name": "schema.driver.ts",
+      "community": 225,
+      "community_name": "validate-host-deployment-manifest.ts",
       "norm_label": "assert-atlas-manifest.driver.ts"
     },
     {
@@ -57068,8 +57068,8 @@
       "source_location": "L3",
       "_origin": "ast",
       "id": "packages_schema_src_manifest_assert_atlas_manifest_assert_atlas_manifest_driver_assertatlasmanifestdriver",
-      "community": 170,
-      "community_name": "schema.driver.ts",
+      "community": 225,
+      "community_name": "validate-host-deployment-manifest.ts",
       "norm_label": "assertatlasmanifestdriver"
     },
     {
@@ -57079,8 +57079,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "packages_schema_src_manifest_assert_atlas_manifest_assert_atlas_manifest_specs",
-      "community": 170,
-      "community_name": "schema.driver.ts",
+      "community": 225,
+      "community_name": "validate-host-deployment-manifest.ts",
       "norm_label": "assert-atlas-manifest.specs.ts"
     },
     {
@@ -57134,8 +57134,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "packages_schema_src_manifest_atlas_dom_isolation",
-      "community": 170,
-      "community_name": "schema.driver.ts",
+      "community": 22,
+      "community_name": "manifest-utils.ts",
       "norm_label": "atlas-dom-isolation.ts"
     },
     {
@@ -57145,8 +57145,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "packages_schema_src_manifest_atlas_dom_isolation_atlas_dom_isolations",
-      "community": 170,
-      "community_name": "schema.driver.ts",
+      "community": 22,
+      "community_name": "manifest-utils.ts",
       "norm_label": "atlas_dom_isolations"
     },
     {
@@ -57156,8 +57156,8 @@
       "source_location": "L8",
       "_origin": "ast",
       "id": "packages_schema_src_manifest_atlas_dom_isolation_atlasdomisolation",
-      "community": 214,
-      "community_name": "mount-boundary.driver.ts",
+      "community": 22,
+      "community_name": "manifest-utils.ts",
       "norm_label": "atlasdomisolation"
     },
     {
@@ -57167,8 +57167,8 @@
       "source_location": "L11",
       "_origin": "ast",
       "id": "packages_schema_src_manifest_atlas_dom_isolation_atlasappdomisolation",
-      "community": 170,
-      "community_name": "schema.driver.ts",
+      "community": 22,
+      "community_name": "manifest-utils.ts",
       "norm_label": "atlasappdomisolation"
     },
     {
@@ -57662,8 +57662,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "packages_schema_src_manifest_validate_atlas_manifest_validate_atlas_manifest_driver",
-      "community": 170,
-      "community_name": "schema.driver.ts",
+      "community": 225,
+      "community_name": "validate-host-deployment-manifest.ts",
       "norm_label": "validate-atlas-manifest.driver.ts"
     },
     {
@@ -57673,8 +57673,8 @@
       "source_location": "L4",
       "_origin": "ast",
       "id": "packages_schema_src_manifest_validate_atlas_manifest_validate_atlas_manifest_driver_validateatlasmanifestdriver",
-      "community": 170,
-      "community_name": "schema.driver.ts",
+      "community": 225,
+      "community_name": "validate-host-deployment-manifest.ts",
       "norm_label": "validateatlasmanifestdriver"
     },
     {
@@ -57684,8 +57684,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "packages_schema_src_manifest_validate_atlas_manifest_validate_atlas_manifest_specs",
-      "community": 170,
-      "community_name": "schema.driver.ts",
+      "community": 225,
+      "community_name": "validate-host-deployment-manifest.ts",
       "norm_label": "validate-atlas-manifest.specs.ts"
     },
     {
@@ -57695,8 +57695,8 @@
       "source_location": "L15",
       "_origin": "ast",
       "id": "packages_schema_src_manifest_validate_atlas_manifest_validate_atlas_manifest_specs_required_string_fields",
-      "community": 170,
-      "community_name": "schema.driver.ts",
+      "community": 225,
+      "community_name": "validate-host-deployment-manifest.ts",
       "norm_label": "required_string_fields"
     },
     {
@@ -58146,8 +58146,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "packages_schema_src_publication_hydrate_published_artifact_manifest_hydrate_published_artifact_manifest_specs",
-      "community": 170,
-      "community_name": "schema.driver.ts",
+      "community": 22,
+      "community_name": "manifest-utils.ts",
       "norm_label": "hydrate-published-artifact-manifest.specs.ts"
     },
     {
@@ -58157,8 +58157,8 @@
       "source_location": "L14",
       "_origin": "ast",
       "id": "packages_schema_src_publication_hydrate_published_artifact_manifest_hydrate_published_artifact_manifest_specs_zero_digest",
-      "community": 170,
-      "community_name": "schema.driver.ts",
+      "community": 22,
+      "community_name": "manifest-utils.ts",
       "norm_label": "zero_digest"
     },
     {
@@ -58201,8 +58201,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "packages_schema_src_publication_release_version_release_version_driver",
-      "community": 40,
-      "community_name": "Production deployment and CI",
+      "community": 225,
+      "community_name": "validate-host-deployment-manifest.ts",
       "norm_label": "release-version.driver.ts"
     },
     {
@@ -58212,8 +58212,8 @@
       "source_location": "L3",
       "_origin": "ast",
       "id": "packages_schema_src_publication_release_version_release_version_driver_releaseversiondriver",
-      "community": 40,
-      "community_name": "Production deployment and CI",
+      "community": 225,
+      "community_name": "validate-host-deployment-manifest.ts",
       "norm_label": "releaseversiondriver"
     },
     {
@@ -58223,8 +58223,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "packages_schema_src_publication_release_version_release_version_specs",
-      "community": 40,
-      "community_name": "Production deployment and CI",
+      "community": 225,
+      "community_name": "validate-host-deployment-manifest.ts",
       "norm_label": "release-version.specs.ts"
     },
     {
@@ -58234,8 +58234,8 @@
       "source_location": "L4",
       "_origin": "ast",
       "id": "packages_schema_src_publication_release_version_release_version_specs_unsafe_versions",
-      "community": 40,
-      "community_name": "Production deployment and CI",
+      "community": 225,
+      "community_name": "validate-host-deployment-manifest.ts",
       "norm_label": "unsafe_versions"
     },
     {
@@ -58344,8 +58344,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "packages_schema_src_publication_validate_environment_deployment_validate_environment_deployment_driver",
-      "community": 170,
-      "community_name": "schema.driver.ts",
+      "community": 225,
+      "community_name": "validate-host-deployment-manifest.ts",
       "norm_label": "validate-environment-deployment.driver.ts"
     },
     {
@@ -58355,8 +58355,8 @@
       "source_location": "L7",
       "_origin": "ast",
       "id": "packages_schema_src_publication_validate_environment_deployment_validate_environment_deployment_driver_validateenvironmentdeploymentdriver",
-      "community": 170,
-      "community_name": "schema.driver.ts",
+      "community": 225,
+      "community_name": "validate-host-deployment-manifest.ts",
       "norm_label": "validateenvironmentdeploymentdriver"
     },
     {
@@ -58366,8 +58366,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "packages_schema_src_publication_validate_environment_deployment_validate_environment_deployment_specs",
-      "community": 170,
-      "community_name": "schema.driver.ts",
+      "community": 225,
+      "community_name": "validate-host-deployment-manifest.ts",
       "norm_label": "validate-environment-deployment.specs.ts"
     },
     {
@@ -58443,8 +58443,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "packages_schema_src_publication_validate_host_deployment_manifest_validate_host_deployment_manifest_driver",
-      "community": 170,
-      "community_name": "schema.driver.ts",
+      "community": 225,
+      "community_name": "validate-host-deployment-manifest.ts",
       "norm_label": "validate-host-deployment-manifest.driver.ts"
     },
     {
@@ -58454,8 +58454,8 @@
       "source_location": "L7",
       "_origin": "ast",
       "id": "packages_schema_src_publication_validate_host_deployment_manifest_validate_host_deployment_manifest_driver_validatehostdeploymentmanifestdriver",
-      "community": 170,
-      "community_name": "schema.driver.ts",
+      "community": 225,
+      "community_name": "validate-host-deployment-manifest.ts",
       "norm_label": "validatehostdeploymentmanifestdriver"
     },
     {
@@ -58465,8 +58465,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "packages_schema_src_publication_validate_host_deployment_manifest_validate_host_deployment_manifest_specs",
-      "community": 170,
-      "community_name": "schema.driver.ts",
+      "community": 225,
+      "community_name": "validate-host-deployment-manifest.ts",
       "norm_label": "validate-host-deployment-manifest.specs.ts"
     },
     {
@@ -58476,8 +58476,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "packages_schema_src_publication_validate_host_deployment_manifest_validate_host_deployment_manifest",
-      "community": 225,
-      "community_name": "validate-host-deployment-manifest.ts",
+      "community": 40,
+      "community_name": "Production deployment and CI",
       "norm_label": "validate-host-deployment-manifest.ts"
     },
     {
@@ -58487,8 +58487,8 @@
       "source_location": "L19",
       "_origin": "ast",
       "id": "packages_schema_src_publication_validate_host_deployment_manifest_validate_host_deployment_manifest_validatehostdeploymentmanifest",
-      "community": 225,
-      "community_name": "validate-host-deployment-manifest.ts",
+      "community": 40,
+      "community_name": "Production deployment and CI",
       "norm_label": "validatehostdeploymentmanifest()"
     },
     {
@@ -58498,8 +58498,8 @@
       "source_location": "L29",
       "_origin": "ast",
       "id": "packages_schema_src_publication_validate_host_deployment_manifest_validate_host_deployment_manifest_asserthostdeploymentmanifest",
-      "community": 225,
-      "community_name": "validate-host-deployment-manifest.ts",
+      "community": 40,
+      "community_name": "Production deployment and CI",
       "norm_label": "asserthostdeploymentmanifest()"
     },
     {
@@ -58509,8 +58509,8 @@
       "source_location": "L40",
       "_origin": "ast",
       "id": "packages_schema_src_publication_validate_host_deployment_manifest_validate_host_deployment_manifest_collecthostdeploymentmanifestissues",
-      "community": 225,
-      "community_name": "validate-host-deployment-manifest.ts",
+      "community": 40,
+      "community_name": "Production deployment and CI",
       "norm_label": "collecthostdeploymentmanifestissues()"
     },
     {
@@ -58520,8 +58520,8 @@
       "source_location": "L94",
       "_origin": "ast",
       "id": "packages_schema_src_publication_validate_host_deployment_manifest_validate_host_deployment_manifest_validatemanifestreferences",
-      "community": 225,
-      "community_name": "validate-host-deployment-manifest.ts",
+      "community": 40,
+      "community_name": "Production deployment and CI",
       "norm_label": "validatemanifestreferences()"
     },
     {
@@ -58531,8 +58531,8 @@
       "source_location": "L114",
       "_origin": "ast",
       "id": "packages_schema_src_publication_validate_host_deployment_manifest_validate_host_deployment_manifest_validatemanifestreference",
-      "community": 225,
-      "community_name": "validate-host-deployment-manifest.ts",
+      "community": 40,
+      "community_name": "Production deployment and CI",
       "norm_label": "validatemanifestreference()"
     },
     {
@@ -58542,8 +58542,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "packages_schema_src_publication_validate_manifest_descriptor_validate_manifest_descriptor_driver",
-      "community": 225,
-      "community_name": "validate-host-deployment-manifest.ts",
+      "community": 40,
+      "community_name": "Production deployment and CI",
       "norm_label": "validate-manifest-descriptor.driver.ts"
     },
     {
@@ -58553,8 +58553,8 @@
       "source_location": "L3",
       "_origin": "ast",
       "id": "packages_schema_src_publication_validate_manifest_descriptor_validate_manifest_descriptor_driver_validatemanifestdescriptordriver",
-      "community": 225,
-      "community_name": "validate-host-deployment-manifest.ts",
+      "community": 40,
+      "community_name": "Production deployment and CI",
       "norm_label": "validatemanifestdescriptordriver"
     },
     {
@@ -58564,8 +58564,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "packages_schema_src_publication_validate_manifest_descriptor_validate_manifest_descriptor_specs",
-      "community": 225,
-      "community_name": "validate-host-deployment-manifest.ts",
+      "community": 40,
+      "community_name": "Production deployment and CI",
       "norm_label": "validate-manifest-descriptor.specs.ts"
     },
     {
@@ -58575,8 +58575,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "packages_schema_src_publication_validate_manifest_descriptor_validate_manifest_descriptor",
-      "community": 225,
-      "community_name": "validate-host-deployment-manifest.ts",
+      "community": 40,
+      "community_name": "Production deployment and CI",
       "norm_label": "validate-manifest-descriptor.ts"
     },
     {
@@ -58586,8 +58586,8 @@
       "source_location": "L12",
       "_origin": "ast",
       "id": "packages_schema_src_publication_validate_manifest_descriptor_validate_manifest_descriptor_validatemanifestdescriptor",
-      "community": 225,
-      "community_name": "validate-host-deployment-manifest.ts",
+      "community": 40,
+      "community_name": "Production deployment and CI",
       "norm_label": "validatemanifestdescriptor()"
     },
     {
@@ -58597,8 +58597,8 @@
       "source_location": "L52",
       "_origin": "ast",
       "id": "packages_schema_src_publication_validate_manifest_descriptor_validate_manifest_descriptor_assertmanifestdescriptor",
-      "community": 225,
-      "community_name": "validate-host-deployment-manifest.ts",
+      "community": 40,
+      "community_name": "Production deployment and CI",
       "norm_label": "assertmanifestdescriptor()"
     },
     {
@@ -58608,8 +58608,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "packages_schema_src_publication_validate_published_artifact_manifest_validate_published_artifact_manifest_driver",
-      "community": 170,
-      "community_name": "schema.driver.ts",
+      "community": 225,
+      "community_name": "validate-host-deployment-manifest.ts",
       "norm_label": "validate-published-artifact-manifest.driver.ts"
     },
     {
@@ -58619,8 +58619,8 @@
       "source_location": "L7",
       "_origin": "ast",
       "id": "packages_schema_src_publication_validate_published_artifact_manifest_validate_published_artifact_manifest_driver_validatepublishedartifactmanifestdriver",
-      "community": 170,
-      "community_name": "schema.driver.ts",
+      "community": 225,
+      "community_name": "validate-host-deployment-manifest.ts",
       "norm_label": "validatepublishedartifactmanifestdriver"
     },
     {
@@ -58630,8 +58630,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "packages_schema_src_publication_validate_published_artifact_manifest_validate_published_artifact_manifest_specs",
-      "community": 170,
-      "community_name": "schema.driver.ts",
+      "community": 225,
+      "community_name": "validate-host-deployment-manifest.ts",
       "norm_label": "validate-published-artifact-manifest.specs.ts"
     },
     {
@@ -58641,8 +58641,8 @@
       "source_location": "L18",
       "_origin": "ast",
       "id": "packages_schema_src_publication_validate_published_artifact_manifest_validate_published_artifact_manifest_specs_zero_digest",
-      "community": 170,
-      "community_name": "schema.driver.ts",
+      "community": 225,
+      "community_name": "validate-host-deployment-manifest.ts",
       "norm_label": "zero_digest"
     },
     {
@@ -58652,8 +58652,8 @@
       "source_location": "L20",
       "_origin": "ast",
       "id": "packages_schema_src_publication_validate_published_artifact_manifest_validate_published_artifact_manifest_specs_extra_file_roles",
-      "community": 170,
-      "community_name": "schema.driver.ts",
+      "community": 225,
+      "community_name": "validate-host-deployment-manifest.ts",
       "norm_label": "extra_file_roles"
     },
     {
@@ -58883,8 +58883,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "packages_schema_src_runtime_atlas_development_session_bridge",
-      "community": 209,
-      "community_name": "ArtifactsListTableToolbar.tsx",
+      "community": 113,
+      "community_name": "Build An Angular Host",
       "norm_label": "atlas-development-session-bridge.ts"
     },
     {
@@ -58894,8 +58894,8 @@
       "source_location": "L7",
       "_origin": "ast",
       "id": "packages_schema_src_runtime_atlas_development_session_bridge_atlasdevelopmentsessionrequest",
-      "community": 209,
-      "community_name": "ArtifactsListTableToolbar.tsx",
+      "community": 113,
+      "community_name": "Build An Angular Host",
       "norm_label": "atlasdevelopmentsessionrequest"
     },
     {
@@ -58905,8 +58905,8 @@
       "source_location": "L13",
       "_origin": "ast",
       "id": "packages_schema_src_runtime_atlas_development_session_bridge_atlasdevelopmentsessionresponse",
-      "community": 209,
-      "community_name": "ArtifactsListTableToolbar.tsx",
+      "community": 113,
+      "community_name": "Build An Angular Host",
       "norm_label": "atlasdevelopmentsessionresponse"
     },
     {
@@ -58938,8 +58938,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "packages_schema_src_runtime_atlas_runtime_override",
-      "community": 113,
-      "community_name": "Build An Angular Host",
+      "community": 22,
+      "community_name": "manifest-utils.ts",
       "norm_label": "atlas-runtime-override.ts"
     },
     {
@@ -58949,8 +58949,8 @@
       "source_location": "L3",
       "_origin": "ast",
       "id": "packages_schema_src_runtime_atlas_runtime_override_atlasruntimeoverridereason",
-      "community": 113,
-      "community_name": "Build An Angular Host",
+      "community": 22,
+      "community_name": "manifest-utils.ts",
       "norm_label": "atlasruntimeoverridereason"
     },
     {
@@ -58971,8 +58971,8 @@
       "source_location": "L11",
       "_origin": "ast",
       "id": "packages_schema_src_runtime_atlas_runtime_override_atlasruntimeoverridedocument",
-      "community": 113,
-      "community_name": "Build An Angular Host",
+      "community": 22,
+      "community_name": "manifest-utils.ts",
       "norm_label": "atlasruntimeoverridedocument"
     },
     {
@@ -59334,8 +59334,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "packages_schema_src_runtime_host_runtime_config_validate_host_runtime_config_driver",
-      "community": 170,
-      "community_name": "schema.driver.ts",
+      "community": 225,
+      "community_name": "validate-host-deployment-manifest.ts",
       "norm_label": "validate-host-runtime-config.driver.ts"
     },
     {
@@ -59345,8 +59345,8 @@
       "source_location": "L7",
       "_origin": "ast",
       "id": "packages_schema_src_runtime_host_runtime_config_validate_host_runtime_config_driver_validatehostruntimeconfigdriver",
-      "community": 170,
-      "community_name": "schema.driver.ts",
+      "community": 225,
+      "community_name": "validate-host-deployment-manifest.ts",
       "norm_label": "validatehostruntimeconfigdriver"
     },
     {
@@ -59356,8 +59356,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "packages_schema_src_runtime_host_runtime_config_validate_host_runtime_config_specs",
-      "community": 170,
-      "community_name": "schema.driver.ts",
+      "community": 225,
+      "community_name": "validate-host-deployment-manifest.ts",
       "norm_label": "validate-host-runtime-config.specs.ts"
     },
     {
@@ -59367,8 +59367,8 @@
       "source_location": "L7",
       "_origin": "ast",
       "id": "packages_schema_src_runtime_host_runtime_config_validate_host_runtime_config_specs_loopback_hosts",
-      "community": 170,
-      "community_name": "schema.driver.ts",
+      "community": 225,
+      "community_name": "validate-host-deployment-manifest.ts",
       "norm_label": "loopback_hosts"
     },
     {
@@ -59378,8 +59378,8 @@
       "source_location": "L8",
       "_origin": "ast",
       "id": "packages_schema_src_runtime_host_runtime_config_validate_host_runtime_config_specs_development_only_fields",
-      "community": 170,
-      "community_name": "schema.driver.ts",
+      "community": 225,
+      "community_name": "validate-host-deployment-manifest.ts",
       "norm_label": "development_only_fields"
     },
     {
@@ -59554,8 +59554,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "packages_schema_src_validation_assert_valid_driver",
-      "community": 170,
-      "community_name": "schema.driver.ts",
+      "community": 225,
+      "community_name": "validate-host-deployment-manifest.ts",
       "norm_label": "assert-valid.driver.ts"
     },
     {
@@ -59565,8 +59565,8 @@
       "source_location": "L5",
       "_origin": "ast",
       "id": "packages_schema_src_validation_assert_valid_driver_assertvaliddriver",
-      "community": 170,
-      "community_name": "schema.driver.ts",
+      "community": 225,
+      "community_name": "validate-host-deployment-manifest.ts",
       "norm_label": "assertvaliddriver"
     },
     {
@@ -59576,8 +59576,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "packages_schema_src_validation_assert_valid_specs",
-      "community": 170,
-      "community_name": "schema.driver.ts",
+      "community": 225,
+      "community_name": "validate-host-deployment-manifest.ts",
       "norm_label": "assert-valid.specs.ts"
     },
     {
@@ -59675,7 +59675,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "packages_schema_src_validation_route_pattern_driver",
-      "community": 383,
+      "community": 402,
       "community_name": "route-pattern.driver.ts",
       "norm_label": "route-pattern.driver.ts"
     },
@@ -59686,7 +59686,7 @@
       "source_location": "L3",
       "_origin": "ast",
       "id": "packages_schema_src_validation_route_pattern_driver_routepatterndriver",
-      "community": 383,
+      "community": 402,
       "community_name": "route-pattern.driver.ts",
       "norm_label": "routepatterndriver"
     },
@@ -59697,7 +59697,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "packages_schema_src_validation_route_pattern_specs",
-      "community": 383,
+      "community": 402,
       "community_name": "route-pattern.driver.ts",
       "norm_label": "route-pattern.specs.ts"
     },
@@ -59708,7 +59708,7 @@
       "source_location": "L3",
       "_origin": "ast",
       "id": "packages_schema_src_validation_route_pattern_specs_valid_patterns",
-      "community": 383,
+      "community": 402,
       "community_name": "route-pattern.driver.ts",
       "norm_label": "valid_patterns"
     },
@@ -59719,7 +59719,7 @@
       "source_location": "L11",
       "_origin": "ast",
       "id": "packages_schema_src_validation_route_pattern_specs_invalid_patterns",
-      "community": 383,
+      "community": 402,
       "community_name": "route-pattern.driver.ts",
       "norm_label": "invalid_patterns"
     },
@@ -59818,8 +59818,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "packages_schema_src_validation_validate_styles_driver",
-      "community": 40,
-      "community_name": "Production deployment and CI",
+      "community": 46,
+      "community_name": "angular-widget.ts",
       "norm_label": "validate-styles.driver.ts"
     },
     {
@@ -59829,8 +59829,8 @@
       "source_location": "L4",
       "_origin": "ast",
       "id": "packages_schema_src_validation_validate_styles_driver_validatestylesdriver",
-      "community": 40,
-      "community_name": "Production deployment and CI",
+      "community": 46,
+      "community_name": "angular-widget.ts",
       "norm_label": "validatestylesdriver"
     },
     {
@@ -59840,8 +59840,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "packages_schema_src_validation_validate_styles_specs",
-      "community": 40,
-      "community_name": "Production deployment and CI",
+      "community": 46,
+      "community_name": "angular-widget.ts",
       "norm_label": "validate-styles.specs.ts"
     },
     {
@@ -60313,8 +60313,8 @@
       "source_location": "L291",
       "_origin": "ast",
       "id": "packages_schema_src_validation_validators_validatesha256digest",
-      "community": 225,
-      "community_name": "validate-host-deployment-manifest.ts",
+      "community": 40,
+      "community_name": "Production deployment and CI",
       "norm_label": "validatesha256digest()"
     },
     {
@@ -63272,8 +63272,8 @@
       "source_location": "L63",
       "_origin": "ast",
       "id": "packages_sdk_src_angular_angular_injection_inject_atlas_sdk_createatlashostdatasignal",
-      "community": 89,
-      "community_name": "deployment.specs.ts",
+      "community": 86,
+      "community_name": "react.ts",
       "norm_label": "createatlashostdatasignal()"
     },
     {
@@ -64878,8 +64878,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "packages_sdk_src_core_host_data_host_data_driver",
-      "community": 89,
-      "community_name": "deployment.specs.ts",
+      "community": 86,
+      "community_name": "react.ts",
       "norm_label": "host-data.driver.ts"
     },
     {
@@ -64889,8 +64889,8 @@
       "source_location": "L8",
       "_origin": "ast",
       "id": "packages_sdk_src_core_host_data_host_data_driver_projecthostdata",
-      "community": 89,
-      "community_name": "deployment.specs.ts",
+      "community": 86,
+      "community_name": "react.ts",
       "norm_label": "projecthostdata"
     },
     {
@@ -64900,8 +64900,8 @@
       "source_location": "L13",
       "_origin": "ast",
       "id": "packages_sdk_src_core_host_data_host_data_driver_projecthostsdk",
-      "community": 89,
-      "community_name": "deployment.specs.ts",
+      "community": 86,
+      "community_name": "react.ts",
       "norm_label": "projecthostsdk"
     },
     {
@@ -64911,8 +64911,8 @@
       "source_location": "L17",
       "_origin": "ast",
       "id": "packages_sdk_src_core_host_data_host_data_driver_hostdatadriver",
-      "community": 89,
-      "community_name": "deployment.specs.ts",
+      "community": 86,
+      "community_name": "react.ts",
       "norm_label": "hostdatadriver"
     },
     {
@@ -64922,8 +64922,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "packages_sdk_src_core_host_data_host_data_specs",
-      "community": 89,
-      "community_name": "deployment.specs.ts",
+      "community": 86,
+      "community_name": "react.ts",
       "norm_label": "host-data.specs.ts"
     },
     {
@@ -64933,8 +64933,8 @@
       "source_location": "L5",
       "_origin": "ast",
       "id": "packages_sdk_src_core_host_data_host_data_specs_projecthostdata",
-      "community": 89,
-      "community_name": "deployment.specs.ts",
+      "community": 86,
+      "community_name": "react.ts",
       "norm_label": "projecthostdata"
     },
     {
@@ -64944,8 +64944,8 @@
       "source_location": "L11",
       "_origin": "ast",
       "id": "packages_sdk_src_core_host_data_host_data_specs_readprojecthostdata",
-      "community": 89,
-      "community_name": "deployment.specs.ts",
+      "community": 86,
+      "community_name": "react.ts",
       "norm_label": "readprojecthostdata"
     },
     {
@@ -64955,8 +64955,8 @@
       "source_location": "L13",
       "_origin": "ast",
       "id": "packages_sdk_src_core_host_data_host_data_specs_projecthostsdk",
-      "community": 89,
-      "community_name": "deployment.specs.ts",
+      "community": 86,
+      "community_name": "react.ts",
       "norm_label": "projecthostsdk"
     },
     {
@@ -64966,8 +64966,8 @@
       "source_location": "L17",
       "_origin": "ast",
       "id": "packages_sdk_src_core_host_data_host_data_specs_projecthostsdkfacade",
-      "community": 89,
-      "community_name": "deployment.specs.ts",
+      "community": 86,
+      "community_name": "react.ts",
       "norm_label": "projecthostsdkfacade"
     },
     {
@@ -64977,8 +64977,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "packages_sdk_src_core_host_data_host_data",
-      "community": 89,
-      "community_name": "deployment.specs.ts",
+      "community": 86,
+      "community_name": "react.ts",
       "norm_label": "host-data.ts"
     },
     {
@@ -64988,8 +64988,8 @@
       "source_location": "L4",
       "_origin": "ast",
       "id": "packages_sdk_src_core_host_data_host_data_hostdatalistener",
-      "community": 89,
-      "community_name": "deployment.specs.ts",
+      "community": 86,
+      "community_name": "react.ts",
       "norm_label": "hostdatalistener"
     },
     {
@@ -64999,8 +64999,8 @@
       "source_location": "L6",
       "_origin": "ast",
       "id": "packages_sdk_src_core_host_data_host_data_hostdatalistenerregistry",
-      "community": 89,
-      "community_name": "deployment.specs.ts",
+      "community": 86,
+      "community_name": "react.ts",
       "norm_label": "hostdatalistenerregistry"
     },
     {
@@ -65010,8 +65010,8 @@
       "source_location": "L10",
       "_origin": "ast",
       "id": "packages_sdk_src_core_host_data_host_data_readhostdata",
-      "community": 89,
-      "community_name": "deployment.specs.ts",
+      "community": 86,
+      "community_name": "react.ts",
       "norm_label": "readhostdata"
     },
     {
@@ -65021,8 +65021,8 @@
       "source_location": "L13",
       "_origin": "ast",
       "id": "packages_sdk_src_core_host_data_host_data_atlashostdatasource",
-      "community": 89,
-      "community_name": "deployment.specs.ts",
+      "community": 86,
+      "community_name": "react.ts",
       "norm_label": "atlashostdatasource"
     },
     {
@@ -65032,8 +65032,8 @@
       "source_location": "L17",
       "_origin": "ast",
       "id": "packages_sdk_src_core_host_data_host_data_atlashostdataupdates",
-      "community": 89,
-      "community_name": "deployment.specs.ts",
+      "community": 86,
+      "community_name": "react.ts",
       "norm_label": "atlashostdataupdates"
     },
     {
@@ -65043,8 +65043,8 @@
       "source_location": "L21",
       "_origin": "ast",
       "id": "packages_sdk_src_core_host_data_host_data_host_data_listeners",
-      "community": 89,
-      "community_name": "deployment.specs.ts",
+      "community": 86,
+      "community_name": "react.ts",
       "norm_label": "host_data_listeners"
     },
     {
@@ -65054,8 +65054,8 @@
       "source_location": "L24",
       "_origin": "ast",
       "id": "packages_sdk_src_core_host_data_host_data_updateatlashostdata",
-      "community": 89,
-      "community_name": "deployment.specs.ts",
+      "community": 86,
+      "community_name": "react.ts",
       "norm_label": "updateatlashostdata()"
     },
     {
@@ -65065,8 +65065,8 @@
       "source_location": "L53",
       "_origin": "ast",
       "id": "packages_sdk_src_core_host_data_host_data_subscribeatlashostdata",
-      "community": 89,
-      "community_name": "deployment.specs.ts",
+      "community": 86,
+      "community_name": "react.ts",
       "norm_label": "subscribeatlashostdata()"
     },
     {
@@ -65076,8 +65076,8 @@
       "source_location": "L65",
       "_origin": "ast",
       "id": "packages_sdk_src_core_host_data_host_data_gethostdatalisteners",
-      "community": 89,
-      "community_name": "deployment.specs.ts",
+      "community": 86,
+      "community_name": "react.ts",
       "norm_label": "gethostdatalisteners()"
     },
     {
@@ -65087,8 +65087,8 @@
       "source_location": "L76",
       "_origin": "ast",
       "id": "packages_sdk_src_core_host_data_host_data_registerhostdatalisteners",
-      "community": 89,
-      "community_name": "deployment.specs.ts",
+      "community": 86,
+      "community_name": "react.ts",
       "norm_label": "registerhostdatalisteners()"
     },
     {
@@ -65098,8 +65098,8 @@
       "source_location": "L83",
       "_origin": "ast",
       "id": "packages_sdk_src_core_host_data_host_data_findhostdataowner",
-      "community": 89,
-      "community_name": "deployment.specs.ts",
+      "community": 86,
+      "community_name": "react.ts",
       "norm_label": "findhostdataowner()"
     },
     {
@@ -65109,8 +65109,8 @@
       "source_location": "L87",
       "_origin": "ast",
       "id": "packages_sdk_src_core_host_data_host_data_findwritablehostdatain",
-      "community": 89,
-      "community_name": "deployment.specs.ts",
+      "community": 86,
+      "community_name": "react.ts",
       "norm_label": "findwritablehostdatain()"
     },
     {
@@ -68959,7 +68959,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "packages_sdk_src_navigation_navigation_paths_scope_app_path_to_host_driver",
-      "community": 359,
+      "community": 405,
       "community_name": "scope-app-path-to-host.driver.ts",
       "norm_label": "scope-app-path-to-host.driver.ts"
     },
@@ -68970,7 +68970,7 @@
       "source_location": "L3",
       "_origin": "ast",
       "id": "packages_sdk_src_navigation_navigation_paths_scope_app_path_to_host_driver_scopeapppathtohostdriver",
-      "community": 359,
+      "community": 405,
       "community_name": "scope-app-path-to-host.driver.ts",
       "norm_label": "scopeapppathtohostdriver"
     },
@@ -68981,7 +68981,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "packages_sdk_src_navigation_navigation_paths_scope_app_path_to_host_specs",
-      "community": 359,
+      "community": 405,
       "community_name": "scope-app-path-to-host.driver.ts",
       "norm_label": "scope-app-path-to-host.specs.ts"
     },
@@ -68992,7 +68992,7 @@
       "source_location": "L3",
       "_origin": "ast",
       "id": "packages_sdk_src_navigation_navigation_paths_scope_app_path_to_host_specs_relative_targets",
-      "community": 359,
+      "community": 405,
       "community_name": "scope-app-path-to-host.driver.ts",
       "norm_label": "relative_targets"
     },
@@ -69003,7 +69003,7 @@
       "source_location": "L4",
       "_origin": "ast",
       "id": "packages_sdk_src_navigation_navigation_paths_scope_app_path_to_host_specs_external_urls",
-      "community": 359,
+      "community": 405,
       "community_name": "scope-app-path-to-host.driver.ts",
       "norm_label": "external_urls"
     },
@@ -76461,8 +76461,8 @@
       "source_location": "L25",
       "_origin": "ast",
       "id": "turbo_tasks_dev",
-      "community": 370,
-      "community_name": "DevSessionStore",
+      "community": 406,
+      "community_name": "dev",
       "norm_label": "dev"
     },
     {
@@ -76472,8 +76472,8 @@
       "source_location": "L26",
       "_origin": "ast",
       "id": "turbo_dev_cache",
-      "community": 370,
-      "community_name": "DevSessionStore",
+      "community": 406,
+      "community_name": "dev",
       "norm_label": "cache"
     },
     {
@@ -76483,8 +76483,8 @@
       "source_location": "L27",
       "_origin": "ast",
       "id": "turbo_dev_persistent",
-      "community": 370,
-      "community_name": "DevSessionStore",
+      "community": 406,
+      "community_name": "dev",
       "norm_label": "persistent"
     },
     {
@@ -76494,8 +76494,8 @@
       "source_location": "L28",
       "_origin": "ast",
       "id": "turbo_dev_interactive",
-      "community": 370,
-      "community_name": "DevSessionStore",
+      "community": 406,
+      "community_name": "dev",
       "norm_label": "interactive"
     },
     {
@@ -106013,7 +106013,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "apps/columbus/src/utils/artifact-version-utils/artifact-version-utils.ts",
-      "source_location": "L181",
+      "source_location": "L175",
       "weight": 1.0,
       "_origin": "ast",
       "source": "apps_columbus_src_utils_artifact_version_utils_artifact_version_utils_isartifactversionsupportedbyhost",
@@ -108745,7 +108745,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/columbus/src/utils/artifact-version-utils/artifact-version-utils.ts",
-      "source_location": "L135",
+      "source_location": "L129",
       "weight": 1.0,
       "_origin": "ast",
       "source": "apps_columbus_src_utils_artifact_version_utils_artifact_version_utils",
@@ -108789,7 +108789,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/columbus/src/utils/artifact-version-utils/artifact-version-utils.ts",
-      "source_location": "L177",
+      "source_location": "L171",
       "weight": 1.0,
       "_origin": "ast",
       "source": "apps_columbus_src_utils_artifact_version_utils_artifact_version_utils",
@@ -108822,7 +108822,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/columbus/src/utils/artifact-version-utils/artifact-version-utils.ts",
-      "source_location": "L171",
+      "source_location": "L165",
       "weight": 1.0,
       "_origin": "ast",
       "source": "apps_columbus_src_utils_artifact_version_utils_artifact_version_utils",
@@ -108833,7 +108833,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/columbus/src/utils/artifact-version-utils/artifact-version-utils.ts",
-      "source_location": "L131",
+      "source_location": "L125",
       "weight": 1.0,
       "_origin": "ast",
       "source": "apps_columbus_src_utils_artifact_version_utils_artifact_version_utils",
@@ -108844,7 +108844,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/columbus/src/utils/artifact-version-utils/artifact-version-utils.ts",
-      "source_location": "L139",
+      "source_location": "L133",
       "weight": 1.0,
       "_origin": "ast",
       "source": "apps_columbus_src_utils_artifact_version_utils_artifact_version_utils",
@@ -108866,7 +108866,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/columbus/src/utils/artifact-version-utils/artifact-version-utils.ts",
-      "source_location": "L127",
+      "source_location": "L121",
       "weight": 1.0,
       "_origin": "ast",
       "source": "apps_columbus_src_utils_artifact_version_utils_artifact_version_utils",
@@ -108877,7 +108877,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/columbus/src/utils/artifact-version-utils/artifact-version-utils.ts",
-      "source_location": "L146",
+      "source_location": "L140",
       "weight": 1.0,
       "_origin": "ast",
       "source": "apps_columbus_src_utils_artifact_version_utils_artifact_version_utils",
@@ -108888,7 +108888,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/columbus/src/utils/artifact-version-utils/artifact-version-utils.ts",
-      "source_location": "L121",
+      "source_location": "L115",
       "weight": 1.0,
       "_origin": "ast",
       "source": "apps_columbus_src_utils_artifact_version_utils_artifact_version_utils",
@@ -109019,7 +109019,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "apps/columbus/src/utils/artifact-version-utils/artifact-version-utils.ts",
-      "source_location": "L118",
+      "source_location": "L112",
       "weight": 1.0,
       "_origin": "ast",
       "source": "apps_columbus_src_utils_artifact_version_utils_artifact_version_utils_versionlabel",
@@ -109031,7 +109031,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "apps/columbus/src/utils/artifact-version-utils/artifact-version-utils.ts",
-      "source_location": "L111",
+      "source_location": "L110",
       "weight": 1.0,
       "_origin": "ast",
       "source": "apps_columbus_src_utils_artifact_version_utils_artifact_version_utils_versionlabel",
@@ -109043,7 +109043,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "apps/columbus/src/utils/artifact-version-utils/artifact-version-utils.ts",
-      "source_location": "L136",
+      "source_location": "L130",
       "weight": 1.0,
       "_origin": "ast",
       "source": "apps_columbus_src_utils_artifact_version_utils_artifact_version_utils_baseurlfromremoteentry",
@@ -109055,7 +109055,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "apps/columbus/src/utils/artifact-version-utils/artifact-version-utils.ts",
-      "source_location": "L147",
+      "source_location": "L141",
       "weight": 1.0,
       "_origin": "ast",
       "source": "apps_columbus_src_utils_artifact_version_utils_artifact_version_utils_validatedbaseurl",
@@ -109067,7 +109067,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "apps/columbus/src/utils/artifact-version-utils/artifact-version-utils.ts",
-      "source_location": "L159",
+      "source_location": "L153",
       "weight": 1.0,
       "_origin": "ast",
       "source": "apps_columbus_src_utils_artifact_version_utils_artifact_version_utils_validatedbaseurl",
@@ -310700,5 +310700,5 @@
     }
   ],
   "hyperedges": [],
-  "built_at_commit": "2a3d95f5a7c5aff511c4ea3baa4b66c9a1030681"
+  "built_at_commit": "93fb1eab786cef266368b997118962d4f9f0e9b5"
 }
