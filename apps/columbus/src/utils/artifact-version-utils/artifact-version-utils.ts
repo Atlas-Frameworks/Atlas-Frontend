@@ -106,14 +106,8 @@ export function versionLabel(artifactVersion: ArtifactVersion): string {
       label || `PR #${artifactVersion.prNumber ?? artifactVersion.version}`
     );
   }
-  if (artifactVersion.channel === 'production') {
-    return [
-      versionBuildIdLabel(artifactVersion),
-      artifactVersion.gitCommitTitle,
-    ]
-      .filter(isVisibleVersionLabelPart)
-      .join(' · ');
-  }
+  if (artifactVersion.channel === 'production')
+    return versionBuildIdLabel(artifactVersion);
 
   return `${artifactVersion.version} · ${shortBuildId(artifactVersion)} · Local`;
 }

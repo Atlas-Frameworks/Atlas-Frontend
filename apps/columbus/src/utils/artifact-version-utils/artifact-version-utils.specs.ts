@@ -217,22 +217,21 @@ describe('normalizeStoredArtifactVersion', () => {
 });
 
 describe('versionLabel', () => {
-  it('should join version, build id, and commit title when the channel is production', () => {
+  it('should show version and build id without commit title when the channel is production', () => {
     const manifest = anAppManifest({
       channel: 'production',
       gitCommitTitle: faker.git.commitMessage(),
     });
 
     expect(versionLabel(manifest)).toBe(
-      `${manifest.version}-${manifest.buildId} · ${manifest.gitCommitTitle}`,
+      `${manifest.version}-${manifest.buildId}`,
     );
   });
 
-  it('should show only the version when the channel is production, the build is canonical, and the title is punctuation', () => {
+  it('should show only the version when the channel is production and the build is canonical', () => {
     const manifest = anAppManifest({
       channel: 'production',
       buildId: 'canonical',
-      gitCommitTitle: '.',
     });
 
     expect(versionLabel(manifest)).toBe(manifest.version);
