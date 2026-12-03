@@ -31,10 +31,7 @@ import {
   withExponentialRetry,
   type AtlasProgressReporter,
 } from '../../shared/index.js';
-import {
-  readReleaseFiles,
-  type ReleaseFiles,
-} from '../release-files/release-files.js';
+import { readReleaseFiles } from '../release-files/release-files.js';
 import type { AtlasImportResult } from '../types.js';
 
 interface ImportStorages {
