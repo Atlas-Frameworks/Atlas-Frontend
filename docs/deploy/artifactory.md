@@ -110,6 +110,38 @@ After every write, Atlas checks the stored checksum, size, and properties. It th
 
 Publishing checks the release files and their manifest before it registers the release, and then checks the updated `registry.json`. Deploying checks the environment state and the host deployment manifests that it wrote. Preview cleanup checks the updated `registry.json`.
 
+## Carry releases between separated networks
+
+This section describes one optional pattern. Publishing and deploying within one registry, and keeping environment state in a separate registry, work as before and need none of it.
+
+Use the pattern when two networks are fully separated, each network has its own S3 storage that serves browsers, and the only path between them is a replicated Artifactory repository path. Hosts and Columbus then read from each network's S3 storage and never depend on Artifactory.
+
+1. In the development network, run `atlas publish` with `--storage artifactory`. The release is written to the Artifactory repository path that is replicated to production.
+2. Artifactory replicates the path to the production Artifactory. A replicated release has no effect in production until someone imports it.
+3. In each network, run `atlas import` to copy the release from that network's Artifactory into that network's S3 storage. Development imports every release right after publishing it. Production imports only the releases that someone chooses.
+4. In each network, run `atlas deploy --registry-url <S3 root>` to make an imported version live. Set `artifactRegistryUrl` in the Host's [`atlas.runtime.json`](bootstrap.md#runtime-config) to the S3 root and omit `environmentRegistryUrl`. Columbus then lists every imported version, deployed or not.
+
+An import in each network looks like this. The source is read through the storage API with a token, so the source Artifactory does not need anonymous reads for `import`:
+
+```sh
+npx atlas import orders --version 1.5.0 \
+  --source-storage artifactory \
+  --source-storage-api-url https://artifactory.example.com/artifactory \
+  --source-repository atlas-local \
+  --target-storage s3 \
+  --target-bucket atlas-production \
+  --target-registry-url https://assets.example.com/atlas
+```
+
+Set `ATLAS_SOURCE_ARTIFACTORY_ACCESS_TOKEN` for the source token, and the other `ATLAS_SOURCE_*` and `ATLAS_TARGET_*` variables listed in the [CLI reference](../reference/cli.md#import-environment-variables). `import` ignores the unprefixed storage variables.
+
+> **Warning:** Publish pull request previews directly to the development S3 storage, as you do today. Never write previews to the replicated Artifactory path, because everything in that path reaches production.
+
+- **Production import is the gate.** A release that reached the production Artifactory but was not imported has no effect there: it is not in the S3 `registry.json`, so neither `deploy` nor Columbus can select it.
+- **`latest` is the last imported release.** Importing an older release in production moves `latest` to it, in the same way that publishing a hotfix of an older line does.
+- **Imports never overwrite.** If the target already has the version with a different digest, the import fails with [`ATLAS_IMPORT_DIGEST_CONFLICT`](../reference/errors.md#cli-errors). Publish a new version instead.
+- **The target needs no Artifactory lock.** In this pattern Artifactory is only a source for `import`, so the import takes the usual S3 lease on the target storage.
+
 ## Recover from a failed command
 
 - **The write succeeded, but invalidation or delivery checks failed.** Run the same command again. Atlas reads the authoritative state from storage, not from browser caches, and repeats the delivery checks even when the registry change was already committed. Do not delete or overwrite a published release to fix a cache problem.
@@ -135,7 +167,7 @@ A CLI flag overrides its environment variable. Secrets have no CLI flag. An expl
 
 ### Separate artifact and environment registries
 
-To keep environment state in a separate registry, pass `--source-registry-url` and `--target-registry-url` to the `deploy` command, or set `ATLAS_SOURCE_REGISTRY_URL` and `ATLAS_TARGET_REGISTRY_URL`, instead of `ATLAS_REGISTRY_URL`. The `deploy` command then checks delivery against the target root, so the configured repository and key prefix must be the ones behind the target root. Every other command, including `publish`, `remove-preview`, and `prune-previews`, uses `ATLAS_REGISTRY_URL` and ignores the target settings. [Production deployment](production-deployment.md#use-separate-artifact-and-environment-registries) explains the model.
+To keep environment state in a separate registry, pass `--source-registry-url` and `--target-registry-url` to the `deploy` command, or set `ATLAS_SOURCE_REGISTRY_URL` and `ATLAS_TARGET_REGISTRY_URL`, instead of `ATLAS_REGISTRY_URL`. The `deploy` command then checks delivery against the target root, so the configured repository and key prefix must be the ones behind the target root. Every other command, including `publish`, `remove-preview`, and `prune-previews`, uses `ATLAS_REGISTRY_URL` and ignores the target settings. The `import` command has its own source and target settings; see [Carry releases between separated networks](#carry-releases-between-separated-networks). [Production deployment](production-deployment.md#use-separate-artifact-and-environment-registries) explains the model.
 
 ### Use a custom coordinator
 

@@ -184,6 +184,8 @@ Deploy never copies artifact bytes. The deployment files reference artifacts by 
 }
 ```
 
+Separate registries leave the artifact files in the source registry. If the production network cannot read that registry, such as when two networks are fully separated, copy releases instead with [`atlas import`](../reference/cli.md#import). It copies one release and its files into a registry of its own, so the target serves it without the source. [Carry releases between separated networks](artifactory.md#carry-releases-between-separated-networks) describes this optional pattern.
+
 ## Storage settings
 
 A CLI flag wins over the matching environment variable. When neither is set, the command fails with a validation error.

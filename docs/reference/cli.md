@@ -33,6 +33,7 @@ The CLI requires Node.js `^22.12.0` or `^24.0.0`. See the [Compatibility referen
 | [`bootstrap`](#bootstrap)           | Create the static bootstrap files that load a deployed Host.                |
 | [`publish`](#publish)               | Publish existing build output as an immutable release or preview.           |
 | [`deploy`](#deploy)                 | Select one published release for one environment.                           |
+| [`import`](#import)                 | Copy one published release from a source registry into a target registry.   |
 | [`remove-preview`](#remove-preview) | Remove one pull request or merge request preview.                           |
 | [`prune-previews`](#prune-previews) | Remove previews that are no longer open.                                    |
 | [`verify`](#verify)                 | Check a deployed Host, its host deployment manifest, artifacts, and assets. |
@@ -291,6 +292,55 @@ npx atlas deploy orders --to production --version staging \
   --target-registry-url https://production.example.com/atlas
 ```
 
+## import
+
+Copy one published release of one App or Host from a source registry into a target registry, and register it in the target `registry.json`. The `import` command does not need a workspace checkout and does not build. It reads the source with storage credentials, checks every file against the digest and size in the release manifest, and writes the files create-only. It never changes a release that already exists in the target. Previews cannot be imported.
+
+```sh
+npx atlas import <artifact> --version <selector> [options]
+```
+
+| Argument   | Description                                                                                      |
+| ---------- | ------------------------------------------------------------------------------------------------ |
+| `artifact` | Stable ID of the App or Host, or its package or unique display name. Atlas matches the ID first. |
+
+| Option                                | Type    | Default                     | Description                                                                                   |
+| ------------------------------------- | ------- | --------------------------- | --------------------------------------------------------------------------------------------- |
+| `--version <selector>`                | string  | None                        | An exact published version, or `latest`, in the source registry.                              |
+| `--target-registry-url <url>`         | string  | `ATLAS_TARGET_REGISTRY_URL` | Public root of the target registry. Atlas checks delivery against it after the write.         |
+| `--source-storage <s3\|artifactory>`  | string  | `ATLAS_SOURCE_STORAGE`      | Source storage provider. The source is read-only.                                             |
+| `--target-storage <s3\|artifactory>`  | string  | `ATLAS_TARGET_STORAGE`      | Target storage provider.                                                                      |
+| `--registry-config <path>`            | string  | `atlas.registry.ts`         | Registry config file that describes the target. Import never reads the source from this file. |
+| `--parallel-uploads <count>`          | integer | 16                          | Parallel storage requests.                                                                    |
+| `--dry-run`                           | boolean | Off                         | Resolve and validate the source release and the target state without writing.                 |
+| `--source-*` and `--target-*` options |         |                             | The remaining storage options for each side. See the list below.                              |
+
+Import does not read the unprefixed storage flags or the unprefixed storage environment variables. Every storage setting carries a `source` or `target` prefix:
+
+| Storage option (unprefixed name) | Source flag                | Target flag                |
+| -------------------------------- | -------------------------- | -------------------------- |
+| `--storage`                      | `--source-storage`         | `--target-storage`         |
+| `--storage-api-url`              | `--source-storage-api-url` | `--target-storage-api-url` |
+| `--bucket`                       | `--source-bucket`          | `--target-bucket`          |
+| `--key-prefix`                   | `--source-key-prefix`      | `--target-key-prefix`      |
+| `--region`                       | `--source-region`          | `--target-region`          |
+| `--repository`                   | `--source-repository`      | `--target-repository`      |
+| `--lock-resource`                | `--source-lock-resource`   | `--target-lock-resource`   |
+
+The [environment variables](#import-environment-variables) use the same prefixes. Both providers work on both sides. `AWS_REGION`, `AWS_DEFAULT_REGION`, and `ATLAS_PUBLICATION_LOCK` are not prefixed.
+
+If the release is already registered in the target with the same digest, the command reports it and writes nothing. If it is registered with a different digest, the command fails with [`ATLAS_IMPORT_DIGEST_CONFLICT`](errors.md#cli-errors). After an import, `latest` in the target points at the imported release, in the same way that `publish` moves `latest` to the release it publishes.
+
+```sh
+npx atlas import orders --version 1.5.0 \
+  --source-storage artifactory \
+  --target-storage s3 \
+  --target-bucket atlas-production \
+  --target-registry-url https://assets.example.com/atlas
+```
+
+For the separated-network pattern that this command supports, see [Carry releases between separated networks](../deploy/artifactory.md#carry-releases-between-separated-networks).
+
 ## remove-preview
 
 Remove one preview selection of one App or Host.
@@ -389,20 +439,20 @@ Flags always win over environment variables. Variables that are already set in t
 
 - `generate`, `bootstrap`, `publish`, and `compile-config` load `.env.local` and then `.env` from the workspace root.
 - `dev` loads `.env.local` and `.env` from the project directory, then from the workspace root.
-- `deploy`, `remove-preview`, `prune-previews`, and `verify` do not load `.env` files. Set their variables in the environment.
+- `deploy`, `import`, `remove-preview`, `prune-previews`, and `verify` do not load `.env` files. Set their variables in the environment.
 
 Because the first value wins, `.env.local` overrides `.env`, and project files override workspace files. Atlas reads `NAME=value` lines, ignores comments and blank lines, accepts an optional `export` prefix, and strips matching single or double quotes.
 
 ### Registry and deployment
 
-| Variable                    | Used by                                                        | Description                                                                                        |
-| --------------------------- | -------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
-| `ATLAS_REGISTRY_URL`        | `publish`, `deploy`, `remove-preview`, `prune-previews`, `dev` | Default for `--registry-url`.                                                                      |
-| `ATLAS_SOURCE_REGISTRY_URL` | `deploy`                                                       | Default for `--source-registry-url`.                                                               |
-| `ATLAS_TARGET_REGISTRY_URL` | `deploy`                                                       | Default for `--target-registry-url`. Artifactory deployments also use it as the public target URL. |
-| `ATLAS_HOST_URL`            | `verify`                                                       | Default for `--host-url`.                                                                          |
-| `ATLAS_HOST_URLS`           | `verify`                                                       | Default for `--host-urls`. Separated by commas or whitespace.                                      |
-| `ATLAS_PARALLEL_UPLOADS`    | Storage commands                                               | Default for `--parallel-uploads`. Positive integer.                                                |
+| Variable                    | Used by                                                        | Description                                                                                                    |
+| --------------------------- | -------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
+| `ATLAS_REGISTRY_URL`        | `publish`, `deploy`, `remove-preview`, `prune-previews`, `dev` | Default for `--registry-url`.                                                                                  |
+| `ATLAS_SOURCE_REGISTRY_URL` | `deploy`                                                       | Default for `--source-registry-url`.                                                                           |
+| `ATLAS_TARGET_REGISTRY_URL` | `deploy`, `import`                                             | Default for `--target-registry-url`. Artifactory deployments and imports also use it as the public target URL. |
+| `ATLAS_HOST_URL`            | `verify`                                                       | Default for `--host-url`.                                                                                      |
+| `ATLAS_HOST_URLS`           | `verify`                                                       | Default for `--host-urls`. Separated by commas or whitespace.                                                  |
+| `ATLAS_PARALLEL_UPLOADS`    | Storage commands                                               | Default for `--parallel-uploads`. Positive integer.                                                            |
 
 ### S3 storage
 
@@ -431,6 +481,30 @@ Without the access key variables, the AWS SDK default credential chain applies. 
 | `ATLAS_PUBLICATION_LOCK`               | Set by the Jenkins `lock` step. Must equal the lock resource name. Setting it by hand does not acquire a lock. |
 | `ATLAS_ARTIFACTORY_REQUEST_TIMEOUT_MS` | Request timeout in milliseconds. Default `60000`.                                                              |
 | `ATLAS_ARTIFACTORY_MAX_BUFFERED_BYTES` | Per-object buffer limit in bytes. Default `268435456`.                                                         |
+
+### Import environment variables
+
+The `import` command reads every storage setting twice, once with the `ATLAS_SOURCE_` prefix for the source and once with the `ATLAS_TARGET_` prefix for the target. Each variable has the meaning of the unprefixed variable in [S3 storage](#s3-storage) and [Artifactory storage](#artifactory-storage). `import` ignores the unprefixed variables.
+
+| Source variable                               | Target variable                               |
+| --------------------------------------------- | --------------------------------------------- |
+| `ATLAS_SOURCE_STORAGE`                        | `ATLAS_TARGET_STORAGE`                        |
+| `ATLAS_SOURCE_STORAGE_API_URL`                | `ATLAS_TARGET_STORAGE_API_URL`                |
+| `ATLAS_SOURCE_STORAGE_KEY_PREFIX`             | `ATLAS_TARGET_STORAGE_KEY_PREFIX`             |
+| `ATLAS_SOURCE_S3_BUCKET`                      | `ATLAS_TARGET_S3_BUCKET`                      |
+| `ATLAS_SOURCE_S3_REGION`                      | `ATLAS_TARGET_S3_REGION`                      |
+| `ATLAS_SOURCE_S3_FORCE_PATH_STYLE`            | `ATLAS_TARGET_S3_FORCE_PATH_STYLE`            |
+| `ATLAS_SOURCE_S3_LOCK_MODE`                   | `ATLAS_TARGET_S3_LOCK_MODE`                   |
+| `ATLAS_SOURCE_STORAGE_ACCESS_KEY_ID`          | `ATLAS_TARGET_STORAGE_ACCESS_KEY_ID`          |
+| `ATLAS_SOURCE_STORAGE_SECRET_ACCESS_KEY`      | `ATLAS_TARGET_STORAGE_SECRET_ACCESS_KEY`      |
+| `ATLAS_SOURCE_STORAGE_SESSION_TOKEN`          | `ATLAS_TARGET_STORAGE_SESSION_TOKEN`          |
+| `ATLAS_SOURCE_ARTIFACTORY_REPOSITORY`         | `ATLAS_TARGET_ARTIFACTORY_REPOSITORY`         |
+| `ATLAS_SOURCE_ARTIFACTORY_ACCESS_TOKEN`       | `ATLAS_TARGET_ARTIFACTORY_ACCESS_TOKEN`       |
+| `ATLAS_SOURCE_ARTIFACTORY_LOCK_RESOURCE`      | `ATLAS_TARGET_ARTIFACTORY_LOCK_RESOURCE`      |
+| `ATLAS_SOURCE_ARTIFACTORY_REQUEST_TIMEOUT_MS` | `ATLAS_TARGET_ARTIFACTORY_REQUEST_TIMEOUT_MS` |
+| `ATLAS_SOURCE_ARTIFACTORY_MAX_BUFFERED_BYTES` | `ATLAS_TARGET_ARTIFACTORY_MAX_BUFFERED_BYTES` |
+
+`ATLAS_TARGET_REGISTRY_URL` is the public target root. S3 region falls back to `AWS_REGION`, then `AWS_DEFAULT_REGION`, on each side. `ATLAS_PUBLICATION_LOCK` is not prefixed. The `ATLAS_PARALLEL_UPLOADS` variable applies to `import` as it does to the other storage commands.
 
 ### Git provider variables
 
