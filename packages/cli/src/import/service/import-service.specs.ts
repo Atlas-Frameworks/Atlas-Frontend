@@ -1,5 +1,6 @@
 import { faker } from '@faker-js/faker';
 import {
+  aHostArtifactManifest,
   aRemoteEntryFile,
   anAppArtifactManifest,
 } from '@atlas/testkit/internal';
@@ -359,6 +360,109 @@ describe('AtlasImportService', () => {
         expect(driver.get.targetRegistry().apps[manifest.id]?.latest).toBe(
           '1.0.0',
         );
+      });
+    });
+
+    describe('when the target registers the stable id as a host', () => {
+      beforeEach(() => {
+        const host = aHostArtifactManifest({ id: manifest.id });
+
+        driver.given.targetRegistry(
+          publishArtifact(
+            undefined,
+            host,
+            createManifestDescriptor(
+              `hosts/${host.id}/${host.release!.version}/manifest.json`,
+              encodeManifestBytes(host),
+            ),
+          ).registry,
+        );
+      });
+
+      it('should reject when target registers the stable id as another artifact kind', async () => {
+        const service = new AtlasImportService(
+          new CliArguments([
+            'import',
+            manifest.id,
+            '--version',
+            '1.0.0',
+            '--target-registry-url',
+            targetUrl,
+          ]),
+          undefined,
+          { source: driver.get.source(), target: driver.get.target() },
+        );
+
+        await expect(service.run(manifest.id)).rejects.toThrow(
+          `Atlas stable ID "${manifest.id}" is already registered to another artifact kind.`,
+        );
+      });
+
+      it('should upload nothing when target registers the stable id as another artifact kind', async () => {
+        const service = new AtlasImportService(
+          new CliArguments([
+            'import',
+            manifest.id,
+            '--version',
+            '1.0.0',
+            '--target-registry-url',
+            targetUrl,
+          ]),
+          undefined,
+          { source: driver.get.source(), target: driver.get.target() },
+        );
+
+        await service.run(manifest.id).catch(() => undefined);
+
+        expect([...driver.get.target().objects.keys()]).toStrictEqual([
+          'registry.json',
+        ]);
+      });
+    });
+
+    describe('when the public registry check fails transiently once', () => {
+      beforeEach(() => {
+        driver.given.fetchRejection(
+          Object.assign(new Error(), { code: 'ECONNRESET' }),
+        );
+      });
+
+      it('should return imported true when the public registry check is retried', async () => {
+        const service = new AtlasImportService(
+          new CliArguments([
+            'import',
+            manifest.id,
+            '--version',
+            '1.0.0',
+            '--target-registry-url',
+            targetUrl,
+          ]),
+          undefined,
+          { source: driver.get.source(), target: driver.get.target() },
+        );
+
+        await expect(service.run(manifest.id)).resolves.toMatchObject({
+          imported: true,
+        });
+      });
+
+      it('should fetch registry.json twice when the public registry check is retried', async () => {
+        const service = new AtlasImportService(
+          new CliArguments([
+            'import',
+            manifest.id,
+            '--version',
+            '1.0.0',
+            '--target-registry-url',
+            targetUrl,
+          ]),
+          undefined,
+          { source: driver.get.source(), target: driver.get.target() },
+        );
+
+        await service.run(manifest.id);
+
+        expect(driver.get.fetch()).toHaveBeenCalledTimes(2);
       });
     });
   });

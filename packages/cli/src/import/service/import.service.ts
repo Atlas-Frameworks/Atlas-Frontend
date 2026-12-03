@@ -1,6 +1,7 @@
 import type {
   AtlasArtifactKind,
   AtlasManifestDescriptor,
+  AtlasPublishedArtifactManifest,
   AtlasStaticRegistry,
 } from '@atlas/schema';
 import {
@@ -48,14 +49,20 @@ interface SelectedRelease {
   descriptor: AtlasManifestDescriptor;
 }
 
+interface ImportRunState {
+  uploaded: Set<string>;
+  committed: boolean;
+}
+
 interface CommitOptions {
+  lease: AtlasPublicationLease;
   storage: AtlasPublicationStorage;
   files: PublicationFiles;
   selected: SelectedRelease;
   config: AtlasRegistryConfig | undefined;
   concurrency: number;
-  uploaded: Set<string>;
-  manifest: ReleaseFiles['manifest'];
+  run: ImportRunState;
+  manifest: AtlasPublishedArtifactManifest;
 }
 
 export class AtlasImportService {
@@ -69,10 +76,13 @@ export class AtlasImportService {
     artifactIdentifier: string,
     config?: AtlasRegistryConfig,
   ): Promise<AtlasImportResult> {
-    const uploaded = new Set<string>();
+    const run: ImportRunState = {
+      uploaded: new Set<string>(),
+      committed: false,
+    };
 
     return withExponentialRetry(
-      () => this.runOnce({ artifactIdentifier, config, uploaded }),
+      () => this.runOnce({ artifactIdentifier, config, run }),
       {
         onRetry: (attempt, delayMs) =>
           this.progress.warn(
@@ -85,13 +95,13 @@ export class AtlasImportService {
   private async runOnce({
     artifactIdentifier,
     config,
-    uploaded,
+    run,
   }: {
     artifactIdentifier: string;
     config: AtlasRegistryConfig | undefined;
-    uploaded: Set<string>;
+    run: ImportRunState;
   }): Promise<AtlasImportResult> {
-    const selector = requireFlag(this.args, 'version');
+    const selector = requireFlag({ args: this.args, name: 'version' });
     const root = config?.verifyRegistry
       ? undefined
       : resolveTargetRegistryRoot(this.args);
@@ -127,14 +137,9 @@ export class AtlasImportService {
     );
 
     const state = await readRegistryState(target);
-    const existing = findTargetRelease(state.registry, selected);
+    const existing = findTargetRelease({ registry: state.registry, selected });
 
-    if (existing && existing.digest !== selected.descriptor.digest)
-      throw new CliError(
-        `Immutable release ${selected.artifactId}@${selected.version} already exists in the target with a different digest.`,
-        'Publish a new version instead of re-importing this one.',
-        { code: 'ATLAS_IMPORT_DIGEST_CONFLICT' },
-      );
+    assertNoDigestConflict({ existing, selected });
 
     const result = {
       artifactId: selected.artifactId,
@@ -143,11 +148,8 @@ export class AtlasImportService {
       dryRun,
     };
 
-    if (existing)
-      return {
-        ...result,
-        registryRevision: state.registry!.revision,
-      };
+    if (existing && !run.committed)
+      return { ...result, registryRevision: state.registry!.revision };
 
     if (dryRun)
       return {
@@ -163,14 +165,15 @@ export class AtlasImportService {
     const registry = await withPublicationLease(target, async (lease) => {
       this.progress.succeed('Acquired publish lock');
 
-      return this.commit(lease, {
+      return this.commit({
+        lease,
         storage: target,
         files: release.files,
         manifest: release.manifest,
         selected,
         config,
         concurrency,
-        uploaded,
+        run,
       });
     });
 
@@ -186,12 +189,21 @@ export class AtlasImportService {
     return { ...result, imported: true, registryRevision: registry.revision };
   }
 
-  private async commit(
-    lease: AtlasPublicationLease,
-    options: CommitOptions,
-  ): Promise<AtlasStaticRegistry> {
-    const { storage, files, manifest, selected, config, concurrency } = options;
+  private async commit(options: CommitOptions): Promise<AtlasStaticRegistry> {
+    const { lease, storage, files, manifest, selected, config, concurrency } =
+      options;
     const paths = [...files.payloads, files.manifest].map(({ path }) => path);
+    const state = await readRegistryState(storage);
+
+    assertNoDigestConflict({
+      existing: findTargetRelease({ registry: state.registry, selected }),
+      selected,
+    });
+    const mutation = publishArtifact(
+      state.registry,
+      manifest,
+      selected.descriptor,
+    );
 
     await uploadAndVerify({
       storage,
@@ -199,7 +211,7 @@ export class AtlasImportService {
       concurrency,
       lease,
       progress: this.progress,
-      uploaded: options.uploaded,
+      uploaded: options.run.uploaded,
     });
 
     if (storage.verifyDelivery) {
@@ -209,22 +221,17 @@ export class AtlasImportService {
       this.progress.succeed('Public URLs serve the release');
     }
 
-    const state = await readRegistryState(storage);
-    const mutation = publishArtifact(
-      state.registry,
-      manifest,
-      selected.descriptor,
-    );
-
     this.progress.start('Updating registry');
 
-    if (mutation.changed)
+    if (mutation.changed) {
       await writeRegistry({
         storage,
         lease,
         registry: mutation.registry,
         versionToken: state.versionToken,
       });
+      options.run.committed = true;
+    }
 
     if (storage.verifyDelivery) {
       await config?.invalidate?.([REGISTRY_PATH]);
@@ -273,16 +280,40 @@ async function selectRelease({
   return { kind, artifactId: artifact.id, version, descriptor };
 }
 
-function findTargetRelease(
-  registry: AtlasStaticRegistry | undefined,
-  selected: SelectedRelease,
-): AtlasManifestDescriptor | undefined {
+function assertNoDigestConflict({
+  existing,
+  selected,
+}: {
+  existing: AtlasManifestDescriptor | undefined;
+  selected: SelectedRelease;
+}): void {
+  if (existing && existing.digest !== selected.descriptor.digest)
+    throw new CliError(
+      `Immutable release ${selected.artifactId}@${selected.version} already exists in the target with a different digest.`,
+      'Publish a new version instead of re-importing this one.',
+      { code: 'ATLAS_IMPORT_DIGEST_CONFLICT' },
+    );
+}
+
+function findTargetRelease({
+  registry,
+  selected,
+}: {
+  registry: AtlasStaticRegistry | undefined;
+  selected: SelectedRelease;
+}): AtlasManifestDescriptor | undefined {
   const collection = selected.kind === 'app' ? registry?.apps : registry?.hosts;
 
   return collection?.[selected.artifactId]?.releases[selected.version];
 }
 
-function requireFlag(args: CliArguments, name: string): string {
+function requireFlag({
+  args,
+  name,
+}: {
+  args: CliArguments;
+  name: string;
+}): string {
   const value = args.flag(name);
 
   if (!value || value === 'true') throw new Error(`--${name} is required.`);

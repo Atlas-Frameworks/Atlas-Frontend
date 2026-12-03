@@ -31,6 +31,11 @@ export class ImportServiceDriver {
 
       return this;
     },
+    fetchRejection: (error: Error) => {
+      this.fetch.mockRejectedValueOnce(error);
+
+      return this;
+    },
     targetRegistry: (registry: AtlasStaticRegistry) => {
       this.target.seed('registry.json', JSON.stringify(registry));
 
