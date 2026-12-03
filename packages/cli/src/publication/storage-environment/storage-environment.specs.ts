@@ -157,6 +157,20 @@ describe('storage-environment', () => {
       });
     });
 
+    it('should read ATLAS_SOURCE_STORAGE_KEY_PREFIX when source scope is selected', () => {
+      const prefix = faker.string.alphanumeric(12);
+
+      driver.given.environment({
+        ATLAS_SOURCE_S3_BUCKET: faker.word.noun(),
+        ATLAS_SOURCE_STORAGE_KEY_PREFIX: prefix,
+        ATLAS_STORAGE_KEY_PREFIX: faker.string.alphanumeric(13),
+      });
+
+      expect(driver.get.selection('source')).toMatchObject({
+        s3Options: { prefix },
+      });
+    });
+
     it('should read scoped credentials when source scope is selected', () => {
       const accessKeyId = faker.string.alphanumeric(12);
       const secretAccessKey = faker.string.alphanumeric(24);

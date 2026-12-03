@@ -1,7 +1,3 @@
-import { readArtifactoryOptionsFromEnvironment } from './artifactory-options.js';
-import type { StorageScope } from '../storage-environment/storage-environment.js';
-import { CliArguments } from '../../shared/index.js';
-
 const ENVIRONMENT_KEYS = [
   ...['', 'SOURCE_', 'TARGET_'].flatMap((scope) => [
     `ATLAS_${scope}STORAGE_API_URL`,
@@ -17,43 +13,28 @@ const ENVIRONMENT_KEYS = [
 ];
 
 export class ArtifactoryOptionsDriver {
-  private environment: NodeJS.ProcessEnv = {};
-  private flags: string[] = [];
+  private readonly original = new Map(
+    ENVIRONMENT_KEYS.map((key) => [key, process.env[key]]),
+  );
+
+  constructor() {
+    for (const key of ENVIRONMENT_KEYS) delete process.env[key];
+  }
 
   readonly given = {
     environment: (environment: NodeJS.ProcessEnv) => {
-      this.environment = environment;
-
-      return this;
-    },
-    flags: (flags: string[]) => {
-      this.flags = flags;
+      Object.assign(process.env, environment);
 
       return this;
     },
   };
 
-  readonly get = {
-    options: (scope?: StorageScope) =>
-      this.withEnvironment(() =>
-        readArtifactoryOptionsFromEnvironment(
-          new CliArguments(['import', ...this.flags]),
-          scope,
-        ),
-      ),
-  };
-
-  private withEnvironment<T>(action: () => T): T {
-    const original = { ...process.env };
-    for (const key of ENVIRONMENT_KEYS) delete process.env[key];
-    Object.assign(process.env, this.environment);
-    try {
-      return action();
-    } finally {
-      for (const key of ENVIRONMENT_KEYS) {
-        if (original[key] === undefined) delete process.env[key];
-        else process.env[key] = original[key];
+  readonly when = {
+    environmentRestored: () => {
+      for (const [key, value] of this.original) {
+        if (value === undefined) delete process.env[key];
+        else process.env[key] = value;
       }
-    }
-  }
+    },
+  };
 }

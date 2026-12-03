@@ -190,17 +190,17 @@ Separate registries leave the artifact files in the source registry. If the prod
 
 A CLI flag wins over the matching environment variable. When neither is set, the command fails with a validation error.
 
-| Purpose                            | Flag                    | Variable                    |
-| ---------------------------------- | ----------------------- | --------------------------- |
-| Registry root (source and target)  | `--registry-url`        | `ATLAS_REGISTRY_URL`        |
-| Source registry root (deploy only) | `--source-registry-url` | `ATLAS_SOURCE_REGISTRY_URL` |
-| Target registry root (deploy only) | `--target-registry-url` | `ATLAS_TARGET_REGISTRY_URL` |
-| Storage provider                   | `--storage`             | `ATLAS_STORAGE`             |
-| Storage API endpoint               | `--storage-api-url`     | `ATLAS_STORAGE_API_URL`     |
-| Bucket                             | `--bucket`              | `ATLAS_S3_BUCKET`           |
-| Key prefix                         | `--key-prefix`          | `ATLAS_STORAGE_KEY_PREFIX`  |
-| Signing region                     | `--region`              | `ATLAS_S3_REGION`           |
-| Parallel storage requests          | `--parallel-uploads`    | `ATLAS_PARALLEL_UPLOADS`    |
+| Purpose                                  | Flag                    | Variable                    |
+| ---------------------------------------- | ----------------------- | --------------------------- |
+| Registry root (source and target)        | `--registry-url`        | `ATLAS_REGISTRY_URL`        |
+| Source registry root (deploy only)       | `--source-registry-url` | `ATLAS_SOURCE_REGISTRY_URL` |
+| Target registry root (deploy and import) | `--target-registry-url` | `ATLAS_TARGET_REGISTRY_URL` |
+| Storage provider                         | `--storage`             | `ATLAS_STORAGE`             |
+| Storage API endpoint                     | `--storage-api-url`     | `ATLAS_STORAGE_API_URL`     |
+| Bucket                                   | `--bucket`              | `ATLAS_S3_BUCKET`           |
+| Key prefix                               | `--key-prefix`          | `ATLAS_STORAGE_KEY_PREFIX`  |
+| Signing region                           | `--region`              | `ATLAS_S3_REGION`           |
+| Parallel storage requests                | `--parallel-uploads`    | `ATLAS_PARALLEL_UPLOADS`    |
 
 `--parallel-uploads` sets how many files `publish` and `deploy` upload and check at the same time. The default is `16`. Lower it when your storage provider rate-limits requests.
 

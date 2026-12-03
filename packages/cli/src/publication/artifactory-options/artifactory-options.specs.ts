@@ -1,11 +1,17 @@
 import { faker } from '@faker-js/faker';
+import { CliArguments } from '../../shared/index.js';
 import { ArtifactoryOptionsDriver } from './artifactory-options.driver.js';
+import { readArtifactoryOptionsFromEnvironment } from './artifactory-options.js';
 
 describe('readArtifactoryOptionsFromEnvironment', () => {
   let driver: ArtifactoryOptionsDriver;
 
   beforeEach(() => {
     driver = new ArtifactoryOptionsDriver();
+  });
+
+  afterEach(() => {
+    driver.when.environmentRestored();
   });
 
   describe('when source scope is selected', () => {
@@ -18,7 +24,12 @@ describe('readArtifactoryOptionsFromEnvironment', () => {
         ATLAS_ARTIFACTORY_ACCESS_TOKEN: faker.string.alphanumeric(32),
       });
 
-      expect(driver.get.options('source')).toMatchObject({ accessToken });
+      expect(
+        readArtifactoryOptionsFromEnvironment(
+          new CliArguments(['import']),
+          'source',
+        ),
+      ).toMatchObject({ accessToken });
     });
 
     it('should use the source storage api url as public url when source scope is selected', () => {
@@ -29,7 +40,12 @@ describe('readArtifactoryOptionsFromEnvironment', () => {
         ATLAS_SOURCE_ARTIFACTORY_ACCESS_TOKEN: faker.string.alphanumeric(32),
       });
 
-      expect(driver.get.options('source')).toMatchObject({
+      expect(
+        readArtifactoryOptionsFromEnvironment(
+          new CliArguments(['import']),
+          'source',
+        ),
+      ).toMatchObject({
         url,
         publicUrl: url,
       });
@@ -37,14 +53,17 @@ describe('readArtifactoryOptionsFromEnvironment', () => {
 
     it('should read the --source-repository flag when source scope is selected', () => {
       const repository = faker.word.noun();
-      driver.given
-        .environment({
-          ATLAS_SOURCE_STORAGE_API_URL: faker.internet.url(),
-          ATLAS_SOURCE_ARTIFACTORY_ACCESS_TOKEN: faker.string.alphanumeric(32),
-        })
-        .given.flags(['--source-repository', repository]);
+      driver.given.environment({
+        ATLAS_SOURCE_STORAGE_API_URL: faker.internet.url(),
+        ATLAS_SOURCE_ARTIFACTORY_ACCESS_TOKEN: faker.string.alphanumeric(32),
+      });
 
-      expect(driver.get.options('source')).toMatchObject({ repository });
+      expect(
+        readArtifactoryOptionsFromEnvironment(
+          new CliArguments(['import', '--source-repository', repository]),
+          'source',
+        ),
+      ).toMatchObject({ repository });
     });
 
     it('should name the scoped variable when the source access token is missing', () => {
@@ -54,7 +73,12 @@ describe('readArtifactoryOptionsFromEnvironment', () => {
         ATLAS_ARTIFACTORY_ACCESS_TOKEN: faker.string.alphanumeric(32),
       });
 
-      expect(() => driver.get.options('source')).toThrow(
+      expect(() =>
+        readArtifactoryOptionsFromEnvironment(
+          new CliArguments(['import']),
+          'source',
+        ),
+      ).toThrow(
         'ATLAS_SOURCE_ARTIFACTORY_ACCESS_TOKEN is required for Artifactory storage.',
       );
     });
@@ -71,7 +95,12 @@ describe('readArtifactoryOptionsFromEnvironment', () => {
         ATLAS_REGISTRY_URL: faker.internet.url(),
       });
 
-      expect(driver.get.options('target')).toMatchObject({ publicUrl });
+      expect(
+        readArtifactoryOptionsFromEnvironment(
+          new CliArguments(['import']),
+          'target',
+        ),
+      ).toMatchObject({ publicUrl });
     });
 
     it('should require ATLAS_TARGET_REGISTRY_URL when target scope has no registry url', () => {
@@ -82,7 +111,12 @@ describe('readArtifactoryOptionsFromEnvironment', () => {
         ATLAS_REGISTRY_URL: faker.internet.url(),
       });
 
-      expect(() => driver.get.options('target')).toThrow(
+      expect(() =>
+        readArtifactoryOptionsFromEnvironment(
+          new CliArguments(['import']),
+          'target',
+        ),
+      ).toThrow(
         'ATLAS_TARGET_REGISTRY_URL (or --target-registry-url) is required for Artifactory storage.',
       );
     });
@@ -97,7 +131,12 @@ describe('readArtifactoryOptionsFromEnvironment', () => {
         ATLAS_ARTIFACTORY_REQUEST_TIMEOUT_MS: '9',
       });
 
-      expect(driver.get.options('target')).toMatchObject({
+      expect(
+        readArtifactoryOptionsFromEnvironment(
+          new CliArguments(['import']),
+          'target',
+        ),
+      ).toMatchObject({
         requestTimeoutMs: 1500,
       });
     });
@@ -112,7 +151,9 @@ describe('readArtifactoryOptionsFromEnvironment', () => {
         ATLAS_TARGET_REGISTRY_URL: faker.internet.url(),
       });
 
-      expect(() => driver.get.options()).toThrow(
+      expect(() =>
+        readArtifactoryOptionsFromEnvironment(new CliArguments(['import'])),
+      ).toThrow(
         'ATLAS_REGISTRY_URL (or --registry-url) is required for Artifactory storage.',
       );
     });

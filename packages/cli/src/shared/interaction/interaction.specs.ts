@@ -102,7 +102,14 @@ describe('resolveInvocation', () => {
     expect(driver.get.invocation().appId).toBe(appId);
   });
 
-  it.each(['build', 'bootstrap', 'publish', 'deploy', 'remove-preview'])(
+  it.each([
+    'build',
+    'bootstrap',
+    'publish',
+    'deploy',
+    'import',
+    'remove-preview',
+  ])(
     'should ask for the project when %s has no subcommand interactively',
     async (command) => {
       const project = faker.word.noun();

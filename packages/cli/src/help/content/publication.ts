@@ -144,6 +144,11 @@ export const PUBLICATION_HELP: Readonly<Record<string, CommandHelp>> = {
         description: 'Target storage provider; overrides ATLAS_TARGET_STORAGE',
       },
       {
+        label: '--source-* / --target-*',
+        description:
+          'Prefixed copies of the storage options, such as --source-repository or --target-bucket; see the CLI reference',
+      },
+      {
         label: '--registry-config <path>',
         description: 'Optional atlas.registry.ts path for the target',
       },

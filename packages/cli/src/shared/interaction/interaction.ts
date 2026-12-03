@@ -50,6 +50,7 @@ export async function resolveInvocation(
       command === 'bootstrap' ||
       command === 'publish' ||
       command === 'deploy' ||
+      command === 'import' ||
       command === 'remove-preview') &&
     !subcommand
   ) {
