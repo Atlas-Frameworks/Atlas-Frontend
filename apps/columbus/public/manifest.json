@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Columbus by Atlas",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "minimum_chrome_version": "111",
   "description": "Switch Atlas apps between production, PR, historical, and local versions.",
   "icons": {

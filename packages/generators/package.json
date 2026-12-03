@@ -1,6 +1,6 @@
 {
   "name": "@atlas/generators",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "type": "module",
   "description": "Project generators used internally by the Atlas CLI.",
   "license": "MIT",
