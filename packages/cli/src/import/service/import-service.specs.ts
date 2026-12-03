@@ -94,110 +94,116 @@ describe('AtlasImportService', () => {
       });
     });
 
-    it('should leave source storage unchanged when release is imported', async () => {
-      const before = new Map(driver.get.source().objects);
-      const service = new AtlasImportService(
-        new CliArguments([
-          'import',
-          manifest.id,
-          '--version',
-          '1.0.0',
-          '--target-registry-url',
-          targetUrl,
-        ]),
-        undefined,
-        { source: driver.get.source(), target: driver.get.target() },
-      );
+    describe('when the public registry lists the imported registry', () => {
+      beforeEach(() => {
+        driver.given.publicRegistry(sourceRegistry);
+      });
 
-      await service.run(manifest.id);
+      it('should leave source storage unchanged when release is imported', async () => {
+        const before = new Map(driver.get.source().objects);
+        const service = new AtlasImportService(
+          new CliArguments([
+            'import',
+            manifest.id,
+            '--version',
+            '1.0.0',
+            '--target-registry-url',
+            targetUrl,
+          ]),
+          undefined,
+          { source: driver.get.source(), target: driver.get.target() },
+        );
 
-      expect(driver.get.source().objects).toStrictEqual(before);
-    });
+        await service.run(manifest.id);
 
-    it('should write every release file to target paths when release is imported', async () => {
-      const service = new AtlasImportService(
-        new CliArguments([
-          'import',
-          manifest.id,
-          '--version',
-          '1.0.0',
-          '--target-registry-url',
-          targetUrl,
-        ]),
-        undefined,
-        { source: driver.get.source(), target: driver.get.target() },
-      );
+        expect(driver.get.source().objects).toStrictEqual(before);
+      });
 
-      await service.run(manifest.id);
+      it('should write every release file to target paths when release is imported', async () => {
+        const service = new AtlasImportService(
+          new CliArguments([
+            'import',
+            manifest.id,
+            '--version',
+            '1.0.0',
+            '--target-registry-url',
+            targetUrl,
+          ]),
+          undefined,
+          { source: driver.get.source(), target: driver.get.target() },
+        );
 
-      expect(
-        (await driver.get.target().list(`apps/${manifest.id}/`))
-          .map(({ path }) => path)
-          .sort(),
-      ).toStrictEqual([descriptor.path, `${prefix}/${file.path}`].sort());
-    });
+        await service.run(manifest.id);
 
-    it('should list release in target registry when release is imported', async () => {
-      const service = new AtlasImportService(
-        new CliArguments([
-          'import',
-          manifest.id,
-          '--version',
-          '1.0.0',
-          '--target-registry-url',
-          targetUrl,
-        ]),
-        undefined,
-        { source: driver.get.source(), target: driver.get.target() },
-      );
+        expect(
+          (await driver.get.target().list(`apps/${manifest.id}/`))
+            .map(({ path }) => path)
+            .sort(),
+        ).toStrictEqual([descriptor.path, `${prefix}/${file.path}`].sort());
+      });
 
-      await service.run(manifest.id);
+      it('should list release in target registry when release is imported', async () => {
+        const service = new AtlasImportService(
+          new CliArguments([
+            'import',
+            manifest.id,
+            '--version',
+            '1.0.0',
+            '--target-registry-url',
+            targetUrl,
+          ]),
+          undefined,
+          { source: driver.get.source(), target: driver.get.target() },
+        );
 
-      expect(
-        driver.get.targetRegistry().apps[manifest.id]?.releases['1.0.0'],
-      ).toStrictEqual(descriptor);
-    });
+        await service.run(manifest.id);
 
-    it('should fetch registry.json from target registry url when import completes', async () => {
-      const service = new AtlasImportService(
-        new CliArguments([
-          'import',
-          manifest.id,
-          '--version',
-          '1.0.0',
-          '--target-registry-url',
-          targetUrl,
-        ]),
-        undefined,
-        { source: driver.get.source(), target: driver.get.target() },
-      );
+        expect(
+          driver.get.targetRegistry().apps[manifest.id]?.releases['1.0.0'],
+        ).toStrictEqual(descriptor);
+      });
 
-      await service.run(manifest.id);
+      it('should fetch registry.json from target registry url when import completes', async () => {
+        const service = new AtlasImportService(
+          new CliArguments([
+            'import',
+            manifest.id,
+            '--version',
+            '1.0.0',
+            '--target-registry-url',
+            targetUrl,
+          ]),
+          undefined,
+          { source: driver.get.source(), target: driver.get.target() },
+        );
 
-      expect(String(driver.get.fetch().mock.calls[0]![0])).toBe(
-        `${targetUrl}/registry.json`,
-      );
-    });
+        await service.run(manifest.id);
 
-    it('should check the public registry before releasing the publish lock when release is imported', async () => {
-      const service = new AtlasImportService(
-        new CliArguments([
-          'import',
-          manifest.id,
-          '--version',
-          '1.0.0',
-          '--target-registry-url',
-          targetUrl,
-        ]),
-        undefined,
-        { source: driver.get.source(), target: driver.get.target() },
-      );
+        expect(String(driver.get.fetch().mock.calls[0]![0])).toBe(
+          `${targetUrl}/registry.json`,
+        );
+      });
 
-      await service.run(manifest.id);
+      it('should check the public registry before releasing the publish lock when release is imported', async () => {
+        const service = new AtlasImportService(
+          new CliArguments([
+            'import',
+            manifest.id,
+            '--version',
+            '1.0.0',
+            '--target-registry-url',
+            targetUrl,
+          ]),
+          undefined,
+          { source: driver.get.source(), target: driver.get.target() },
+        );
 
-      expect(driver.get.fetch().mock.invocationCallOrder[0]).toBeLessThan(
-        driver.get.releaseLease().mock.invocationCallOrder[0],
-      );
+        await service.run(manifest.id);
+
+        expect(driver.get.fetch().mock.invocationCallOrder[0]).toBeLessThan(
+          driver.get.releaseLease().mock.invocationCallOrder[0],
+        );
+      });
     });
 
     it('should import the latest release when latest is selected and latest is not the first release', async () => {
@@ -213,6 +219,9 @@ describe('AtlasImportService', () => {
         .given.sourceObject(`apps/${manifest.id}/2.0.0/${file.path}`, content)
         .given.sourceRegistry(
           publishArtifact(sourceRegistry, newer, newerDescriptor).registry,
+        )
+        .given.publicRegistry(
+          publishArtifact(undefined, newer, newerDescriptor).registry,
         );
       const service = new AtlasImportService(
         new CliArguments([
@@ -233,9 +242,11 @@ describe('AtlasImportService', () => {
       });
     });
 
-    describe('when the target checks public delivery', () => {
+    describe('when the target checks public delivery and the public registry lists the imported registry', () => {
       beforeEach(() => {
-        driver.given.targetDeliveryChecks(true);
+        driver.given
+          .targetDeliveryChecks(true)
+          .given.publicRegistry(sourceRegistry);
       });
 
       it('should invalidate release paths and then registry.json when release is imported', async () => {
@@ -335,6 +346,7 @@ describe('AtlasImportService', () => {
       });
 
       it('should return already-imported status when target already lists the same digest', async () => {
+        driver.given.publicRegistry(sourceRegistry);
         const service = new AtlasImportService(
           new CliArguments([
             'import',
@@ -394,6 +406,7 @@ describe('AtlasImportService', () => {
       });
 
       it('should fetch registry.json from target registry url when target already lists the same digest', async () => {
+        driver.given.publicRegistry(sourceRegistry);
         const service = new AtlasImportService(
           new CliArguments([
             'import',
@@ -415,6 +428,7 @@ describe('AtlasImportService', () => {
       });
 
       it('should invalidate release paths and then registry.json when target already lists the same digest', async () => {
+        driver.given.publicRegistry(sourceRegistry);
         const service = new AtlasImportService(
           new CliArguments([
             'import',
@@ -439,10 +453,12 @@ describe('AtlasImportService', () => {
       });
 
       it('should return already-imported status without reading payloads when target already lists the same digest and the source payload is corrupt', async () => {
-        driver.given.sourceObject(
-          `${prefix}/${file.path}`,
-          new TextEncoder().encode(faker.lorem.paragraph()),
-        );
+        driver.given
+          .sourceObject(
+            `${prefix}/${file.path}`,
+            new TextEncoder().encode(faker.lorem.paragraph()),
+          )
+          .given.publicRegistry(sourceRegistry);
         const service = new AtlasImportService(
           new CliArguments([
             'import',
@@ -462,6 +478,7 @@ describe('AtlasImportService', () => {
       });
 
       it('should write nothing when target already lists the same digest', async () => {
+        driver.given.publicRegistry(sourceRegistry);
         const service = new AtlasImportService(
           new CliArguments([
             'import',
@@ -487,7 +504,8 @@ describe('AtlasImportService', () => {
       beforeEach(() => {
         driver.given
           .targetRegistry(sourceRegistry)
-          .given.targetDeliveryChecks(true);
+          .given.targetDeliveryChecks(true)
+          .given.publicRegistry(sourceRegistry);
       });
 
       it('should verify delivery of release paths and then registry.json when target already lists the same digest', async () => {
@@ -569,19 +587,22 @@ describe('AtlasImportService', () => {
     });
 
     describe('when the target lists a newer release', () => {
-      beforeEach(() => {
-        const newer = { ...manifest, release: { version: '2.0.0' } };
+      const newer = { ...manifest, release: { version: '2.0.0' } };
+      const newerRegistry = publishArtifact(
+        undefined,
+        newer,
+        createManifestDescriptor(
+          `apps/${manifest.id}/2.0.0/manifest.json`,
+          encodeManifestBytes(newer),
+        ),
+      ).registry;
 
-        driver.given.targetRegistry(
-          publishArtifact(
-            undefined,
-            newer,
-            createManifestDescriptor(
-              `apps/${manifest.id}/2.0.0/manifest.json`,
-              encodeManifestBytes(newer),
-            ),
-          ).registry,
-        );
+      beforeEach(() => {
+        driver.given
+          .targetRegistry(newerRegistry)
+          .given.publicRegistry(
+            publishArtifact(newerRegistry, manifest, descriptor).registry,
+          );
       });
 
       it('should set target latest to imported version when an older release is imported after a newer one', async () => {
@@ -665,9 +686,9 @@ describe('AtlasImportService', () => {
 
     describe('when the public registry check fails transiently once', () => {
       beforeEach(() => {
-        driver.given.fetchRejection(
-          Object.assign(new Error(), { code: 'ECONNRESET' }),
-        );
+        driver.given
+          .fetchRejection(Object.assign(new Error(), { code: 'ECONNRESET' }))
+          .given.publicRegistry(sourceRegistry);
       });
 
       it('should return imported status when the public registry check is retried', async () => {

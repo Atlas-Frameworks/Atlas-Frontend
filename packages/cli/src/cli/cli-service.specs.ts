@@ -189,6 +189,11 @@ describe('runAtlasCli', () => {
         'orders',
         undefined,
       );
+    });
+
+    it('should import without detecting a workspace when import runs', async () => {
+      await driver.when.run(['import', 'orders', '--version=1.0.0']);
+
       expect(driver.get.detectWorkspaceMock()).not.toHaveBeenCalled();
     });
 

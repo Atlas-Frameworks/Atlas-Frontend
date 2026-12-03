@@ -36,14 +36,7 @@ export class ImportServiceDriver {
   private readonly verifyDelivery = jest.fn<VerifyDelivery>();
   private readonly invalidate = jest.fn<Invalidate>();
   private readonly originalFetch = globalThis.fetch;
-  private readonly fetch = jest.fn<typeof fetch>(
-    async () =>
-      new Response(
-        new TextDecoder().decode(
-          this.target.objects.get('registry.json')?.bytes,
-        ),
-      ),
-  );
+  private readonly fetch = jest.fn<typeof fetch>();
 
   constructor() {
     globalThis.fetch = this.fetch;
@@ -57,6 +50,11 @@ export class ImportServiceDriver {
     },
     sourceRegistry: (registry: AtlasStaticRegistry) => {
       this.source.seed('registry.json', JSON.stringify(registry));
+
+      return this;
+    },
+    publicRegistry: (registry: AtlasStaticRegistry) => {
+      this.fetch.mockResolvedValue(new Response(JSON.stringify(registry)));
 
       return this;
     },

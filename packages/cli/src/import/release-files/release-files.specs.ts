@@ -141,6 +141,28 @@ describe('release-files', () => {
       });
     });
 
+    describe('when the release manifest is missing from the source', () => {
+      it('should reject when the release manifest is missing from the source', async () => {
+        const manifest = anAppArtifactManifest();
+        const descriptor = createManifestDescriptor(
+          `apps/${manifest.id}/${manifest.release!.version}/manifest.json`,
+          encodeManifestBytes(manifest),
+        );
+
+        await expect(
+          readReleaseManifest({
+            storage,
+            descriptor,
+            kind: 'app',
+            artifactId: manifest.id,
+            version: manifest.release!.version,
+          }),
+        ).rejects.toThrow(
+          `Atlas artifact descriptor ${descriptor.path} is missing from the source registry.`,
+        );
+      });
+    });
+
     describe('when the manifest is a preview', () => {
       it('should reject when the manifest has a preview', async () => {
         const manifest = anAppArtifactManifest({
