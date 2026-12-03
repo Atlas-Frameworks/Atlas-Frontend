@@ -1,6 +1,6 @@
 {
   "name": "@atlas/columbus",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "private": true,
   "type": "module",
   "dependencies": {
@@ -15,7 +15,7 @@
   "devDependencies": {
     "@atlas/testkit": "workspace:*",
     "@eslint/js": "^9.39.5",
-    "@faker-js/faker": "^10.5.0",
+    "@faker-js/faker": "^10.4.0",
     "@file-services/node": "^9.4.1",
     "@stylable/core": "^6.1.1",
     "@stylable/node": "^6.1.1",

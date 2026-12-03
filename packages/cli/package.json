@@ -1,6 +1,6 @@
 {
   "name": "@atlas/cli",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "type": "module",
   "description": "Interactive Atlas project generation, development, and static publication tooling.",
   "license": "MIT",
@@ -45,13 +45,13 @@
     "@atlas/generators": "workspace:^",
     "@atlas/runtime": "workspace:^",
     "@atlas/schema": "workspace:^",
-    "@aws-sdk/client-s3": "^3.850.0",
+    "@aws-sdk/client-s3": "^3.1091.0",
     "@inquirer/select": "^4.4.2",
     "cross-spawn": "7.0.6",
     "typescript": "~5.9.0"
   },
   "devDependencies": {
-    "@faker-js/faker": "^10.5.0",
+    "@faker-js/faker": "^10.4.0",
     "@atlas/testkit": "workspace:*"
   }
 }
