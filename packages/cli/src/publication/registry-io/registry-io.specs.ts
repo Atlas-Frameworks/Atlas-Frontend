@@ -1,3 +1,4 @@
+import { faker } from '@faker-js/faker';
 import { aRegistryWith } from '../publication.testkit.js';
 import { createEmptyStaticRegistry } from '../static-registry/static-registry.js';
 import { RegistryIoDriver } from './registry-io.driver.js';
@@ -149,6 +150,22 @@ describe('registry-io', () => {
     });
   });
 
+  describe('resolveTargetRegistryRoot', () => {
+    it('should return trimmed target root when --target-registry-url is passed', () => {
+      driver.given.flags(['--target-registry-url=https://cdn.example/atlas/']);
+
+      expect(driver.get.targetRegistryRoot()).toBe('https://cdn.example/atlas');
+    });
+
+    it('should reject http target root when it is not loopback', () => {
+      driver.given.flags(['--target-registry-url=http://cdn.example/atlas']);
+
+      expect(() => driver.get.targetRegistryRoot()).toThrow(
+        'Atlas public registry URL must use HTTPS outside loopback.',
+      );
+    });
+  });
+
   describe('verifyPublicRegistry', () => {
     it('should delegate to config.verifyRegistry when configured', async () => {
       const registry = createEmptyStaticRegistry();
@@ -169,6 +186,22 @@ describe('registry-io', () => {
 
       expect(driver.get.fetchMock()).toHaveBeenCalledWith(
         new URL('https://cdn.example/atlas/registry.json'),
+        { cache: 'no-store', redirect: 'manual' },
+      );
+    });
+
+    it('should fetch registry.json from given root when root is passed', async () => {
+      const registry = createEmptyStaticRegistry();
+      const root = faker.internet.url({ appendSlash: false });
+      driver.given
+        .flags([`--registry-url=${faker.internet.url()}`])
+        .given.root(root)
+        .given.publicResponse(Response.json(registry));
+
+      await driver.when.publicRegistryVerified(registry);
+
+      expect(driver.get.fetchMock()).toHaveBeenCalledWith(
+        new URL(`${root}/registry.json`),
         { cache: 'no-store', redirect: 'manual' },
       );
     });

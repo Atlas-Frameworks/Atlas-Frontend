@@ -123,6 +123,7 @@ export async function verifyPublicRegistry(options: {
   config: AtlasRegistryConfig | undefined;
   expected: AtlasStaticRegistry;
   fetchResource?: typeof fetch;
+  root?: string;
 }): Promise<void> {
   const { args, config, expected, fetchResource = fetch } = options;
 
@@ -131,7 +132,7 @@ export async function verifyPublicRegistry(options: {
 
     return;
   }
-  const root = resolvePublicRegistryRoot(args);
+  const root = options.root ?? resolvePublicRegistryRoot(args);
   const response = await fetchResource(new URL(REGISTRY_PATH, `${root}/`), {
     cache: 'no-store',
     redirect: 'manual',
@@ -160,10 +161,29 @@ export function assertPublicRegistryConfigured(
 }
 
 export function resolvePublicRegistryRoot(args: CliArguments): string {
-  const value = args.flag('registry-url') ?? process.env.ATLAS_REGISTRY_URL;
+  return parseRegistryRoot({
+    value: args.flag('registry-url') ?? process.env.ATLAS_REGISTRY_URL,
+    missingMessage: '--registry-url or ATLAS_REGISTRY_URL is required.',
+  });
+}
+
+export function resolveTargetRegistryRoot(args: CliArguments): string {
+  return parseRegistryRoot({
+    value:
+      args.flag('target-registry-url') ?? process.env.ATLAS_TARGET_REGISTRY_URL,
+    missingMessage:
+      '--target-registry-url or ATLAS_TARGET_REGISTRY_URL is required.',
+  });
+}
+
+function parseRegistryRoot(options: {
+  value: string | undefined;
+  missingMessage: string;
+}): string {
+  const { value, missingMessage } = options;
 
   if (!value || value === 'true') {
-    throw new Error('--registry-url or ATLAS_REGISTRY_URL is required.');
+    throw new Error(missingMessage);
   }
   const url = new URL(value);
 

@@ -6,6 +6,7 @@ import type { AtlasRegistryConfig } from '../registry-config/types.js';
 import {
   assertExpectedRegistryRevision,
   resolvePublicRegistryRoot,
+  resolveTargetRegistryRoot,
   readRegistry,
   readRegistryState,
   verifyPublicRegistry,
@@ -21,6 +22,7 @@ export class RegistryIoDriver {
   };
   private flags: string[] = [];
   private config: AtlasRegistryConfig | undefined;
+  private root: string | undefined;
   private readonly fetchResource = jest.fn<typeof fetch>();
   private readonly verifyRegistry =
     jest.fn<NonNullable<AtlasRegistryConfig['verifyRegistry']>>();
@@ -73,6 +75,11 @@ export class RegistryIoDriver {
 
       return this;
     },
+    root: (root: string) => {
+      this.root = root;
+
+      return this;
+    },
     publicResponse: (response: Response) => {
       this.fetchResource.mockResolvedValue(response);
 
@@ -94,6 +101,7 @@ export class RegistryIoDriver {
         config: this.config,
         expected,
         fetchResource: this.fetchResource,
+        root: this.root,
       }),
   };
 
@@ -128,6 +136,7 @@ export class RegistryIoDriver {
       (current: AtlasStaticRegistry | undefined) => () =>
         assertExpectedRegistryRevision(this.args(), current),
     publicRegistryRoot: () => resolvePublicRegistryRoot(this.args()),
+    targetRegistryRoot: () => resolveTargetRegistryRoot(this.args()),
     fetchMock: () => this.fetchResource,
     inspectMock: () => this.inspect,
     readMock: () => this.read,

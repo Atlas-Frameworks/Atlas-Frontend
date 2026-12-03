@@ -32,7 +32,19 @@ export type {
   AtlasPreviewHeadStatus,
   AtlasRegistryConfig,
 } from './registry-config/types.js';
-export { readRegistry, readRegistryState } from './registry-io/registry-io.js';
+export {
+  uploadAndVerify,
+  type PublicationFile,
+  type PublicationFiles,
+} from './publication-files/publication-files.js';
+export {
+  REGISTRY_PATH,
+  readRegistry,
+  readRegistryState,
+  resolveTargetRegistryRoot,
+  verifyPublicRegistry,
+  writeRegistry,
+} from './registry-io/registry-io.js';
 export { AtlasPublishService } from './service/publish.service.js';
 export type {
   AtlasPreviewPruneResult,
