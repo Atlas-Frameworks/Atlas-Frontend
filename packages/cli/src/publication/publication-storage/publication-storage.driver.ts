@@ -1,7 +1,11 @@
 import { faker } from '@faker-js/faker';
 import { jest } from '@jest/globals';
 import type { ArtifactoryOptions } from '../artifactory-storage/artifactory-storage.js';
-import { createPublicationStorage } from './publication-storage.js';
+import {
+  createPublicationStorage,
+  createScopedPublicationStorage,
+} from './publication-storage.js';
+import type { StorageScope } from '../storage-environment/storage-environment.js';
 import type {
   AtlasPublicationStorage,
   AtlasPublicationStorageSource,
@@ -31,6 +35,8 @@ const STORAGE_ENVIRONMENT_KEYS = [
   'ATLAS_PUBLICATION_LOCK',
   'ATLAS_ARTIFACTORY_REQUEST_TIMEOUT_MS',
   'ATLAS_ARTIFACTORY_MAX_BUFFERED_BYTES',
+  'ATLAS_SOURCE_STORAGE',
+  'ATLAS_SOURCE_S3_BUCKET',
 ];
 
 export class PublicationStorageDriver {
@@ -126,6 +132,13 @@ export class PublicationStorageDriver {
           new CliArguments(this.arguments),
           this.factories,
         );
+      }),
+    createScoped: (scope: StorageScope) =>
+      this.withEnvironment(async () => {
+        this.resolvedStorage = await createScopedPublicationStorage({
+          args: new CliArguments(this.arguments),
+          scope,
+        });
       }),
     assertExternalLock: () =>
       this.withEnvironment(async () => {

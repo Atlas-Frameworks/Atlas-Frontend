@@ -278,6 +278,17 @@ describe('createPublicationStorage', () => {
     await expect(driver.when.create()).rejects.toThrow('--storage artifactory');
   });
 
+  it('should name ATLAS_SOURCE_STORAGE in the not-configured hints when source scope has no settings', async () => {
+    await expect(driver.when.createScoped('source')).rejects.toMatchObject({
+      code: 'ATLAS_STORAGE_NOT_CONFIGURED',
+      suggestedActions: [
+        'Pass --source-storage s3 with --source-bucket (or set ATLAS_SOURCE_S3_BUCKET).',
+        'Pass --source-storage artifactory (or set ATLAS_SOURCE_STORAGE=artifactory).',
+        'Configure storage in atlas.registry.ts.',
+      ],
+    });
+  });
+
   it('should reject unknown providers when selected explicitly', async () => {
     driver.given.arguments(['publish', '--storage', 'unsupported']);
 

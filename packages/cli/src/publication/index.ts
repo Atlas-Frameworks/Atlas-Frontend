@@ -6,7 +6,10 @@ export {
   verifyDeliveryWhileHeld,
   withPublicationLease,
 } from './publication-lease/publication-lease.js';
-export { createPublicationStorage } from './publication-storage/publication-storage.js';
+export {
+  createPublicationStorage,
+  createScopedPublicationStorage,
+} from './publication-storage/publication-storage.js';
 export type {
   AtlasPublicationBody,
   AtlasPublicationLease,

@@ -7,13 +7,50 @@ import type { CliArguments } from '../../shared/index.js';
 export type StorageBackendSelection =
   { provider: 'artifactory' } | { provider: 's3'; s3Options: S3Options };
 
+export type StorageScope = 'source' | 'target';
+
+const UNSCOPED_ENVIRONMENT_NAMES = ['ATLAS_PUBLICATION_LOCK'];
+
+export function scopedEnvironmentName({
+  name,
+  scope,
+}: {
+  name: string;
+  scope?: StorageScope;
+}): string {
+  if (!scope) return name;
+
+  if (!name.startsWith('ATLAS_')) return name;
+
+  if (UNSCOPED_ENVIRONMENT_NAMES.includes(name)) return name;
+
+  return `ATLAS_${scope.toUpperCase()}_${name.slice('ATLAS_'.length)}`;
+}
+
+export function scopedFlag({
+  flag,
+  scope,
+}: {
+  flag: string;
+  scope?: StorageScope;
+}): string {
+  return scope ? `${scope}-${flag}` : flag;
+}
+
 export function selectStorageFromEnvironment(
   args: CliArguments | undefined,
+  scope?: StorageScope,
 ): StorageBackendSelection | undefined {
-  const provider = args?.flag('storage') ?? process.env.ATLAS_STORAGE;
+  const providerName = scopedEnvironmentName({ name: 'ATLAS_STORAGE', scope });
+  const bucketName = scopedEnvironmentName({ name: 'ATLAS_S3_BUCKET', scope });
+  const provider =
+    args?.flag(scopedFlag({ flag: 'storage', scope })) ??
+    process.env[providerName];
 
   if (provider === 'artifactory') return { provider };
-  const bucket = args?.flag('bucket') ?? process.env.ATLAS_S3_BUCKET;
+  const bucket =
+    args?.flag(scopedFlag({ flag: 'bucket', scope })) ??
+    process.env[bucketName];
 
   if (!provider && !bucket) return undefined;
 
@@ -23,11 +60,11 @@ export function selectStorageFromEnvironment(
     );
 
   if (!bucket)
-    throw new Error('ATLAS_S3_BUCKET is required when ATLAS_STORAGE=s3.');
+    throw new Error(`${bucketName} is required when ${providerName}=s3.`);
 
   return {
     provider: 's3',
-    s3Options: readS3OptionsFromEnvironment(args, bucket),
+    s3Options: readS3OptionsFromEnvironment({ args, bucket, scope }),
   };
 }
 
@@ -35,13 +72,16 @@ export function requiredStorageValue(options: {
   args?: CliArguments;
   flag?: string;
   environmentName: string;
+  scope?: StorageScope;
 }): string {
-  const { args, flag, environmentName } = options;
+  const { args, flag, environmentName, scope } = options;
+  const name = scopedEnvironmentName({ name: environmentName, scope });
+  const flagName = flag ? scopedFlag({ flag, scope }) : undefined;
   const value =
-    (flag ? args?.flag(flag) : undefined) ?? process.env[environmentName];
+    (flagName ? args?.flag(flagName) : undefined) ?? process.env[name];
   if (!value?.trim()) {
     throw new Error(
-      `${environmentName}${flag ? ` (or --${flag})` : ''} is required for Artifactory storage.`,
+      `${name}${flagName ? ` (or --${flagName})` : ''} is required for Artifactory storage.`,
     );
   }
 
@@ -52,10 +92,13 @@ export function optionalStorageValue(options: {
   args?: CliArguments;
   flag?: string;
   environmentName: string;
+  scope?: StorageScope;
 }): string | undefined {
-  const { args, flag, environmentName } = options;
+  const { args, flag, environmentName, scope } = options;
+  const flagName = flag ? scopedFlag({ flag, scope }) : undefined;
   const value =
-    (flag ? args?.flag(flag) : undefined) ?? process.env[environmentName];
+    (flagName ? args?.flag(flagName) : undefined) ??
+    process.env[scopedEnvironmentName({ name: environmentName, scope })];
 
   return value?.trim() || undefined;
 }
@@ -94,42 +137,58 @@ export function readPositiveEnvironmentInteger(
   return number;
 }
 
-function readS3OptionsFromEnvironment(
-  args: CliArguments | undefined,
-  bucket: string,
-): S3Options {
-  const accessKeyId = process.env.ATLAS_STORAGE_ACCESS_KEY_ID;
-  const secretAccessKey = process.env.ATLAS_STORAGE_SECRET_ACCESS_KEY;
+function readS3OptionsFromEnvironment({
+  args,
+  bucket,
+  scope,
+}: {
+  args: CliArguments | undefined;
+  bucket: string;
+  scope?: StorageScope;
+}): S3Options {
+  const environmentName = (name: string) =>
+    scopedEnvironmentName({ name, scope });
+  const flagName = (flag: string) => scopedFlag({ flag, scope });
+  const accessKeyIdName = environmentName('ATLAS_STORAGE_ACCESS_KEY_ID');
+  const secretAccessKeyName = environmentName(
+    'ATLAS_STORAGE_SECRET_ACCESS_KEY',
+  );
+  const sessionToken =
+    process.env[environmentName('ATLAS_STORAGE_SESSION_TOKEN')];
+  const accessKeyId = process.env[accessKeyIdName];
+  const secretAccessKey = process.env[secretAccessKeyName];
 
   if (Boolean(accessKeyId) !== Boolean(secretAccessKey)) {
     throw new Error(
-      'ATLAS_STORAGE_ACCESS_KEY_ID and ATLAS_STORAGE_SECRET_ACCESS_KEY must be set together.',
+      `${accessKeyIdName} and ${secretAccessKeyName} must be set together.`,
     );
   }
   const endpoint =
-    args?.flag('storage-api-url') ?? process.env.ATLAS_STORAGE_API_URL;
+    args?.flag(flagName('storage-api-url')) ??
+    process.env[environmentName('ATLAS_STORAGE_API_URL')];
   const prefix =
-    args?.flag('key-prefix') ?? process.env.ATLAS_STORAGE_KEY_PREFIX;
+    args?.flag(flagName('key-prefix')) ??
+    process.env[environmentName('ATLAS_STORAGE_KEY_PREFIX')];
 
   return {
     bucket,
     ...(endpoint ? { endpoint } : {}),
     ...(prefix ? { prefix } : {}),
     region:
-      args?.flag('region') ??
-      process.env.ATLAS_S3_REGION ??
+      args?.flag(flagName('region')) ??
+      process.env[environmentName('ATLAS_S3_REGION')] ??
       process.env.AWS_REGION ??
       process.env.AWS_DEFAULT_REGION ??
       'us-east-1',
-    forcePathStyle: readEnvironmentBoolean('ATLAS_S3_FORCE_PATH_STYLE'),
-    lockMode: readEnvironmentS3LockMode(),
+    forcePathStyle: readEnvironmentBoolean(
+      environmentName('ATLAS_S3_FORCE_PATH_STYLE'),
+    ),
+    lockMode: readEnvironmentS3LockMode(environmentName('ATLAS_S3_LOCK_MODE')),
     ...(accessKeyId && secretAccessKey
       ? {
           accessKeyId,
           secretAccessKey,
-          ...(process.env.ATLAS_STORAGE_SESSION_TOKEN
-            ? { sessionToken: process.env.ATLAS_STORAGE_SESSION_TOKEN }
-            : {}),
+          ...(sessionToken ? { sessionToken } : {}),
         }
       : {}),
   };
@@ -146,11 +205,11 @@ function readEnvironmentBoolean(name: string): boolean | undefined {
   throw new Error(`${name} must be "true" or "false".`);
 }
 
-function readEnvironmentS3LockMode(): S3PublicationLockMode {
-  const value = process.env.ATLAS_S3_LOCK_MODE;
+function readEnvironmentS3LockMode(name: string): S3PublicationLockMode {
+  const value = process.env[name];
 
   if (value === undefined || value === 's3') return 's3';
 
   if (value === 'external') return 'external';
-  throw new Error('ATLAS_S3_LOCK_MODE must be "s3" or "external".');
+  throw new Error(`${name} must be "s3" or "external".`);
 }

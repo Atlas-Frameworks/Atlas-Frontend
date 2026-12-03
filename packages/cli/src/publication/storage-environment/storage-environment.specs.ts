@@ -1,5 +1,6 @@
 import { faker } from '@faker-js/faker';
 import { StorageEnvironmentDriver } from './storage-environment.driver.js';
+import { scopedEnvironmentName, scopedFlag } from './storage-environment.js';
 
 describe('storage-environment', () => {
   let driver: StorageEnvironmentDriver;
@@ -115,6 +116,128 @@ describe('storage-environment', () => {
       expect(() => driver.get.selection()).toThrow(
         'ATLAS_S3_LOCK_MODE must be "s3" or "external".',
       );
+    });
+  });
+
+  describe('selectStorageFromEnvironment with a scope', () => {
+    it('should return undefined when target scope has only unscoped settings', () => {
+      driver.given.environment({ ATLAS_S3_BUCKET: faker.word.noun() });
+
+      expect(driver.get.selection('target')).toBeUndefined();
+    });
+
+    it('should select s3 with the source bucket when source scope reads ATLAS_SOURCE_S3_BUCKET', () => {
+      const bucket = faker.word.noun();
+      driver.given.environment({
+        ATLAS_SOURCE_S3_BUCKET: bucket,
+        ATLAS_S3_BUCKET: faker.word.noun(),
+      });
+
+      expect(driver.get.selection('source')).toMatchObject({
+        provider: 's3',
+        s3Options: { bucket },
+      });
+    });
+
+    it('should read the --target-bucket flag when target scope is selected', () => {
+      const bucket = faker.word.noun();
+      driver.given.flags(['--target-bucket', bucket]);
+
+      expect(driver.get.selection('target')).toMatchObject({
+        provider: 's3',
+        s3Options: { bucket },
+      });
+    });
+
+    it('should select artifactory when ATLAS_TARGET_STORAGE names it with target scope', () => {
+      driver.given.environment({ ATLAS_TARGET_STORAGE: 'artifactory' });
+
+      expect(driver.get.selection('target')).toStrictEqual({
+        provider: 'artifactory',
+      });
+    });
+
+    it('should read scoped credentials when source scope is selected', () => {
+      const accessKeyId = faker.string.alphanumeric(12);
+      const secretAccessKey = faker.string.alphanumeric(24);
+      driver.given.environment({
+        ATLAS_SOURCE_S3_BUCKET: faker.word.noun(),
+        ATLAS_SOURCE_STORAGE_ACCESS_KEY_ID: accessKeyId,
+        ATLAS_SOURCE_STORAGE_SECRET_ACCESS_KEY: secretAccessKey,
+      });
+
+      expect(driver.get.selection('source')).toMatchObject({
+        s3Options: { accessKeyId, secretAccessKey },
+      });
+    });
+
+    it('should name scoped variables when only one scoped credential key is set', () => {
+      driver.given.environment({
+        ATLAS_TARGET_S3_BUCKET: faker.word.noun(),
+        ATLAS_TARGET_STORAGE_ACCESS_KEY_ID: faker.string.alphanumeric(12),
+      });
+
+      expect(() => driver.get.selection('target')).toThrow(
+        'ATLAS_TARGET_STORAGE_ACCESS_KEY_ID and ATLAS_TARGET_STORAGE_SECRET_ACCESS_KEY must be set together.',
+      );
+    });
+
+    it('should name scoped variables when S3 is selected without a bucket', () => {
+      driver.given.environment({ ATLAS_SOURCE_STORAGE: 's3' });
+
+      expect(() => driver.get.selection('source')).toThrow(
+        'ATLAS_SOURCE_S3_BUCKET is required when ATLAS_SOURCE_STORAGE=s3.',
+      );
+    });
+
+    it('should read AWS_REGION unscoped when scope is selected and no scoped region is set', () => {
+      const region = faker.helpers.arrayElement(['eu-west-1', 'us-west-2']);
+      driver.given.environment({
+        ATLAS_SOURCE_S3_BUCKET: faker.word.noun(),
+        AWS_REGION: region,
+      });
+
+      expect(driver.get.selection('source')).toMatchObject({
+        s3Options: { region },
+      });
+    });
+  });
+
+  describe('scopedEnvironmentName', () => {
+    it.each([
+      ['source', 'ATLAS_S3_BUCKET', 'ATLAS_SOURCE_S3_BUCKET'],
+      ['target', 'ATLAS_STORAGE_API_URL', 'ATLAS_TARGET_STORAGE_API_URL'],
+    ] as const)(
+      'should insert the %s scope after ATLAS_ when name is %s',
+      (scope, name, expected) => {
+        expect(scopedEnvironmentName({ name, scope })).toBe(expected);
+      },
+    );
+
+    it.each(['AWS_REGION', 'AWS_DEFAULT_REGION', 'ATLAS_PUBLICATION_LOCK'])(
+      'should return the name unchanged when it is %s',
+      (name) => {
+        expect(scopedEnvironmentName({ name, scope: 'source' })).toBe(name);
+      },
+    );
+
+    it('should return the name unchanged when no scope is selected', () => {
+      expect(scopedEnvironmentName({ name: 'ATLAS_S3_BUCKET' })).toBe(
+        'ATLAS_S3_BUCKET',
+      );
+    });
+  });
+
+  describe('scopedFlag', () => {
+    it.each(['source', 'target'] as const)(
+      'should prefix the flag with %s when that scope is selected',
+      (scope) => {
+        expect(scopedFlag({ flag: 'bucket', scope })).toBe(`${scope}-bucket`);
+      },
+    );
+
+    it('should return the flag unchanged when no scope is selected', () => {
+      expect(scopedFlag({ flag: 'bucket' })).toBe('bucket');
     });
   });
 
