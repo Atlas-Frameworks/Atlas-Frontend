@@ -1,11 +1,40 @@
 import { jest } from '@jest/globals';
 import type { AtlasStaticRegistry } from '@atlas/schema';
-import { assertStaticRegistry } from '../../publication/index.js';
+import {
+  assertStaticRegistry,
+  type AtlasPublicationLease,
+} from '../../publication/index.js';
 import { InMemoryPublicationStorage } from '../../publication/publication-storage/publication-storage.testkit.js';
+import type { AtlasPublicationDeliveryOptions } from '../../publication/publication-storage/types.js';
+
+type VerifyDelivery = (
+  paths: readonly string[],
+  options?: AtlasPublicationDeliveryOptions,
+) => Promise<void>;
+
+type Invalidate = (paths: string[]) => void | Promise<void>;
+
+class TargetPublicationStorage extends InMemoryPublicationStorage {
+  verifyDelivery?: VerifyDelivery;
+
+  constructor(private readonly releaseLease: () => Promise<void>) {
+    super();
+  }
+
+  override async acquireLock(): Promise<AtlasPublicationLease> {
+    return {
+      assertHeld: async () => undefined,
+      release: this.releaseLease,
+    };
+  }
+}
 
 export class ImportServiceDriver {
   private readonly source = new InMemoryPublicationStorage();
-  private readonly target = new InMemoryPublicationStorage();
+  private readonly releaseLease = jest.fn<() => Promise<void>>();
+  private readonly target = new TargetPublicationStorage(this.releaseLease);
+  private readonly verifyDelivery = jest.fn<VerifyDelivery>();
+  private readonly invalidate = jest.fn<Invalidate>();
   private readonly originalFetch = globalThis.fetch;
   private readonly fetch = jest.fn<typeof fetch>(
     async () =>
@@ -41,6 +70,11 @@ export class ImportServiceDriver {
 
       return this;
     },
+    targetDeliveryChecks: (enabled: boolean) => {
+      this.target.verifyDelivery = enabled ? this.verifyDelivery : undefined;
+
+      return this;
+    },
   };
 
   readonly when = {
@@ -53,6 +87,9 @@ export class ImportServiceDriver {
     source: () => this.source,
     target: () => this.target,
     fetch: () => this.fetch,
+    releaseLease: () => this.releaseLease,
+    verifyDelivery: () => this.verifyDelivery,
+    invalidate: () => this.invalidate,
     targetRegistry: () => {
       const value: unknown = JSON.parse(
         new TextDecoder().decode(

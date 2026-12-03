@@ -31,7 +31,10 @@ import {
   withExponentialRetry,
   type AtlasProgressReporter,
 } from '../../shared/index.js';
-import { readReleaseFiles } from '../release-files/release-files.js';
+import {
+  readReleaseManifest,
+  readReleasePayloads,
+} from '../release-files/release-files.js';
 import type { AtlasImportResult } from '../types.js';
 
 interface ImportStorages {
@@ -60,6 +63,22 @@ interface CommitOptions {
   concurrency: number;
   run: ImportRunState;
   manifest: AtlasPublishedArtifactManifest;
+  root: string | undefined;
+}
+
+interface RecheckOptions {
+  storage: AtlasPublicationStorage;
+  paths: string[];
+  registry: AtlasStaticRegistry;
+  config: AtlasRegistryConfig | undefined;
+  concurrency: number;
+  root: string | undefined;
+}
+
+interface PublicRegistryCheckOptions {
+  config: AtlasRegistryConfig | undefined;
+  expected: AtlasStaticRegistry;
+  root: string | undefined;
 }
 
 export class AtlasImportService {
@@ -73,7 +92,7 @@ export class AtlasImportService {
     artifactIdentifier: string,
     config?: AtlasRegistryConfig,
   ): Promise<AtlasImportResult> {
-    const run: ImportRunState = {
+    const run = {
       uploaded: new Set<string>(),
       committed: false,
     };
@@ -119,15 +138,17 @@ export class AtlasImportService {
         scope: 'target',
         storage: config?.storage,
       }));
-    const selected = await selectRelease({
+    const selected = selectRelease({
       registry: await readRegistry(source),
       identifier: artifactIdentifier,
       selector,
     });
-    const release = await readReleaseFiles({
+    const release = await readReleaseManifest({
       storage: source,
       descriptor: selected.descriptor,
-      concurrency,
+      kind: selected.kind,
+      artifactId: selected.artifactId,
+      version: selected.version,
     });
     this.progress.succeed(
       `Selected ${artifactIdentifier} version ${selected.version}`,
@@ -141,16 +162,51 @@ export class AtlasImportService {
     const result = {
       artifactId: selected.artifactId,
       version: selected.version,
-      imported: false,
-      dryRun,
     };
 
-    if (existing && !run.committed)
-      return { ...result, registryRevision: state.registry!.revision };
+    if (existing && dryRun)
+      return {
+        ...result,
+        status: 'already-imported',
+        registryRevision: state.registry!.revision,
+      };
+
+    if (existing) {
+      await this.recheck({
+        storage: target,
+        paths: listReleasePaths({
+          descriptor: selected.descriptor,
+          manifest: release.manifest,
+        }),
+        registry: state.registry!,
+        config,
+        concurrency,
+        root,
+      });
+
+      return {
+        ...result,
+        status:
+          run.uploaded.size > 0 || run.committed
+            ? 'imported'
+            : 'already-imported',
+        registryRevision: state.registry!.revision,
+      };
+    }
+
+    this.progress.start('Reading release files');
+    const payloads = await readReleasePayloads({
+      storage: source,
+      descriptor: selected.descriptor,
+      manifest: release.manifest,
+      concurrency,
+    });
+    this.progress.succeed('Release files match the manifest');
 
     if (dryRun)
       return {
         ...result,
+        status: 'importable',
         registryRevision: publishArtifact(
           state.registry,
           release.manifest,
@@ -165,37 +221,45 @@ export class AtlasImportService {
       return this.commit({
         lease,
         storage: target,
-        files: release.files,
+        files: { payloads, manifest: release.file },
         manifest: release.manifest,
         selected,
         config,
         concurrency,
         run,
+        root,
       });
     });
 
-    this.progress.start('Checking public registry');
-    await verifyPublicRegistry({
-      args: this.args,
-      config,
-      expected: registry,
-      ...(root ? { root } : {}),
-    });
-    this.progress.succeed('Public registry serves the new revision');
-
-    return { ...result, imported: true, registryRevision: registry.revision };
+    return {
+      ...result,
+      status: 'imported',
+      registryRevision: registry.revision,
+    };
   }
 
   private async commit(options: CommitOptions): Promise<AtlasStaticRegistry> {
-    const { lease, storage, files, manifest, selected, config, concurrency } =
-      options;
-    const paths = [...files.payloads, files.manifest].map(({ path }) => path);
+    const {
+      lease,
+      storage,
+      files,
+      manifest,
+      selected,
+      config,
+      concurrency,
+      root,
+    } = options;
+    const paths = listReleasePaths({
+      descriptor: selected.descriptor,
+      manifest,
+    });
     const state = await readRegistryState(storage);
 
     assertNoDigestConflict({
       existing: findTargetRelease({ registry: state.registry, selected }),
       selected,
     });
+
     const mutation = publishArtifact(
       state.registry,
       manifest,
@@ -243,11 +307,60 @@ export class AtlasImportService {
         : `Registry already lists version ${selected.version}`,
     );
 
+    await this.checkPublicRegistry({
+      config,
+      expected: mutation.registry,
+      root,
+    });
+
     return mutation.registry;
+  }
+
+  private async recheck(options: RecheckOptions): Promise<void> {
+    const { storage, paths, registry, config, concurrency, root } = options;
+
+    this.progress.start('Checking public delivery');
+    await config?.invalidate?.(paths);
+    await storage.verifyDelivery?.(paths, { concurrency });
+    await config?.invalidate?.([REGISTRY_PATH]);
+    await storage.verifyDelivery?.([REGISTRY_PATH]);
+    this.progress.succeed('Public URLs serve the release');
+
+    await this.checkPublicRegistry({ config, expected: registry, root });
+  }
+
+  private async checkPublicRegistry({
+    config,
+    expected,
+    root,
+  }: PublicRegistryCheckOptions): Promise<void> {
+    this.progress.start('Checking public registry');
+    await verifyPublicRegistry({
+      args: this.args,
+      config,
+      expected,
+      ...(root ? { root } : {}),
+    });
+    this.progress.succeed('Public registry serves the new revision');
   }
 }
 
-async function selectRelease({
+function listReleasePaths({
+  descriptor,
+  manifest,
+}: {
+  descriptor: AtlasManifestDescriptor;
+  manifest: AtlasPublishedArtifactManifest;
+}): string[] {
+  const prefix = descriptor.path.slice(0, -'/manifest.json'.length);
+
+  return [
+    ...manifest.files.map(({ path }) => `${prefix}/${path}`),
+    descriptor.path,
+  ];
+}
+
+function selectRelease({
   registry,
   identifier,
   selector,
@@ -255,7 +368,7 @@ async function selectRelease({
   registry: AtlasStaticRegistry | undefined;
   identifier: string;
   selector: string;
-}): Promise<SelectedRelease> {
+}): SelectedRelease {
   if (!registry)
     throw new CliError(
       'Source registry.json is missing.',

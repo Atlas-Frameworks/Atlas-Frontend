@@ -1,30 +1,41 @@
 import {
   assertPublishedArtifactManifest,
   ATLAS_IMMUTABLE_CACHE_CONTROL,
+  type AtlasArtifactKind,
   type AtlasManifestDescriptor,
   type AtlasPublishedArtifactManifest,
 } from '@atlas/schema';
 import type {
   AtlasPublicationStorage,
   PublicationFile,
-  PublicationFiles,
 } from '../../publication/index.js';
 import {
   computeSha256Digest,
   forEachConcurrently,
 } from '../../shared/index.js';
 
-export interface ReleaseFiles {
+const MANIFEST_SUFFIX = '/manifest.json';
+
+export interface ReleaseManifest {
   manifest: AtlasPublishedArtifactManifest;
-  files: PublicationFiles;
+  file: PublicationFile;
 }
 
-export async function readReleaseFiles(options: {
+export async function readReleaseManifest(options: {
   storage: AtlasPublicationStorage;
   descriptor: AtlasManifestDescriptor;
-  concurrency: number;
-}): Promise<ReleaseFiles> {
-  const { storage, descriptor, concurrency } = options;
+  kind: AtlasArtifactKind;
+  artifactId: string;
+  version: string;
+}): Promise<ReleaseManifest> {
+  const { storage, descriptor, kind, artifactId, version } = options;
+
+  if (!descriptor.path.endsWith(MANIFEST_SUFFIX)) {
+    throw new Error(
+      `Atlas artifact descriptor ${descriptor.path} must end with /manifest.json.`,
+    );
+  }
+
   const manifestBytes = await storage.read(descriptor.path);
 
   if (!manifestBytes) {
@@ -52,11 +63,41 @@ export async function readReleaseFiles(options: {
     );
   }
 
-  const prefix = descriptor.path.slice(0, -'/manifest.json'.length);
+  if (
+    parsed.id !== artifactId ||
+    parsed.kind !== `${kind}-artifact` ||
+    parsed.release?.version !== version
+  ) {
+    throw new Error(
+      `Atlas artifact descriptor ${descriptor.path} does not match ${artifactId}@${version}.`,
+    );
+  }
+
+  return {
+    manifest: parsed,
+    file: {
+      path: descriptor.path,
+      bytes: manifestBytes,
+      metadata: {
+        cacheControl: ATLAS_IMMUTABLE_CACHE_CONTROL,
+        contentType: 'application/json',
+      },
+    },
+  };
+}
+
+export async function readReleasePayloads(options: {
+  storage: AtlasPublicationStorage;
+  descriptor: AtlasManifestDescriptor;
+  manifest: AtlasPublishedArtifactManifest;
+  concurrency: number;
+}): Promise<PublicationFile[]> {
+  const { storage, descriptor, manifest, concurrency } = options;
+  const prefix = descriptor.path.slice(0, -MANIFEST_SUFFIX.length);
   const payloadsByPath = new Map<string, PublicationFile>();
 
   await forEachConcurrently({
-    items: parsed.files,
+    items: manifest.files,
     concurrency,
     operation: async (file) => {
       const path = `${prefix}/${file.path}`;
@@ -88,20 +129,5 @@ export async function readReleaseFiles(options: {
     },
   });
 
-  const payloads = parsed.files.map(({ path }) => payloadsByPath.get(path)!);
-
-  return {
-    manifest: parsed,
-    files: {
-      payloads,
-      manifest: {
-        path: descriptor.path,
-        bytes: manifestBytes,
-        metadata: {
-          cacheControl: ATLAS_IMMUTABLE_CACHE_CONTROL,
-          contentType: 'application/json',
-        },
-      },
-    },
-  };
+  return manifest.files.map(({ path }) => payloadsByPath.get(path)!);
 }

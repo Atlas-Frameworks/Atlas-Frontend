@@ -7,7 +7,10 @@ import type { AtlasBootstrapService as BootstrapType } from '../bootstrap/index.
 import type { compileAtlasConfig as compileAtlasConfigType } from '../workspace/index.js';
 import type { AtlasDeployService as DeployType } from '../deployment/index.js';
 import type { AtlasGenerateService as GenerateType } from '../generation/index.js';
-import type { AtlasImportService as ImportType } from '../import/index.js';
+import type {
+  AtlasImportResult,
+  AtlasImportService as ImportType,
+} from '../import/index.js';
 import type {
   readOpenPreviews as readOpenPreviewsType,
   AtlasPublishService as PublishType,
@@ -178,8 +181,7 @@ export class CliServiceDriver {
     importRun.mockResolvedValue({
       artifactId: 'orders',
       version: '1.0.0',
-      imported: true,
-      dryRun: false,
+      status: 'imported',
       registryRevision: 'sha256:r',
     });
     bootstrapBuild.mockResolvedValue({
@@ -196,7 +198,7 @@ export class CliServiceDriver {
 
       return this;
     },
-    importResult: (result: Awaited<ReturnType<ImportType['run']>>) => {
+    importResult: (result: AtlasImportResult) => {
       importRun.mockResolvedValue(result);
 
       return this;

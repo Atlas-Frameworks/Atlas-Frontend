@@ -1,7 +1,8 @@
+export type AtlasImportStatus = 'imported' | 'already-imported' | 'importable';
+
 export interface AtlasImportResult {
   artifactId: string;
   version: string;
-  imported: boolean;
-  dryRun: boolean;
+  status: AtlasImportStatus;
   registryRevision: string;
 }

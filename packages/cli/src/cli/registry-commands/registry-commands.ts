@@ -105,7 +105,7 @@ async function importRelease({
     config,
   );
 
-  if (result.dryRun) {
+  if (result.status === 'importable') {
     ui.success(
       `Dry run complete: ${artifact} version ${result.version} can be imported. Storage was not changed.`,
     );
@@ -113,7 +113,7 @@ async function importRelease({
     return;
   }
 
-  if (!result.imported) {
+  if (result.status === 'already-imported') {
     ui.success(`${artifact} version ${result.version} is already imported.`);
 
     return;

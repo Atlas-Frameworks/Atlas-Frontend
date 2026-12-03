@@ -1,4 +1,5 @@
 import { faker } from '@faker-js/faker';
+import type { AtlasImportStatus } from '../import/index.js';
 import { aReport, CliServiceDriver } from './cli-service.driver.js';
 
 describe('runAtlasCli', () => {
@@ -161,6 +162,15 @@ describe('runAtlasCli', () => {
   });
 
   describe('workspace-free commands', () => {
+    const IMPORT_STATUS_MESSAGES: [string, AtlasImportStatus][] = [
+      [
+        'Dry run complete: orders version 1.0.0 can be imported. Storage was not changed.',
+        'importable',
+      ],
+      ['orders version 1.0.0 is already imported.', 'already-imported'],
+      ['Imported orders version 1.0.0 in ', 'imported'],
+    ];
+
     it('should deploy without detecting a workspace when deploy runs', async () => {
       await driver.when.run([
         'deploy',
@@ -182,21 +192,21 @@ describe('runAtlasCli', () => {
       expect(driver.get.detectWorkspaceMock()).not.toHaveBeenCalled();
     });
 
-    it('should print already imported message when result is not imported', async () => {
-      driver.given.importResult({
-        artifactId: 'orders',
-        version: '1.0.0',
-        imported: false,
-        dryRun: false,
-        registryRevision: 'sha256:r',
-      });
+    it.each(IMPORT_STATUS_MESSAGES)(
+      'should print %s when the import result status is %s',
+      async (message, status) => {
+        driver.given.importResult({
+          artifactId: 'orders',
+          version: '1.0.0',
+          status,
+          registryRevision: 'sha256:r',
+        });
 
-      await driver.when.run(['import', 'orders', '--version=1.0.0']);
+        await driver.when.run(['import', 'orders', '--version=1.0.0']);
 
-      expect(driver.get.infoOutput()).toContain(
-        'orders version 1.0.0 is already imported.',
-      );
-    });
+        expect(driver.get.infoOutput()).toContain(message);
+      },
+    );
 
     it('should verify configured host URLs after a deploy when the registry config lists them', async () => {
       const hostUrl = faker.internet.url();

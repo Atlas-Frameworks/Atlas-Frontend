@@ -329,7 +329,7 @@ Import does not read the unprefixed storage flags or the unprefixed storage envi
 
 The [environment variables](#import-environment-variables) use the same prefixes. Both providers work on both sides. `AWS_REGION`, `AWS_DEFAULT_REGION`, and `ATLAS_PUBLICATION_LOCK` are not prefixed.
 
-If the release is already registered in the target with the same digest, the command reports it and writes nothing. If it is registered with a different digest, the command fails with [`ATLAS_IMPORT_DIGEST_CONFLICT`](errors.md#cli-errors). After an import, `latest` in the target points at the imported release, in the same way that `publish` moves `latest` to the release it publishes.
+If the release is already registered in the target with the same digest, the command writes nothing, repeats the delivery checks, and reports that the release is already imported. A rerun after a failed delivery check therefore finishes the checks without changing storage. With `--dry-run`, the command reports that the release is already imported and skips the checks. If it is registered with a different digest, the command fails with [`ATLAS_IMPORT_DIGEST_CONFLICT`](errors.md#cli-errors). After an import, `latest` in the target points at the imported release, in the same way that `publish` moves `latest` to the release it publishes.
 
 ```sh
 npx atlas import orders --version 1.5.0 \
