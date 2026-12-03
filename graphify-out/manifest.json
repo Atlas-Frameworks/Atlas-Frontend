@@ -100,12 +100,12 @@
     "semantic_hash": ""
   },
   "examples/apps/dashboard-react/package.json": {
-    "mtime": 1793882099.3828409,
+    "mtime": 1796117779.3649526,
     "ast_hash": "7d11056fd5ce731332da5314a0a2d13f",
     "semantic_hash": ""
   },
   "examples/apps/dashboard-react/src/entry.tsx": {
-    "mtime": 1793882099.382173,
+    "mtime": 1796117779.364447,
     "ast_hash": "fb4641788844143a852513f8a4e25a74",
     "semantic_hash": ""
   },
@@ -865,13 +865,13 @@
     "semantic_hash": ""
   },
   "packages/cli/src/publication/publication-storage/publication-storage.specs.ts": {
-    "mtime": 1793011851.8357823,
-    "ast_hash": "aee718042f7e2c0f144dcd5b4ce0b06a",
+    "mtime": 1796293933.5300791,
+    "ast_hash": "fc43a34a4436112c9416870d261ec369",
     "semantic_hash": ""
   },
   "packages/cli/src/publication/publication-storage/publication-storage.ts": {
-    "mtime": 1790572419.4605277,
-    "ast_hash": "4b00bc65437a913f28856322cf7f2ac1",
+    "mtime": 1796293943.6078758,
+    "ast_hash": "c0ce8a384344cb61d415c86629e58197",
     "semantic_hash": ""
   },
   "packages/cli/src/publication/pull-request/pull-request.specs.ts": {
@@ -885,8 +885,8 @@
     "semantic_hash": ""
   },
   "packages/cli/src/publication/publication-storage/publication-storage.driver.ts": {
-    "mtime": 1790159961.1556256,
-    "ast_hash": "19f86712a85a46aca6691d5efb166b1d",
+    "mtime": 1796293933.5297096,
+    "ast_hash": "46f2725b4f526471a03cd2432da0f650",
     "semantic_hash": ""
   },
   "packages/cli/src/publication/pull-request/pull-request.driver.ts": {
@@ -1585,8 +1585,8 @@
     "semantic_hash": ""
   },
   "packages/cli/src/publication/artifactory-options/artifactory-options.ts": {
-    "mtime": 1793011851.834823,
-    "ast_hash": "bc064dc8e31b47161dc37270690fdd05",
+    "mtime": 1796293943.607497,
+    "ast_hash": "7630b8d6e4226d30d9af4026fb66d735",
     "semantic_hash": ""
   },
   "packages/cli/src/publication/preview-pruning/preview-pruning.driver.ts": {
@@ -1645,18 +1645,18 @@
     "semantic_hash": ""
   },
   "packages/cli/src/publication/registry-io/registry-io.driver.ts": {
-    "mtime": 1790571926.6363788,
-    "ast_hash": "11bb1247d9342e4b916895467c56fe5d",
+    "mtime": 1796294066.7242162,
+    "ast_hash": "d1a2a061b825e2b1b2355f1a10cc5a94",
     "semantic_hash": ""
   },
   "packages/cli/src/publication/registry-io/registry-io.specs.ts": {
-    "mtime": 1790571926.6369698,
-    "ast_hash": "0bd522378eb9b87a7260c2d2060f2ae4",
+    "mtime": 1796294066.7243924,
+    "ast_hash": "87d0adb2d0dab805ae5ec0ebf629bfec",
     "semantic_hash": ""
   },
   "packages/cli/src/publication/registry-io/registry-io.ts": {
-    "mtime": 1790571927.191566,
-    "ast_hash": "b12d249ccb2a48fd96482891e8296dbc",
+    "mtime": 1796294081.7512724,
+    "ast_hash": "3503cc47c4864a2c370dadb3d6740349",
     "semantic_hash": ""
   },
   "packages/cli/src/publication/s3-lease/s3-lease.driver.ts": {
@@ -1705,18 +1705,18 @@
     "semantic_hash": ""
   },
   "packages/cli/src/publication/storage-environment/storage-environment.driver.ts": {
-    "mtime": 1793011851.836056,
-    "ast_hash": "6c2841acf713ca9f0ba6c17313790dd3",
+    "mtime": 1796293914.621681,
+    "ast_hash": "4f4567b86470b6c87a64650d093e807b",
     "semantic_hash": ""
   },
   "packages/cli/src/publication/storage-environment/storage-environment.specs.ts": {
-    "mtime": 1793011851.836442,
-    "ast_hash": "d0a7113479ee6db7d1a9c4437e439700",
+    "mtime": 1796295840.6931534,
+    "ast_hash": "e7e36cec77f450382b48fd92658eda90",
     "semantic_hash": ""
   },
   "packages/cli/src/publication/storage-environment/storage-environment.ts": {
-    "mtime": 1793011851.836721,
-    "ast_hash": "1400e7cb657738623ac8ccbd8d6269ee",
+    "mtime": 1796293943.60808,
+    "ast_hash": "6efc920a3a291e5bd2829a0cbeefc582",
     "semantic_hash": ""
   },
   "packages/cli/src/shared/atlas-config/atlas-config.driver.ts": {
@@ -4265,8 +4265,8 @@
     "semantic_hash": ""
   },
   "packages/cli/src/cli/registry-commands/registry-commands.ts": {
-    "mtime": 1790346281.1144042,
-    "ast_hash": "c277013657ef72e06c0a4ec40492c145",
+    "mtime": 1796295820.1165955,
+    "ast_hash": "87e8c9f47dd66573bab0ce14bfed3600",
     "semantic_hash": ""
   },
   "packages/cli/src/cli/workspace-commands/workspace-commands.ts": {
@@ -4450,13 +4450,13 @@
     "semantic_hash": ""
   },
   "packages/cli/src/help/content/publication.ts": {
-    "mtime": 1793011851.8340218,
-    "ast_hash": "13cc78645cb28f377ff392dc5e9773e7",
+    "mtime": 1796295864.250576,
+    "ast_hash": "7308217579503a6b4c2585cf652ec999",
     "semantic_hash": ""
   },
   "packages/cli/src/help/content/root.ts": {
-    "mtime": 1790614809.5587509,
-    "ast_hash": "225cbc647911b6988aca6e691788775e",
+    "mtime": 1796294921.907805,
+    "ast_hash": "474b66fafbc6f9ece794b8b872702275",
     "semantic_hash": ""
   },
   "packages/cli/src/help/content/types.ts": {
@@ -4495,8 +4495,8 @@
     "semantic_hash": ""
   },
   "packages/cli/src/publication/index.ts": {
-    "mtime": 1790571799.2490587,
-    "ast_hash": "22deaf0cdde117f835fd0dbb598f6b55",
+    "mtime": 1796294081.198326,
+    "ast_hash": "d48fdebacb792213393f1c9d6b0b5450",
     "semantic_hash": ""
   },
   "packages/cli/src/publication/preview-currency/preview-currency.ts": {
@@ -4570,8 +4570,8 @@
     "semantic_hash": ""
   },
   "packages/cli/src/shared/cli-error/cli-error.ts": {
-    "mtime": 1789637158.04595,
-    "ast_hash": "b1f4ae32b0c227560312485e3ebf207a",
+    "mtime": 1796294921.90728,
+    "ast_hash": "b94a9fb2e4b2a62b462079aeeab80f6b",
     "semantic_hash": ""
   },
   "packages/cli/src/shared/index.ts": {
@@ -4585,8 +4585,8 @@
     "semantic_hash": ""
   },
   "packages/cli/src/shared/interaction/interaction.specs.ts": {
-    "mtime": 1789634665.65801,
-    "ast_hash": "ac2b0345cdbf9b442594bbe393ea3c86",
+    "mtime": 1796295848.123965,
+    "ast_hash": "ee03139ca1287296fc5aa0a967f9c68e",
     "semantic_hash": ""
   },
   "packages/cli/src/shared/interaction/interaction.testkit.ts": {
@@ -4595,8 +4595,8 @@
     "semantic_hash": ""
   },
   "packages/cli/src/shared/interaction/interaction.ts": {
-    "mtime": 1789636332.4087195,
-    "ast_hash": "52069f9bf7f723f6e78aaf3b12f5f0da",
+    "mtime": 1796295856.4474888,
+    "ast_hash": "820fe49594ba7e72e944c774ed3329da",
     "semantic_hash": ""
   },
   "packages/cli/src/shared/process/process.driver.ts": {
@@ -6465,13 +6465,13 @@
     "semantic_hash": ""
   },
   "packages/cli/src/cli/cli-service.driver.ts": {
-    "mtime": 1790262985.6422198,
-    "ast_hash": "82abcbfe25f640510c6a92b39988adfb",
+    "mtime": 1796295803.2545338,
+    "ast_hash": "a6d6fb0945152ee182bbf8fd6c89bcfa",
     "semantic_hash": ""
   },
   "packages/cli/src/cli/cli-service.specs.ts": {
-    "mtime": 1790346096.7975016,
-    "ast_hash": "d2b4270a006b3dbfe991a1917ce354e1",
+    "mtime": 1796296690.034205,
+    "ast_hash": "d9582407a885ae1e46872ac9955d061c",
     "semantic_hash": ""
   },
   "packages/cli/src/deployment/service/deploy-service.driver.ts": {
@@ -7005,8 +7005,8 @@
     "semantic_hash": ""
   },
   "docs/deploy/artifactory.md": {
-    "mtime": 1793011851.8312867,
-    "ast_hash": "aa93dc5df40a474706c19b79bea9fbba",
+    "mtime": 1796294953.5074458,
+    "ast_hash": "73497b6c12c4c67274d22d0b9594824f",
     "semantic_hash": ""
   },
   "docs/deploy/bootstrap.md": {
@@ -7020,8 +7020,8 @@
     "semantic_hash": ""
   },
   "docs/deploy/production-deployment.md": {
-    "mtime": 1790614809.4545557,
-    "ast_hash": "3975d3b73e6040f3a9510a5d79c74243",
+    "mtime": 1796295864.6570842,
+    "ast_hash": "67e5df51ba2fd364fa5ae927927c38bf",
     "semantic_hash": ""
   },
   "docs/deploy/production-readiness.md": {
@@ -7220,8 +7220,8 @@
     "semantic_hash": ""
   },
   "docs/reference/cli.md": {
-    "mtime": 1793011851.8337686,
-    "ast_hash": "01180d82e05d9512337cafeea020249d",
+    "mtime": 1796295864.250409,
+    "ast_hash": "18dad22ec700fe9ec584a3c13fd9d70a",
     "semantic_hash": ""
   },
   "docs/reference/compatibility.md": {
@@ -7235,8 +7235,8 @@
     "semantic_hash": ""
   },
   "docs/reference/errors.md": {
-    "mtime": 1790619388.2912903,
-    "ast_hash": "122cb3337e415efd4bde2bcd2920a966",
+    "mtime": 1796294959.6612637,
+    "ast_hash": "3239e45767dd4a04d3a0475efe495378",
     "semantic_hash": ""
   },
   "docs/reference/manifests.md": {
@@ -7427,6 +7427,61 @@
   "packages/cli/src/development/session/session.driver.ts": {
     "mtime": 1793815196.8673973,
     "ast_hash": "ae0f9fdcd119b94efcb9f060275af750",
+    "semantic_hash": ""
+  },
+  "docs/superpowers/plans/2026-12-03-registry-import.md": {
+    "mtime": 1796293517.417063,
+    "ast_hash": "03d357db4c2c3112404355207d513622",
+    "semantic_hash": ""
+  },
+  "docs/superpowers/specs/2026-12-03-registry-import-design.md": {
+    "mtime": 1796293245.1002476,
+    "ast_hash": "8ea429fb0c53f3f4bffc576754727d8a",
+    "semantic_hash": ""
+  },
+  "packages/cli/src/publication/artifactory-options/artifactory-options.driver.ts": {
+    "mtime": 1796295833.682317,
+    "ast_hash": "46ef1de42e23c6abf59fb2316c11532b",
+    "semantic_hash": ""
+  },
+  "packages/cli/src/publication/artifactory-options/artifactory-options.specs.ts": {
+    "mtime": 1796295834.0864196,
+    "ast_hash": "b401b448ccccd2a37bdcb2cd862d21eb",
+    "semantic_hash": ""
+  },
+  "packages/cli/src/import/release-files/release-files.specs.ts": {
+    "mtime": 1796296794.3695574,
+    "ast_hash": "ea444cc49f60928bd7d2e9bc86743267",
+    "semantic_hash": ""
+  },
+  "packages/cli/src/import/release-files/release-files.ts": {
+    "mtime": 1796295757.1901114,
+    "ast_hash": "735c2c75dbf1cb267ba4df3ed64865fd",
+    "semantic_hash": ""
+  },
+  "packages/cli/src/import/index.ts": {
+    "mtime": 1796295761.5945911,
+    "ast_hash": "026a4fab4b46143e6326b781aff4f758",
+    "semantic_hash": ""
+  },
+  "packages/cli/src/import/service/import-service.driver.ts": {
+    "mtime": 1796296768.1018145,
+    "ast_hash": "21cdb9b84fa98d5ea815c49f86884e08",
+    "semantic_hash": ""
+  },
+  "packages/cli/src/import/service/import-service.specs.ts": {
+    "mtime": 1796296806.6559768,
+    "ast_hash": "b578c6ec0f358c496959b38534785a30",
+    "semantic_hash": ""
+  },
+  "packages/cli/src/import/service/import.service.ts": {
+    "mtime": 1796295783.8745856,
+    "ast_hash": "613d539758e24495d7a42f142041fcab",
+    "semantic_hash": ""
+  },
+  "packages/cli/src/import/types.ts": {
+    "mtime": 1796295761.5921862,
+    "ast_hash": "0e44d90e13ad50c4f68b18c2594625eb",
     "semantic_hash": ""
   }
 }
